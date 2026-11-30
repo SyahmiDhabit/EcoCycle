@@ -1,0 +1,60 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\AdminNotification;
+use App\Models\MaterialExchange;
+use App\Models\Payment;
+use App\Models\User;
+use App\Services\AdminReportService;
+use Carbon\CarbonImmutable;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+
+class AdminReportController extends Controller
+{
+    public function index(Request $request, AdminReportService $reports): View
+    {
+        $validator = Validator::make($request->query(), [
+            'period' => ['nullable', Rule::in(['day', 'week', 'month', 'quarter', 'year', 'custom'])],
+            'from' => ['exclude_unless:period,custom', 'required', 'date_format:Y-m-d', 'after_or_equal:1900-01-01'],
+            'to' => ['exclude_unless:period,custom', 'required', 'date_format:Y-m-d', 'after_or_equal:from', 'before_or_equal:9998-12-31'],
+            'business_id' => ['nullable', 'integer', Rule::exists('business', 'id')],
+            'order_status' => ['nullable', Rule::in(array_keys(MaterialExchange::DELIVERY_STATUS_LABELS))],
+            'payment_status' => ['nullable', Rule::in(Payment::ALLOWED_STATUSES)],
+            'page' => ['nullable', 'integer', 'min:1'],
+        ]);
+        $validator->after(function ($validator) use ($request): void {
+            if ($request->query('period') !== 'custom' || $validator->errors()->isNotEmpty()) {
+                return;
+            }
+
+            $from = CarbonImmutable::parse($request->query('from'));
+            $to = CarbonImmutable::parse($request->query('to'));
+            if ($from->diffInDays($to) > 3660) {
+                $validator->errors()->add('to', 'Choose a date range of at most 10 years.');
+            }
+        });
+
+        $invalid = $validator->fails();
+        $filters = $invalid ? [] : $validator->validated();
+        $filters['period'] = $filters['period'] ?? 'month';
+        [$start, $end] = $reports->dateRange($filters);
+
+        return view('admin.reports.index', [
+            ...$reports->build($filters, $start, $end),
+            'filters' => $filters,
+            'start' => $start,
+            'end' => $end,
+            'filterErrors' => $validator->errors(),
+            'businessOptions' => User::query()->orderBy('business_name')->orderBy('id')->get(['id', 'business_name', 'name']),
+            'orderStatuses' => MaterialExchange::DELIVERY_STATUS_LABELS,
+            'paymentStatuses' => Payment::ALLOWED_STATUSES,
+            'notifications' => AdminNotification::query()->latest()->take(10)->get(),
+            'unreadNotificationsCount' => AdminNotification::query()->where('is_read', false)->count(),
+        ]);
+    }
+}

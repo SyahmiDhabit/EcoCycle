@@ -1,0 +1,483 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Administrator;
+use App\Models\Invoice;
+use App\Models\Item;
+use App\Models\MaterialExchange;
+use App\Models\Payment;
+use App\Models\User;
+use App\Models\WasteRecord;
+use Carbon\CarbonImmutable;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+class AdminReportTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function beforeRefreshingDatabase(): void
+    {
+        if (config('database.default') !== 'sqlite' || config('database.connections.sqlite.database') !== ':memory:') {
+            throw new \LogicException('Admin report tests require isolated in-memory SQLite.');
+        }
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->travelTo(CarbonImmutable::parse('2026-11-29 12:00:00'));
+        Http::preventStrayRequests();
+    }
+
+    public function test_guest_cannot_access_admin_reports(): void
+    {
+        $this->get(route('admin.reports'))->assertRedirect(route('login'));
+    }
+
+    public function test_business_login_does_not_grant_access_to_admin_reports(): void
+    {
+        $business = $this->business('Business viewer');
+
+        $this->actingAs($business)->get(route('admin.reports'))->assertRedirect(route('login'));
+    }
+
+    public function test_admin_can_view_empty_reports_without_fabricated_statistics(): void
+    {
+        $this->signInAdmin();
+
+        $response = $this->get(route('admin.reports'));
+
+        $response->assertOk()->assertViewIs('admin.reports.index')
+            ->assertSee('data-theme-scope="admin"', false)
+            ->assertViewHas('metrics', [
+                'businesses' => 0, 'orders' => 0, 'paidTransactions' => 0, 'items' => 0, 'paidByCurrency' => [], 'missingPayments' => 0,
+            ])
+            ->assertSee('No orders match these filters.')
+            ->assertSee('No waste records match these filters.')
+            ->assertSee('No paid transactions in this period')
+            ->assertSee('No transaction activity for this period')
+            ->assertSee('No order activity for this period.')
+            ->assertSee('No material records for this period.')
+            ->assertSee('No waste records for this period.');
+        $this->assertSame(0, $this->activityTableCount($response->getContent()));
+        Http::assertNothingSent();
+    }
+
+    public function test_payments_for_older_orders_still_show_activity_when_no_orders_were_created_in_the_period(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Payment activity seller');
+        $buyer = $this->business('Payment activity buyer');
+        $order = $this->order($seller, $buyer, ['created_at' => '2026-10-15 09:00:00']);
+        $this->payment($order);
+
+        $response = $this->get(route('admin.reports'));
+
+        $response->assertOk()->assertDontSee('No transaction activity for this period')
+            ->assertSee('No order activity for this period.');
+        $this->assertSame(0, $response['metrics']['orders']);
+        $this->assertSame(1, $response['metrics']['paidTransactions']);
+        $this->assertSame(0, array_sum($response['charts']['trend']['orders']));
+        $this->assertSame(1, array_sum($response['charts']['trend']['paid']));
+        $this->assertSame(1, $this->activityTableCount($response->getContent()));
+    }
+
+    public function test_yearly_activity_uses_monthly_buckets_without_combining_orders_and_payments(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Monthly activity seller');
+        $buyer = $this->business('Monthly activity buyer');
+        $january = $this->order($seller, $buyer, ['created_at' => '2026-01-15 09:00:00', 'paid_at' => '2026-06-02 10:00:00']);
+        $this->payment($january);
+        $this->order($seller, $buyer, ['created_at' => '2026-06-01 10:00:00', 'payment_status' => 'pending']);
+
+        $response = $this->get(route('admin.reports', ['period' => 'year']));
+
+        $response->assertOk()->assertDontSee('No transaction activity for this period');
+        $this->assertSame('month', $response['trendInterval']);
+        $this->assertSame('Jan 2026', $response['charts']['trend']['labels'][0]);
+        $this->assertSame(1, $response['charts']['trend']['orders'][0]);
+        $this->assertSame(0, $response['charts']['trend']['paid'][0]);
+        $this->assertSame(1, $response['charts']['trend']['orders'][5]);
+        $this->assertSame(1, $response['charts']['trend']['paid'][5]);
+        $this->assertSame(2, array_sum($response['charts']['trend']['orders']));
+        $this->assertSame(1, array_sum($response['charts']['trend']['paid']));
+        $this->assertSame(1, $this->activityTableCount($response->getContent()));
+    }
+
+    public function test_filters_with_no_matching_activity_render_empty_states_instead_of_zero_filled_tables(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Filtered activity seller');
+        $buyer = $this->business('Filtered activity buyer');
+        $this->payment($this->order($seller, $buyer));
+
+        $response = $this->get(route('admin.reports', [
+            'period' => 'custom', 'from' => '2026-12-01', 'to' => '2026-12-31',
+            'business_id' => $seller->id, 'order_status' => 'completed',
+        ]));
+
+        $response->assertOk()->assertSee('No transaction activity for this period')
+            ->assertSee('No order activity for this period.')
+            ->assertSee('No material records for this period.')
+            ->assertSee('No waste records for this period.');
+        $this->assertSame(0, $this->activityTableCount($response->getContent()));
+        $this->assertSame(0, $response['metrics']['orders']);
+        $this->assertSame(0, $response['metrics']['paidTransactions']);
+    }
+
+    public function test_admin_dashboard_links_to_reports_and_keeps_business_management(): void
+    {
+        $this->signInAdmin();
+
+        $this->get(route('admin.dashboard'))->assertOk()
+            ->assertSee('data-theme-scope="admin"', false)
+            ->assertSee('href="'.route('admin.reports').'"', false)
+            ->assertSee('Business Management')->assertSee('Welcome, Administrator');
+    }
+
+    public function test_business_dashboard_keeps_its_existing_theme_scope(): void
+    {
+        $business = $this->business('Business theme viewer');
+
+        $this->actingAs($business)->get(route('business.dashboard'))->assertOk()
+            ->assertDontSee('data-theme-scope="admin"', false)
+            ->assertSee('/js/site-theme.js', false)
+            ->assertSee('data-theme-toggle', false);
+    }
+
+    public function test_paid_value_counts_each_order_once_and_does_not_add_invoices_or_buyer_and_seller_totals(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Seller');
+        $buyer = $this->business('Buyer');
+        $first = $this->order($seller, $buyer, ['total_price' => '0.10']);
+        $payment = $this->payment($first);
+        $this->payment($this->order($seller, $buyer, ['total_price' => '0.20']));
+        $this->payment($this->order($seller, $buyer, ['total_price' => '0.10']));
+        Invoice::create([
+            'invoice_number' => 'TEST-REPORT-001', 'material_exchange_id' => $first->id, 'payment_id' => $payment->id,
+            'seller_business_id' => $seller->id, 'buyer_business_id' => $buyer->id, 'item_name' => 'Paper',
+            'quantity' => '1.00', 'unit' => 'kg', 'unit_price' => '0.10', 'total_amount' => '0.10', 'issued_at' => now(),
+        ]);
+
+        $response = $this->get(route('admin.reports'));
+
+        $response->assertOk();
+        $this->assertSame(3, $response['metrics']['paidTransactions']);
+        $this->assertSame(['MYR' => 40], $response['metrics']['paidByCurrency']);
+        $this->assertSame(3, $response['metrics']['orders']);
+        $this->assertSame(3, array_sum($response['charts']['trend']['paid']));
+        $this->assertDatabaseCount('payment', 3);
+        $this->assertDatabaseCount('invoice', 1);
+    }
+
+    public function test_payment_value_uses_the_recorded_amount_and_separates_currencies(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Currency seller');
+        $buyer = $this->business('Currency buyer');
+        $this->payment($this->order($seller, $buyer, ['total_price' => '20.00']), ['amount' => '12.34', 'currency' => 'myr']);
+        $this->payment($this->order($seller, $buyer), ['amount' => '8.91', 'currency' => 'usd']);
+
+        $response = $this->get(route('admin.reports'));
+
+        $response->assertOk();
+        $this->assertSame(['MYR' => 1234, 'USD' => 891], $response['metrics']['paidByCurrency']);
+    }
+
+    public function test_unpaid_cancelled_refunded_free_and_lending_orders_are_excluded_from_paid_value(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Excluded seller');
+        $buyer = $this->business('Excluded buyer');
+        $this->payment($this->order($seller, $buyer, ['total_price' => '1.25']));
+        $this->payment($this->order($seller, $buyer, ['payment_status' => 'pending']), ['status' => 'pending']);
+        $this->payment($this->order($seller, $buyer, ['payment_status' => 'refunded']), ['status' => 'refunded']);
+        $this->payment($this->order($seller, $buyer, ['status' => 'cancelled']));
+        $this->payment($this->order($seller, $buyer, ['delivery_status' => 'cancelled']));
+        $this->payment($this->order($seller, $buyer, ['listing_type' => 'free', 'total_price' => '0.00', 'payment_status' => 'free']), ['status' => 'free']);
+        $this->payment($this->order($seller, $buyer, ['listing_type' => 'lend']));
+        $this->payment($this->order($seller, $buyer), ['status' => 'failed']);
+        $this->payment($this->order($seller, $buyer, ['payment_status' => 'pending']));
+
+        $response = $this->get(route('admin.reports'));
+
+        $response->assertOk();
+        $this->assertSame(9, $response['metrics']['orders']);
+        $this->assertSame(1, $response['metrics']['paidTransactions']);
+        $this->assertSame(['MYR' => 125], $response['metrics']['paidByCurrency']);
+    }
+
+    public function test_missing_payment_records_and_payment_dates_are_reported_without_guessing_paid_value(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Legacy seller');
+        $buyer = $this->business('Legacy buyer');
+        $this->order($seller, $buyer);
+        $this->payment($this->order($seller, $buyer), ['paid_at' => null]);
+
+        $response = $this->get(route('admin.reports'));
+
+        $response->assertOk()->assertSee('2 order(s) marked paid have no usable paid payment record');
+        $this->assertSame(0, $response['metrics']['paidTransactions']);
+        $this->assertSame([], $response['metrics']['paidByCurrency']);
+        $this->assertSame(2, $response['metrics']['missingPayments']);
+    }
+
+    public function test_date_range_includes_both_days_and_uses_payment_date_independently_of_order_creation(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Dated seller');
+        $buyer = $this->business('Dated buyer');
+        $oldOrder = $this->order($seller, $buyer, ['created_at' => '2026-10-01 10:00:00', 'paid_at' => '2026-11-29 00:00:00']);
+        $this->payment($oldOrder, ['paid_at' => '2026-11-29 00:00:00', 'amount' => '3.00']);
+        $startOrder = $this->order($seller, $buyer, ['created_at' => '2026-11-29 00:00:00']);
+        $this->payment($startOrder, ['paid_at' => '2026-11-28 23:59:59']);
+        $endOrder = $this->order($seller, $buyer, ['created_at' => '2026-11-29 23:59:59']);
+        $this->payment($endOrder, ['paid_at' => '2026-11-30 00:00:00']);
+        $this->order($seller, $buyer, ['created_at' => '2026-11-30 00:00:00', 'payment_status' => 'pending']);
+
+        $response = $this->get(route('admin.reports', ['period' => 'custom', 'from' => '2026-11-29', 'to' => '2026-11-29']));
+
+        $response->assertOk();
+        $this->assertSame(2, $response['metrics']['orders']);
+        $this->assertSame(1, $response['metrics']['paidTransactions']);
+        $this->assertSame(['MYR' => 300], $response['metrics']['paidByCurrency']);
+        $this->assertSame(2, array_sum($response['charts']['trend']['orders']));
+        $this->assertSame(1, array_sum($response['charts']['trend']['paid']));
+    }
+
+    public function test_payments_with_unknown_currency_are_excluded_instead_of_combined(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Unknown currency seller');
+        $buyer = $this->business('Unknown currency buyer');
+        $this->payment($this->order($seller, $buyer), ['currency' => '']);
+
+        $response = $this->get(route('admin.reports'));
+
+        $response->assertOk();
+        $this->assertSame([], $response['metrics']['paidByCurrency']);
+        $this->assertSame(1, $response['metrics']['missingPayments']);
+    }
+
+    public function test_status_filters_and_charts_use_the_same_legacy_defaults_as_order_labels(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Legacy status seller');
+        $buyer = $this->business('Legacy status buyer');
+        $legacy = $this->order($seller, $buyer, ['listing_type' => 'lend', 'delivery_status' => '', 'payment_status' => 'pending']);
+        $this->order($seller, $buyer, ['delivery_status' => '', 'payment_status' => 'pending']);
+
+        $response = $this->get(route('admin.reports', ['payment_status' => 'free', 'order_status' => 'confirmed']));
+
+        $response->assertOk();
+        $this->assertSame([$legacy->id], $response['orders']->pluck('id')->all());
+        $this->assertSame(['Confirmed' => 1], $response['charts']['statuses']);
+        $this->assertSame(0, $response['metrics']['paidTransactions']);
+    }
+
+    public function test_company_filter_includes_both_roles_without_bypassing_date_or_status_filters(): void
+    {
+        $this->signInAdmin();
+        $company = $this->business('Selected company');
+        $other = $this->business('Other company');
+        $outsider = $this->business('Unrelated company');
+        $this->payment($this->order($company, $other, ['total_price' => '10.00']));
+        $this->payment($this->order($other, $company, ['total_price' => '20.00']));
+        $this->payment($this->order($other, $outsider, ['total_price' => '30.00']));
+        $this->payment($this->order($other, $company, ['delivery_status' => 'preparing', 'total_price' => '40.00']));
+        $this->payment($this->order($other, $company, ['created_at' => '2026-10-01', 'paid_at' => '2026-10-01']), ['paid_at' => '2026-10-01']);
+
+        $response = $this->get(route('admin.reports', ['business_id' => $company->id, 'order_status' => 'completed']));
+
+        $response->assertOk();
+        $this->assertSame(1, $response['metrics']['businesses']);
+        $this->assertSame(2, $response['metrics']['orders']);
+        $this->assertSame(['MYR' => 3000], $response['metrics']['paidByCurrency']);
+        $this->assertSame(['Completed' => 2], $response['charts']['statuses']);
+        $this->assertSame(2, $response['orders']->total());
+    }
+
+    public function test_payment_status_filter_is_applied_to_cards_trend_and_table(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Status seller');
+        $buyer = $this->business('Status buyer');
+        $this->payment($this->order($seller, $buyer));
+        $pending = $this->order($seller, $buyer, ['payment_status' => 'pending']);
+
+        $response = $this->get(route('admin.reports', ['payment_status' => 'pending']));
+
+        $response->assertOk();
+        $response->assertDontSee('No transaction activity for this period');
+        $this->assertSame(1, $this->activityTableCount($response->getContent()));
+        $this->assertSame(1, $response['metrics']['orders']);
+        $this->assertSame(0, $response['metrics']['paidTransactions']);
+        $this->assertSame([$pending->id], $response['orders']->pluck('id')->all());
+        $this->assertSame(1, array_sum($response['charts']['trend']['orders']));
+    }
+
+    public function test_shared_item_table_is_counted_once_and_waste_units_are_never_combined(): void
+    {
+        $this->signInAdmin();
+        $company = $this->business('Waste company');
+        $other = $this->business('Other waste company');
+        Item::create(['business_id' => $company->id, 'name' => 'Paper surplus', 'quantity' => 10, 'unit' => 'kg', 'status' => 'active', 'reusability' => 'reusable', 'category' => 'Paper']);
+        $waste = ['business_id' => $company->id, 'material_name' => 'Paper', 'waste_type' => 'Paper', 'recorded_at' => '2026-11-29'];
+        WasteRecord::create([...$waste, 'quantity' => '100.10', 'unit' => 'kg', 'status' => 'recycled']);
+        WasteRecord::create([...$waste, 'quantity' => '20.20', 'unit' => 'kg', 'status' => 'in_storage']);
+        WasteRecord::create([...$waste, 'quantity' => '10.00', 'unit' => 'pcs', 'status' => 'in_storage']);
+        WasteRecord::create([...$waste, 'quantity' => '8.00', 'unit' => 'L', 'status' => 'composted']);
+        WasteRecord::create([...$waste, 'quantity' => '999.00', 'unit' => 'kg', 'status' => 'recycled', 'recorded_at' => '2026-10-01']);
+        WasteRecord::create([...$waste, 'quantity' => '999.00', 'unit' => 'kg', 'status' => 'recycled', 'business_id' => $other->id]);
+
+        $response = $this->get(route('admin.reports', ['business_id' => $company->id]));
+
+        $response->assertOk();
+        $this->assertSame(1, $response['metrics']['items']);
+        $this->assertSame(['Paper' => 1], $response['charts']['categories']);
+        $this->assertSame([
+            'L' => ['quantity' => 800, 'finalized' => 800, 'records' => 1],
+            'kg' => ['quantity' => 12030, 'finalized' => 10010, 'records' => 2],
+            'pcs' => ['quantity' => 1000, 'finalized' => 0, 'records' => 1],
+        ], $response['wasteByUnit']);
+    }
+
+    #[DataProvider('invalidFilters')]
+    public function test_invalid_filters_show_an_error_and_use_safe_defaults(array $query, string $message): void
+    {
+        $this->signInAdmin();
+
+        $response = $this->get(route('admin.reports', $query));
+
+        $response->assertOk()->assertSee('Filters were invalid.')->assertSee($message);
+        $this->assertSame(['period' => 'month'], $response['filters']);
+    }
+
+    public static function invalidFilters(): array
+    {
+        return [
+            'invalid period' => [['period' => 'never'], 'The selected period is invalid.'],
+            'missing dates' => [['period' => 'custom'], 'The from field is required.'],
+            'malformed date' => [['period' => 'custom', 'from' => '2026-02-30', 'to' => '2026-11-29'], 'The from field must match the format Y-m-d.'],
+            'reverse range' => [['period' => 'custom', 'from' => '2026-11-29', 'to' => '2026-11-01'], 'The to field must be a date after or equal to from.'],
+            'oversized range' => [['period' => 'custom', 'from' => '2000-01-01', 'to' => '2026-11-29'], 'Choose a date range of at most 10 years.'],
+            'nonexistent company' => [['business_id' => 999999], 'The selected business id is invalid.'],
+            'invalid status' => [['order_status' => 'completed OR 1=1'], 'The selected order status is invalid.'],
+            'invalid payment status' => [['payment_status' => 'anything'], 'The selected payment status is invalid.'],
+            'invalid page' => [['page' => 0], 'The page field must be at least 1.'],
+        ];
+    }
+
+    #[DataProvider('calendarPeriods')]
+    public function test_calendar_periods_match_business_report_conventions(string $period, string $start): void
+    {
+        $this->signInAdmin();
+
+        $response = $this->get(route('admin.reports', ['period' => $period]));
+
+        $response->assertOk();
+        $this->assertSame($start, $response['start']->toDateString());
+        $this->assertSame('2026-11-29', $response['end']->toDateString());
+    }
+
+    public static function calendarPeriods(): array
+    {
+        return [
+            'today' => ['day', '2026-11-29'],
+            'week' => ['week', '2026-11-23'],
+            'month' => ['month', '2026-11-01'],
+            'quarter' => ['quarter', '2026-08-29'],
+            'year' => ['year', '2026-01-01'],
+        ];
+    }
+
+    public function test_pagination_preserves_filters_without_changing_aggregate_totals(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Page seller');
+        $buyer = $this->business('Page buyer');
+        for ($index = 0; $index < 17; $index++) {
+            $this->order($seller, $buyer, ['payment_status' => 'pending']);
+        }
+
+        $response = $this->get(route('admin.reports', ['business_id' => $seller->id, 'payment_status' => 'pending', 'page' => 2]));
+
+        $response->assertOk();
+        $this->assertSame(17, $response['metrics']['orders']);
+        $this->assertSame(2, $response['orders']->count());
+        $this->assertSame(17, $response['orders']->total());
+        $response->assertSee('business_id='.$seller->id)->assertSee('payment_status=pending');
+        $this->assertDatabaseCount('material_exchange', 17);
+    }
+
+    public function test_company_material_and_chart_labels_are_escaped(): void
+    {
+        $this->signInAdmin();
+        $unsafe = '</script><script>alert("report")</script>';
+        $seller = $this->business($unsafe);
+        $buyer = $this->business('Safe buyer');
+        $order = $this->order($seller, $buyer, ['item_name' => $unsafe]);
+        $order->item->update(['category' => $unsafe]);
+
+        $response = $this->get(route('admin.reports'));
+
+        $response->assertOk()->assertSee(e($unsafe), false)->assertDontSee($unsafe, false);
+        $this->assertSame(1, $response['charts']['categories'][$unsafe]);
+    }
+
+    private function signInAdmin(): void
+    {
+        $this->actingAs(Administrator::create(['name' => 'Report admin', 'email' => 'reports@ecocycle.test', 'password' => 'test-password']), 'admin');
+    }
+
+    private function activityTableCount(string $html): int
+    {
+        $document = new \DOMDocument;
+        $document->loadHTML($html, LIBXML_NOERROR | LIBXML_NOWARNING);
+
+        return (new \DOMXPath($document))->query('//article[.//canvas[@id="report-chart-trend"]]//table')->length;
+    }
+
+    private function business(string $name): User
+    {
+        return User::factory()->create(['business_name' => $name, 'account_status' => 'approved']);
+    }
+
+    /** @param array<string, mixed> $overrides */
+    private function order(User $seller, User $buyer, array $overrides = []): MaterialExchange
+    {
+        $item = Item::create(['business_id' => $seller->id, 'name' => 'Paper', 'category' => 'Paper', 'quantity' => '10.00', 'unit' => 'kg', 'price' => '12.00', 'status' => 'active', 'listing_type' => 'buy', 'reusability' => 'reusable']);
+
+        $order = MaterialExchange::create([
+            'item_id' => $item->id, 'provider_business_id' => $seller->id, 'requester_business_id' => $buyer->id,
+            'item_name' => 'Paper', 'quantity' => '1.00', 'unit' => 'kg', 'unit_price' => '12.00', 'total_price' => '12.00',
+            'listing_type' => 'buy', 'status' => 'completed', 'delivery_status' => 'completed', 'payment_status' => 'paid',
+            'paid_at' => now(), 'created_at' => now(), ...$overrides,
+        ]);
+
+        if (isset($overrides['created_at'])) {
+            $order->created_at = $overrides['created_at'];
+            $order->save();
+        }
+
+        return $order;
+    }
+
+    /** @param array<string, mixed> $overrides */
+    private function payment(MaterialExchange $order, array $overrides = []): Payment
+    {
+        return Payment::create([
+            'material_exchange_id' => $order->id, 'buyer_business_id' => $order->requester_business_id,
+            'seller_business_id' => $order->provider_business_id, 'currency' => 'myr', 'amount' => $order->total_price,
+            'status' => 'paid', 'paid_at' => $order->paid_at ?? now(), ...$overrides,
+        ]);
+    }
+}

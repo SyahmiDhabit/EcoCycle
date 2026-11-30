@@ -47,11 +47,11 @@
 .site-language form button:is(:hover, [aria-current="true"]) { background: #e8f1e7; }
 .site-preferences :is(button, summary):focus-visible { outline: 2px solid #168250; outline-offset: 2px; }
 @media screen {
-    html[data-theme="dark"] { filter: invert(1) hue-rotate(180deg); background: #fff; }
-    html[data-theme="dark"] :is(img, video, canvas, iframe):not(.leaflet-container *, .gm-style *) {
+    html[data-theme="dark"]:where(:not([data-theme-scope="admin"])) { filter: invert(1) hue-rotate(180deg); background: #fff; }
+    html[data-theme="dark"]:where(:not([data-theme-scope="admin"])) :is(img, video, canvas, iframe):not(.leaflet-container *, .gm-style *) {
         filter: invert(1) hue-rotate(180deg);
     }
-    html[data-theme="dark"] :is(.leaflet-container, .gm-style) { filter: invert(1) hue-rotate(180deg); }
+    html[data-theme="dark"]:where(:not([data-theme-scope="admin"])) :is(.leaflet-container, .gm-style) { filter: invert(1) hue-rotate(180deg); }
 }
 @media print { .site-preferences { display: none !important; } }
 

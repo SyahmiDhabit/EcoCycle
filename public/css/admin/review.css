@@ -339,3 +339,92 @@
 .admin-pending-panel li + li { border-top: 1px solid var(--line); }
 .admin-pending-panel li span { display: block; color: var(--muted); }
 .admin-pending-empty { margin: 0; padding: 20px; color: var(--muted); }
+
+/* Admin uses native theme colours; other workspaces keep their existing theme. */
+:root[data-theme-scope="admin"] {
+    --admin-chart-1: #176b40;
+    --admin-chart-2: #82b991;
+    --admin-chart-3: #b68938;
+    --admin-chart-4: #548894;
+    --admin-chart-5: #9c735e;
+    --admin-chart-6: #9083af;
+    --admin-chart-7: #669078;
+    --admin-chart-text: #666;
+    --admin-chart-grid: rgba(0, 0, 0, .1);
+    --admin-chart-tooltip-bg: rgba(0, 0, 0, .8);
+    --admin-chart-tooltip-ink: #fff;
+}
+@media screen {
+    :root[data-theme-scope="admin"][data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #101b15;
+        --white: #18261e;
+        --ink: #e5eee7;
+        --green: #8ed5a5;
+        --muted: #acbcb0;
+        --line: #3a5142;
+        --amber: #f3cf7c;
+        --amber-bg: #3c321c;
+        --red: #ffb4ac;
+        --red-bg: #402723;
+        --surface-subtle: #20372a;
+        --admin-profile-surface: #203027;
+        --admin-profile-border: #3a5142;
+        --admin-profile-heading: #e5eee7;
+        --admin-profile-text: #e5eee7;
+        --admin-chart-1: #85d7a3;
+        --admin-chart-2: #b7d7bf;
+        --admin-chart-3: #e2bd70;
+        --admin-chart-4: #8fcbd7;
+        --admin-chart-5: #d5aa94;
+        --admin-chart-6: #bdb0e0;
+        --admin-chart-7: #9bc4a9;
+        --admin-chart-text: #acbcb0;
+        --admin-chart-grid: #3a5142;
+        --admin-chart-tooltip-bg: #e5eee7;
+        --admin-chart-tooltip-ink: #18261e;
+    }
+    html[data-theme-scope="admin"][data-theme="dark"] :is(.admin-stats article, .application-list, .admin-login-card, .admin-modal-dialog, .admin-notif-dropdown, .admin-notif-btn, .admin-modal-close, .admin-outline, .btn-view-biz-profile) {
+        background: var(--white);
+        color: var(--ink);
+        border-color: var(--line);
+    }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-workspace .application-list { --application-tint: var(--surface-subtle); }
+    html[data-theme-scope="admin"][data-theme="dark"] :is(.admin-pending-panel h2, .admin-modal-header, .admin-modal-footer, .business-profile-avatar) { background: var(--surface-subtle); }
+    html[data-theme-scope="admin"][data-theme="dark"] :is(.admin-modal-header h3, .admin-notif-title) { color: var(--ink); }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-page :is(input, select, textarea) {
+        background: var(--white);
+        color: var(--ink);
+        border-color: var(--line);
+        accent-color: var(--green);
+    }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-page :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-primary { background: #8ed5a5; border-color: #8ed5a5; color: #10271a; }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-primary:hover { background: #ace7bc; border-color: #ace7bc; }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-danger { background: #9f333b; border-color: #d67178; color: #fff; }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-danger:hover { background: #b33c45; }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-warning { background: var(--amber-bg); border-color: #8a6b2d; color: var(--amber); }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-warning:hover { background: #4b3f23; }
+    html[data-theme-scope="admin"][data-theme="dark"] :is(.admin-success, .status-approved) { background: #234832; color: #bce8c8; }
+    html[data-theme-scope="admin"][data-theme="dark"] :is(.admin-outline:hover, .btn-view-biz-profile:hover, .admin-modal-close:hover, .admin-notif-btn:hover, .admin-navigation a.admin-nav-item:is(:hover, :focus-visible)) { background: var(--surface-subtle); }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-navigation-logout { background: var(--red-bg); color: var(--red); border-color: #94615e; }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-navigation-logout:hover { background: #52312c; }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-notif-item { border-color: var(--line); }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-notif-item:hover { background: var(--surface-subtle); }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-notif-item.unread { background: #1c3526; }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-notif-item.unread:hover { background: #294333; }
+    html[data-theme-scope="admin"][data-theme="dark"] :is(.admin-notif-icon, .admin-notif-count) { background: #234832; color: #bce8c8; border-color: var(--line); }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-notif-item.type-resubmitted .admin-notif-icon { background: #203d50; color: #abd9ff; }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-notif-time { color: var(--muted); }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-workspace .admin-stats article:nth-child(1) { --status-accent: #e2bd70; }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-workspace .admin-stats article:nth-child(2) { --status-accent: #85d7a3; }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-workspace .admin-stats article:nth-child(3) { --status-accent: #ffb4ac; }
+    html[data-theme-scope="admin"][data-theme="dark"] .site-preferences :is(.site-theme-toggle, summary, .site-language form) {
+        background: var(--white);
+        color: var(--green);
+        border-color: var(--line);
+    }
+    html[data-theme-scope="admin"][data-theme="dark"] .site-language form button { color: var(--ink); }
+    html[data-theme-scope="admin"][data-theme="dark"] .site-language form button:is(:hover, [aria-current="true"]) { background: var(--surface-subtle); }
+    html[data-theme-scope="admin"][data-theme="dark"] .admin-page :is(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid #93ddb0; outline-offset: 3px; }
+}

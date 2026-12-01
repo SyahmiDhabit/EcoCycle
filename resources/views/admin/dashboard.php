@@ -65,6 +65,40 @@ $unreadNotificationsCount = $unreadNotificationsCount ?? 0;
             </article>
         </section>
 
+        <section class="admin-marketplace" aria-labelledby="admin-marketplace-title">
+            <h2 id="admin-marketplace-title">Marketplace activity</h2>
+            <p class="admin-muted">All-time totals and monthly activity based on payment date.</p>
+            <div class="admin-marketplace-charts">
+                <?php foreach ([
+                    'amount' => ['Total paid by buyers', 'Confirmed payments in Malaysian ringgit.'],
+                    'orders' => ['Paid purchase orders', 'Number of orders with a confirmed payment.'],
+                ] as $metric => [$title, $description]) { ?>
+                    <?php
+                    $formatValue = $metric === 'amount'
+                        ? fn (int $value): string => 'RM '.number_format($value / 100, 2)
+                        : fn (int $value): string => number_format($value);
+                    $maximum = max(1, max(array_column($marketplaceSummary['months'], $metric)));
+                    ?>
+                    <article class="admin-marketplace-chart admin-marketplace-chart--<?= e($metric) ?>">
+                        <h3><?= e($title) ?></h3>
+                        <strong><?= e($formatValue($marketplaceSummary[$metric])) ?></strong>
+                        <p class="admin-muted"><?= e($description) ?></p>
+                        <ul class="admin-marketplace-bars">
+                            <?php foreach ($marketplaceSummary['months'] as $month => $values) { ?>
+                                <li>
+                                    <div class="admin-marketplace-column">
+                                        <span><?= e($formatValue($values[$metric])) ?></span>
+                                        <div aria-hidden="true" style="--bar-height: <?= $values[$metric] / $maximum * 100 ?>%"></div>
+                                    </div>
+                                    <span><?= e($month) ?></span>
+                                </li>
+                            <?php } ?>
+                        </ul>
+                    </article>
+                <?php } ?>
+            </div>
+        </section>
+
         <section class="admin-pending-panel" aria-labelledby="admin-pending-title">
             <h2 id="admin-pending-title">Latest registrations awaiting review</h2>
             <?php $latestPending = $businesses->where('account_status', 'pending')->take(5); ?>
@@ -92,123 +126,94 @@ $unreadNotificationsCount = $unreadNotificationsCount ?? 0;
             <p class="admin-empty">No business applications have been submitted yet.</p>
         <?php } ?>
 
-        <?php foreach ($businesses as $business) { ?>
-            <?php
-            $bizInitials = strtoupper(substr($business->business_name ?: $business->name, 0, 2));
-            $fullAddress = implode(', ', array_filter([
-                $business->registered_address,
-                $business->postcode,
-                $business->city,
-                $business->state,
-            ]));
-            ?>
-            <article class="application-card" id="business-card-<?= $business->id ?>">
-                <div class="application-heading">
-                    <div class="application-identity">
-                        <div class="business-profile-avatar">
-                            <?php if ($business->profile_image) { ?>
-                                <img src="<?= e($business->profile_image_url) ?>" alt="<?= e($business->business_name) ?>">
-                            <?php } else { ?>
-                                <span><?= e($bizInitials) ?></span>
-                            <?php } ?>
-                        </div>
-                        <div>
-                            <h3><?= e($business->business_name) ?></h3>
-                            <p>
-                                @<?= e($business->name) ?> &middot; <?= e($business->email) ?> &middot; <?= e($business->business_phone) ?>
-                            </p>
-                        </div>
-                    </div>
-                    <div class="application-heading-actions">
-                        <button type="button" class="btn-view-biz-profile" onclick='openBusinessModal(<?= json_encode([
-                            'id' => $business->id,
-                            'business_name' => $business->business_name,
-                            'name' => $business->name,
-                            'email' => $business->email,
-                            'phone' => $business->business_phone,
-                            'registration_no' => $business->business_registration_number,
-                            'industry' => $business->industry,
-                            'address' => $fullAddress,
-                            'city' => $business->city,
-                            'state' => $business->state,
-                            'status' => ucfirst($business->account_status),
-                            'image' => $business->profile_image_url,
-                            'inventory_count' => $business->inventory_items_count ?? 0,
-                            'listings_count' => $business->marketplace_listings_count ?? 0,
-                            'cert_url' => route('admin.business.document', [$business, 'certificate']),
-                            'profile_url' => route('admin.business.document', [$business, 'profile']),
-                        ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)'>
-                            View Profile
-                        </button>
-                        <span class="application-status status-<?= e($business->account_status) ?>">
-                            <?= e(ucfirst($business->account_status)) ?>
-                        </span>
-                    </div>
-                </div>
-
-                <dl class="business-details">
-                    <div>
-                        <dt>SSM number</dt>
-                        <dd><strong><?= e($business->business_registration_number) ?></strong></dd>
-                    </div>
-                    <div>
-                        <dt>Industry</dt>
-                        <dd><?= e($business->industry) ?></dd>
-                    </div>
-                    <div>
-                        <dt>Location</dt>
-                        <dd><?= e($business->city ?: 'N/A') ?>, <?= e($business->state ?: 'Malaysia') ?></dd>
-                    </div>
-                    <div>
-                        <dt>Registered address</dt>
-                        <dd><?= e($fullAddress ?: 'Not provided') ?></dd>
-                    </div>
-                    <div>
-                        <dt>Circular Operations</dt>
-                        <dd><?= (int) ($business->inventory_items_count ?? 0) ?> inventory items &middot; <?= (int) ($business->marketplace_listings_count ?? 0) ?> listings</dd>
-                    </div>
-                    <div>
-                        <dt>Submitted Date</dt>
-                        <dd><?= e($business->created_at?->timezone('Asia/Kuala_Lumpur')->format('j M Y, g:i A').' MYT') ?></dd>
-                    </div>
-                </dl>
-
-                <div class="document-links">
-                    <a href="<?= e(route('admin.business.document', [$business, 'certificate'])) ?>" target="_blank" rel="noopener">
-                        <img src="/images/figma/verification/file-check.svg" alt="">
-                        SSM registration certificate
-                    </a>
-                    <a href="<?= e(route('admin.business.document', [$business, 'profile'])) ?>" target="_blank" rel="noopener">
-                        <img src="/images/figma/verification/file-check.svg" alt="">
-                        SSM company profile
-                    </a>
-                </div>
-
-                <?php if ($business->review_note) { ?>
-                    <div class="review-note">
-                        <strong>Review note</strong>
-                        <p><?= e($business->review_note) ?></p>
-                    </div>
-                <?php } ?>
-
-                <div class="application-actions">
-                    <?php if ($business->account_status !== 'approved') { ?>
-                        <form method="POST" action="<?= e(route('admin.business.approve', $business)) ?>">
-                            <?= csrf_field() ?>
-                            <button class="admin-primary" type="submit">Approve business</button>
-                        </form>
-                    <?php } else { ?>
-                        <span class="application-approval">
-                            ✓ Verified SME &middot; Approved on <?= $business->reviewed_at ? e($business->reviewed_at->timezone('Asia/Kuala_Lumpur')->format('j M Y')) : 'Record' ?>
-                        </span>
-                    <?php } ?>
-                    <div class="application-decision-buttons" data-business-name="<?= e($business->business_name) ?>">
-                        <button class="admin-warning" type="button" data-review-url="<?= e(route('admin.business.request-changes', $business)) ?>" data-review-action="request_changes">Request changes</button>
-                        <button class="admin-danger" type="button" data-review-url="<?= e(route('admin.business.reject', $business)) ?>" data-review-action="reject">Reject</button>
-                    </div>
-                </div>
-            </article>
+        <?php if ($businesses->isNotEmpty()) { ?>
+            <div class="application-view-switch" role="group" aria-label="Application view">
+                <button type="button" class="admin-outline" data-application-view="table" aria-controls="application-table" aria-pressed="false">Table</button>
+                <button type="button" class="admin-outline" data-application-view="catalog" aria-controls="application-catalog" aria-pressed="true">Catalog Grid</button>
+            </div>
         <?php } ?>
+        <div class="application-table" id="application-table" hidden>
+            <table>
+                <thead>
+                    <tr><th scope="col">Business</th><th scope="col">SSM number</th><th scope="col">Industry</th><th scope="col">Submitted Date</th><th scope="col">Status</th></tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($businesses as $business) { ?>
+                        <tr>
+                            <th scope="row"><?= e($business->business_name ?: $business->name) ?></th>
+                            <td><?= e($business->business_registration_number) ?></td>
+                            <td><?= e($business->industry) ?></td>
+                            <td><?= e($business->created_at?->timezone('Asia/Kuala_Lumpur')->format('j M Y')) ?></td>
+                            <td><span class="application-status status-<?= e($business->account_status) ?>"><?= e(ucfirst($business->account_status)) ?></span></td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
+        <div class="application-catalog" id="application-catalog">
+            <?php foreach ($businesses as $business) { ?>
+                <?php
+                $bizInitials = strtoupper(substr($business->business_name ?: $business->name, 0, 2));
+                $fullAddress = implode(', ', array_filter([
+                    $business->registered_address,
+                    $business->postcode,
+                    $business->city,
+                    $business->state,
+                ]));
+                ?>
+                <article class="application-card" id="business-card-<?= $business->id ?>">
+                    <div class="application-heading">
+                        <div class="application-identity">
+                            <div class="business-profile-avatar">
+                                <?php if ($business->profile_image) { ?>
+                                    <img src="<?= e($business->profile_image_url) ?>" alt="<?= e($business->business_name) ?>">
+                                <?php } else { ?>
+                                    <span><?= e($bizInitials) ?></span>
+                                <?php } ?>
+                            </div>
+                            <div>
+                                <h3><?= e($business->business_name) ?></h3>
+                                <p>
+                                    @<?= e($business->name) ?> &middot; <?= e($business->email) ?> &middot; <?= e($business->business_phone) ?>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="application-heading-actions">
+                            <button type="button" class="btn-view-biz-profile" onclick='openBusinessModal(<?= json_encode([
+                                'id' => $business->id,
+                                'business_name' => $business->business_name,
+                                'name' => $business->name,
+                                'email' => $business->email,
+                                'phone' => $business->business_phone,
+                                'registration_no' => $business->business_registration_number,
+                                'industry' => $business->industry,
+                                'address' => $fullAddress,
+                                'city' => $business->city,
+                                'state' => $business->state,
+                                'status' => ucfirst($business->account_status),
+                                'image' => $business->profile_image_url,
+                                'inventory_count' => $business->inventory_items_count ?? 0,
+                                'listings_count' => $business->marketplace_listings_count ?? 0,
+                                'review_note' => $business->review_note,
+                                'submitted_at' => $business->created_at?->timezone('Asia/Kuala_Lumpur')->format('j M Y, g:i A').' MYT',
+                                'approve_url' => $business->account_status !== 'approved' ? route('admin.business.approve', $business) : null,
+                                'request_changes_url' => route('admin.business.request-changes', $business),
+                                'reject_url' => route('admin.business.reject', $business),
+                                'cert_url' => route('admin.business.document', [$business, 'certificate']),
+                                'profile_url' => route('admin.business.document', [$business, 'profile']),
+                            ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)'>
+                                View Profile
+                            </button>
+                            <span class="application-status status-<?= e($business->account_status) ?>">
+                                <?= e(ucfirst($business->account_status)) ?>
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="application-card-summary"><?= e($business->industry) ?> &middot; <?= e($business->city) ?>, <?= e($business->state) ?></p>
+                </article>
+            <?php } ?>
+        </div>
     </section>
 </main>
 <dialog class="admin-review-dialog" id="admin-review-dialog" aria-labelledby="admin-review-title" aria-describedby="admin-review-business">
@@ -226,72 +231,86 @@ $unreadNotificationsCount = $unreadNotificationsCount ?? 0;
 </dialog>
 
 <!-- Full Business Profile Modal for Admin -->
-<div class="admin-modal-backdrop" id="admin-biz-modal" style="display:none;" onclick="if(event.target === this) closeBusinessModal()">
-    <div class="admin-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-admin-title">
-        <div class="admin-modal-header">
-            <h3 id="modal-admin-title">Company Profile Details</h3>
-            <button type="button" class="admin-modal-close" onclick="closeBusinessModal()" aria-label="Close">&times;</button>
-        </div>
-        <div class="admin-modal-body">
-            <div style="display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);">
-                <div id="modal-biz-avatar" class="business-profile-avatar" style="width:64px;height:64px;">
-                    <span id="modal-biz-initials" style="font-size:22px;">EC</span>
-                </div>
-                <div>
-                    <h2 id="modal-biz-name" style="margin:0 0 3px;font-size:18px;color:var(--admin-profile-heading,#123321);">Company Name</h2>
-                    <span id="modal-biz-status" class="application-status status-approved">Approved</span>
-                    <span id="modal-biz-username" style="margin-left:8px;font-size:12px;color:var(--muted);">@username</span>
-                </div>
+<dialog class="admin-modal-dialog" id="admin-biz-modal" aria-labelledby="modal-admin-title">
+    <div class="admin-modal-header">
+        <h3 id="modal-admin-title">Company Profile Details</h3>
+        <button type="button" class="admin-modal-close" onclick="closeBusinessModal()" aria-label="Close">&times;</button>
+    </div>
+    <div class="admin-modal-body">
+        <div style="display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line);">
+            <div id="modal-biz-avatar" class="business-profile-avatar" style="width:64px;height:64px;">
+                <span id="modal-biz-initials" style="font-size:22px;">EC</span>
             </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--admin-profile-surface,#fbfdfa);border:1px solid var(--admin-profile-border,#e1e9df);border-radius:8px;padding:14px 16px;">
-                <div>
-                    <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">SSM Number</small>
-                    <span id="modal-biz-ssm" style="font-size:12px;font-weight:600;color:var(--admin-profile-text,#183624);">-</span>
-                </div>
-                <div>
-                    <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">Industry</small>
-                    <span id="modal-biz-industry" style="font-size:12px;font-weight:600;color:var(--admin-profile-text,#183624);">-</span>
-                </div>
-                <div>
-                    <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">Phone</small>
-                    <span id="modal-biz-phone" style="font-size:12px;font-weight:600;color:var(--admin-profile-text,#183624);">-</span>
-                </div>
-                <div>
-                    <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">Email</small>
-                    <span id="modal-biz-email" style="font-size:12px;font-weight:600;color:var(--admin-profile-text,#183624);">-</span>
-                </div>
-                <div style="grid-column:1 / -1;">
-                    <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">Registered Address</small>
-                    <span id="modal-biz-address" style="font-size:12px;color:var(--admin-profile-text,#183624);">-</span>
-                </div>
-                <div>
-                    <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">Inventory Stock</small>
-                    <span id="modal-biz-inv" style="font-size:12px;font-weight:600;color:var(--admin-profile-text,#183624);">0 items</span>
-                </div>
-                <div>
-                    <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">Marketplace Listings</small>
-                    <span id="modal-biz-listings" style="font-size:12px;font-weight:600;color:var(--admin-profile-text,#183624);">0 listings</span>
-                </div>
-            </div>
-
-            <div style="display:flex;flex-direction:column;gap:8px;">
-                <strong style="font-size:12px;color:var(--admin-profile-heading,#123321);">Submitted SSM Documentation</strong>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                    <a id="modal-cert-link" href="#" target="_blank" rel="noopener" class="admin-outline" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:6px 12px;">
-                        <span>📄 Download SSM Certificate</span>
-                    </a>
-                    <a id="modal-profile-link" href="#" target="_blank" rel="noopener" class="admin-outline" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:6px 12px;">
-                        <span>📊 Download SSM Profile</span>
-                    </a>
-                </div>
+            <div>
+                <h2 id="modal-biz-name" style="margin:0 0 3px;font-size:18px;color:var(--admin-profile-heading,#123321);">Company Name</h2>
+                <span id="modal-biz-status" class="application-status status-approved">Approved</span>
+                <span id="modal-biz-username" style="margin-left:8px;font-size:12px;color:var(--muted);">@username</span>
             </div>
         </div>
-        <div class="admin-modal-footer">
-            <button type="button" class="admin-outline" onclick="closeBusinessModal()">Close</button>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--admin-profile-surface,#fbfdfa);border:1px solid var(--admin-profile-border,#e1e9df);border-radius:8px;padding:14px 16px;">
+            <div>
+                <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">SSM Number</small>
+                <span id="modal-biz-ssm" style="font-size:12px;font-weight:600;color:var(--admin-profile-text,#183624);">-</span>
+            </div>
+            <div>
+                <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">Industry</small>
+                <span id="modal-biz-industry" style="font-size:12px;font-weight:600;color:var(--admin-profile-text,#183624);">-</span>
+            </div>
+            <div>
+                <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">Phone</small>
+                <span id="modal-biz-phone" style="font-size:12px;font-weight:600;color:var(--admin-profile-text,#183624);">-</span>
+            </div>
+            <div>
+                <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">Email</small>
+                <span id="modal-biz-email" style="font-size:12px;font-weight:600;color:var(--admin-profile-text,#183624);">-</span>
+            </div>
+            <div style="grid-column:1 / -1;">
+                <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">Registered Address</small>
+                <span id="modal-biz-address" style="font-size:12px;color:var(--admin-profile-text,#183624);">-</span>
+            </div>
+            <div>
+                <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">Inventory Stock</small>
+                <span id="modal-biz-inv" style="font-size:12px;font-weight:600;color:var(--admin-profile-text,#183624);">0 items</span>
+            </div>
+            <div>
+                <small style="display:block;font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700;">Marketplace Listings</small>
+                <span id="modal-biz-listings" style="font-size:12px;font-weight:600;color:var(--admin-profile-text,#183624);">0 listings</span>
+            </div>
+        </div>
+
+        <div>
+            <strong>Submitted Date</strong>
+            <div id="modal-biz-submitted"></div>
+        </div>
+        <div class="review-note" id="modal-biz-review-note" hidden>
+            <strong>Review note</strong>
+            <p></p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+            <strong style="font-size:12px;color:var(--admin-profile-heading,#123321);">Submitted SSM Documentation</strong>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a id="modal-cert-link" href="#" target="_blank" rel="noopener" class="admin-outline" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:6px 12px;">
+                    <span>SSM registration certificate</span>
+                </a>
+                <a id="modal-profile-link" href="#" target="_blank" rel="noopener" class="admin-outline" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:6px 12px;">
+                    <span>SSM company profile</span>
+                </a>
+            </div>
         </div>
     </div>
-</div>
+    <div class="admin-modal-footer">
+        <form id="profile-approve-form" method="POST" hidden>
+            <?= csrf_field() ?>
+            <button type="submit" class="admin-primary">Approve business</button>
+        </form>
+        <div class="application-decision-buttons" id="profile-review-actions">
+            <button type="button" class="admin-warning" data-review-url="" data-review-action="request_changes">Request changes</button>
+            <button type="button" class="admin-danger" data-review-url="" data-review-action="reject">Reject</button>
+        </div>
+        <button type="button" class="admin-outline" onclick="closeBusinessModal()">Close</button>
+    </div>
+</dialog>
 
 <script>
 const reviewDialog = document.getElementById('admin-review-dialog');
@@ -330,27 +349,66 @@ function openBusinessModal(biz) {
 
     var avatarBox = document.getElementById('modal-biz-avatar');
     if (biz.image) {
-        avatarBox.innerHTML = '<img src="' + biz.image + '" alt="' + (biz.business_name || '') + '">';
+        const image = document.createElement('img');
+        image.src = biz.image;
+        image.alt = '';
+        avatarBox.replaceChildren(image);
     } else {
         var initials = (biz.business_name || biz.name || 'EC').substring(0, 2).toUpperCase();
-        avatarBox.innerHTML = '<span style="font-size:22px;font-weight:700;color:var(--green);">' + initials + '</span>';
+        const initialsLabel = document.createElement('span');
+        initialsLabel.textContent = initials;
+        avatarBox.replaceChildren(initialsLabel);
     }
 
     document.getElementById('modal-cert-link').href = biz.cert_url || '#';
     document.getElementById('modal-profile-link').href = biz.profile_url || '#';
 
-    var modal = document.getElementById('admin-biz-modal');
-    if (modal) modal.style.display = 'flex';
+    const modal = document.getElementById('admin-biz-modal');
+    document.getElementById('modal-biz-submitted').textContent = biz.submitted_at;
+    const note = document.getElementById('modal-biz-review-note');
+    note.hidden = !biz.review_note;
+    note.querySelector('p').textContent = biz.review_note || '';
+
+    const approve = document.getElementById('profile-approve-form');
+    approve.hidden = !biz.approve_url;
+    approve.action = biz.approve_url || '';
+    const actions = document.getElementById('profile-review-actions');
+    actions.dataset.businessName = biz.business_name || biz.name;
+    actions.querySelector('[data-review-action="request_changes"]').dataset.reviewUrl = biz.request_changes_url;
+    actions.querySelector('[data-review-action="reject"]').dataset.reviewUrl = biz.reject_url;
+    modal.showModal();
 }
 
 function closeBusinessModal() {
-    var modal = document.getElementById('admin-biz-modal');
-    if (modal) modal.style.display = 'none';
+    const modal = document.getElementById('admin-biz-modal');
+    modal.close();
 }
 
-document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-        closeBusinessModal();
+const applicationViewButtons = document.querySelectorAll('[data-application-view]');
+const applicationTable = document.getElementById('application-table');
+const applicationCatalog = document.getElementById('application-catalog');
+
+function showApplicationView(view) {
+    applicationTable.hidden = view !== 'table';
+    applicationCatalog.hidden = view !== 'catalog';
+    applicationViewButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.applicationView === view));
+    });
+}
+
+applicationViewButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        if (button.dataset.applicationView === 'table' && location.hash.startsWith('#business-card-')) {
+            history.replaceState(null, '', '#admin-applications');
+        }
+        showApplicationView(button.dataset.applicationView);
+    });
+});
+
+window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#business-card-')) {
+        showApplicationView('catalog');
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
 });
 </script>

@@ -52,9 +52,7 @@ class AdminReportService
 
         $validPayment = fn (Builder $query): Builder => $this->usablePayment($query)
             ->where('paid_at', '>=', $start)->where('paid_at', '<', $until);
-        $eligibleOrders = (clone $orders)->where('payment_status', 'paid')->where('listing_type', 'buy')->where('total_price', '>', 0)
-            ->where(fn (Builder $query): Builder => $query->whereNull('status')->orWhereNotIn('status', ['cancelled', 'declined']))
-            ->where(fn (Builder $query): Builder => $query->whereNull('delivery_status')->orWhere('delivery_status', '!=', 'cancelled'));
+        $eligibleOrders = $this->eligiblePaidOrders(clone $orders);
         $paidOrders = (clone $eligibleOrders)->whereHas('payment', $validPayment)->with('payment');
 
         $days = $start->diffInDays($end);
@@ -172,6 +170,46 @@ class AdminReportService
     }
 
     /** @param Builder<Payment> $query */
+    /**
+     * @return array{amount: int, orders: int, months: array<string, array{amount: int, orders: int}>}
+     */
+    public function marketplaceSummary(): array
+    {
+        $now = CarbonImmutable::now();
+        $months = [];
+        for ($month = $now->startOfMonth()->subMonths(5); $month <= $now; $month = $month->addMonth()) {
+            $months[$month->format('M Y')] = ['amount' => 0, 'orders' => 0];
+        }
+
+        $totalAmount = 0;
+        $totalOrders = 0;
+        $orders = $this->eligiblePaidOrders(MaterialExchange::query())
+            ->whereHas('payment', fn (Builder $query): Builder => $this->usablePayment($query)->where('paid_at', '<=', $now))
+            ->with('payment');
+
+        foreach ($orders->select('material_exchange.id')->lazyById(250) as $order) {
+            $payment = $order->payment;
+            $amount = strtoupper(trim((string) $payment->currency)) === 'MYR' ? $this->hundredths((string) $payment->amount) : 0;
+            $totalAmount += $amount;
+            $totalOrders++;
+
+            $label = $payment->paid_at->format('M Y');
+            if (isset($months[$label])) {
+                $months[$label]['amount'] += $amount;
+                $months[$label]['orders']++;
+            }
+        }
+
+        return ['amount' => $totalAmount, 'orders' => $totalOrders, 'months' => $months];
+    }
+
+    private function eligiblePaidOrders(Builder $query): Builder
+    {
+        return $query->where('payment_status', 'paid')->where('listing_type', 'buy')->where('total_price', '>', 0)
+            ->where(fn (Builder $query): Builder => $query->whereNull('status')->orWhereNotIn('status', ['cancelled', 'declined']))
+            ->where(fn (Builder $query): Builder => $query->whereNull('delivery_status')->orWhere('delivery_status', '!=', 'cancelled'));
+    }
+
     private function usablePayment(Builder $query): Builder
     {
         return $query->where('status', 'paid')->where('amount', '>', 0)->whereNotNull('paid_at')

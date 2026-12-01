@@ -34,6 +34,27 @@ class AdminReportTest extends TestCase
         Http::preventStrayRequests();
     }
 
+    public function test_admin_dashboard_summarizes_confirmed_marketplace_purchases_by_payment_month(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Dashboard seller');
+        $buyer = $this->business('Dashboard buyer');
+        $order = $this->order($seller, $buyer, ['created_at' => '2026-08-01 09:00:00']);
+        $this->payment($order, ['amount' => '15.25', 'paid_at' => '2026-11-03 10:00:00']);
+        $this->payment($this->order($seller, $buyer), ['amount' => '10.50', 'paid_at' => '2026-05-01 09:00:00']);
+        $this->payment($this->order($seller, $buyer), ['status' => 'refunded']);
+        $this->order($seller, $buyer, ['payment_status' => 'pending']);
+
+        $response = $this->get(route('admin.dashboard'))->assertOk()->assertSee('RM 25.75');
+        $summary = $response->viewData('marketplaceSummary');
+
+        $this->assertSame(2575, $summary['amount']);
+        $this->assertSame(2, $summary['orders']);
+        $this->assertCount(6, $summary['months']);
+        $this->assertSame(['amount' => 1525, 'orders' => 1], $summary['months']['Nov 2026']);
+        $this->assertSame(['amount' => 0, 'orders' => 0], $summary['months']['Aug 2026']);
+    }
+
     public function test_guest_cannot_access_admin_reports(): void
     {
         $this->get(route('admin.reports'))->assertRedirect(route('login'));

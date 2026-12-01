@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AdminNotification;
 use App\Models\BusinessNotification;
 use App\Models\User;
+use App\Services\AdminReportService;
 use App\Services\BusinessMailNotifier;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\JsonResponse;
@@ -19,9 +20,10 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class AdminDashboardController extends Controller
 {
-    public function index(): View
+    public function index(AdminReportService $reports): View
     {
         return view('admin.dashboard', [
+            'marketplaceSummary' => $reports->marketplaceSummary(),
             'businesses' => User::query()
                 ->withCount(['inventoryItems', 'marketplaceListings'])
                 ->latest()

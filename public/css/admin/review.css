@@ -552,3 +552,13 @@
 .inventory-company-actions { flex-wrap: wrap; }
 .inventory-company-identity .business-profile-avatar { width: 38px; height: 38px; border-width: 1px; }
 .inventory-company-identity .business-profile-avatar span { font-size: 13px; }
+.admin-review-star { color: #a96c0a; }
+.admin-review-ranking { margin-top: 24px; }
+.admin-review-ranking h2 { margin: 0; font-size: 18px; }
+.admin-review-ranking ol { margin-top: 16px; }
+.admin-review-ranking li { grid-template-columns: minmax(100px, 1fr) minmax(60px, 2fr) auto; }
+.admin-review-ranking .inventory-stock-track span { background: #9b681b; }
+.admin-reviews-received { margin: 0 0 16px; font-size: 18px; color: var(--green); }
+.admin-review-entry header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.admin-review-entry header .admin-muted { margin-bottom: 6px; }
+.admin-review-feedback { white-space: pre-wrap; overflow-wrap: anywhere; }

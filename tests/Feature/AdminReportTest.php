@@ -90,6 +90,36 @@ class AdminReportTest extends TestCase
         $this->assertFalse(\App\Models\MarketplaceListing::query()->visibleInMarketplace()->whereKey($item->id)->exists());
     }
 
+    public function test_admin_can_rank_buyer_reviews_and_remove_feedback_without_changing_the_rating(): void
+    {
+        $seller = $this->business('Rated Seller');
+        $buyer = $this->business('Review Buyer');
+        $other = $this->business('Unrelated Company');
+        $order = $this->order($seller, $buyer);
+        $review = \App\Models\MarketplaceReview::create([
+            'item_id' => $order->item_id,
+            'material_exchange_id' => $order->id,
+            'seller_business_id' => $seller->id,
+            'reviewer_business_id' => $buyer->id,
+            'rating' => 5,
+            'comment' => 'Text to moderate',
+            'exchange_type' => 'buy',
+        ]);
+
+        $url = route('admin.reviews.feedback', [$seller, $review]);
+        $this->actingAs($buyer)->patchJson($url)->assertUnauthorized();
+        $this->signInAdmin();
+        $response = $this->get(route('admin.reviews'))->assertOk()->assertSee('Top companies by buyer rating');
+        $this->assertSame($seller->id, $response->viewData('ranking')->first()->id);
+        $this->get(route('admin.reviews.show', [$seller, 'role' => 'buyer']))->assertSee('Text to moderate')->assertDontSee('Given as buyer');
+        $this->get(route('admin.reviews.show', [$buyer, 'role' => 'buyer']))->assertDontSee('Text to moderate');
+        $this->get(route('admin.reviews.show', $seller))->assertSee('Text to moderate');
+        $this->patch(route('admin.reviews.feedback', [$other, $review]))->assertNotFound();
+        $this->patch(route('admin.reviews.feedback', [$buyer, $review]))->assertNotFound();
+        $this->patch($url)->assertRedirect(route('admin.reviews.show', $seller));
+        $this->assertDatabaseHas('marketplace_review', ['id' => $review->id, 'comment' => '', 'rating' => 5]);
+    }
+
     public function test_guest_cannot_access_admin_reports(): void
     {
         $this->get(route('admin.reports'))->assertRedirect(route('login'));

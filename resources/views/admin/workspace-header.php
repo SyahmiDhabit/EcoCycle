@@ -96,14 +96,14 @@
             ['Dashboard', route('admin.dashboard').'#admin-overview', 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'],
             ['Business Management', route('admin.dashboard').'#admin-applications', 'M3 21h18M5 21V7h14v14M9 7V3h6v4M9 11h1m4 0h1m-6 4h1m4 0h1'],
             ['Inventory Management', route('admin.inventory'), 'm12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5m-9 5v8'],
-            ['Review Management', null, 'm12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9L12 3z'],
+            ['Review Management', route('admin.reviews'), 'm12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9L12 3z'],
             ['Reports & Analytics', route('admin.reports'), 'M3 3v18h18M8 16v-4m5 4V8m5 8V5'],
             ['Settings', null, 'M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4'],
         ];
         ?>
         <?php foreach ($adminMenuItems as [$label, $destination, $iconPath]) { ?>
             <?php if ($destination) { ?>
-                <a class="admin-nav-item" href="<?= e($destination) ?>"<?= str_starts_with($destination, route('admin.reports')) && request()->routeIs('admin.reports') || ($destination === route('admin.inventory') && request()->routeIs('admin.inventory*')) ? ' aria-current="page"' : '' ?>>
+                <a class="admin-nav-item" href="<?= e($destination) ?>"<?= str_starts_with($destination, route('admin.reports')) && request()->routeIs('admin.reports') || ($destination === route('admin.inventory') && request()->routeIs('admin.inventory*')) || ($destination === route('admin.reviews') && request()->routeIs('admin.reviews*')) ? ' aria-current="page"' : '' ?>>
             <?php } else { ?>
                 <span class="admin-nav-item" aria-disabled="true">
             <?php } ?>

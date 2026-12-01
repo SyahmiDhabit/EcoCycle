@@ -562,3 +562,20 @@
 .admin-review-entry header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .admin-review-entry header .admin-muted { margin-bottom: 6px; }
 .admin-review-feedback { white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-settings-forms h2 { margin: 0; font-size: 18px; color: var(--green); }
+.admin-settings-forms form { display: grid; gap: 6px; margin-top: 14px; }
+.admin-settings-forms label { margin-top: 8px; font-weight: 700; }
+.admin-settings-forms input {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+}
+.admin-settings-forms .admin-muted { margin-top: 0; }
+.admin-settings-forms button { justify-self: start; margin-top: 12px; }
+.admin-settings-forms ul.admin-alert { padding-inline-start: 28px; }
+.admin-settings-pagination { padding: 0 20px 16px; }

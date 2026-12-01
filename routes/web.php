@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Admin\AdminReviewController;
 use App\Http\Controllers\Admin\AdminInventoryController;
 use App\Http\Controllers\Admin\AdminReportController;
@@ -129,6 +130,9 @@ Route::patch('/admin/inventory/{company}/items/{item}', [AdminInventoryControlle
 Route::get('/admin/reviews', [AdminReviewController::class, 'index'])->middleware('auth:admin')->name('admin.reviews');
 Route::get('/admin/reviews/{company}', [AdminReviewController::class, 'show'])->middleware('auth:admin')->name('admin.reviews.show');
 Route::patch('/admin/reviews/{company}/{review}/feedback', [AdminReviewController::class, 'removeFeedback'])->middleware('auth:admin')->name('admin.reviews.feedback');
+Route::get('/admin/settings', [AdminSettingsController::class, 'index'])->middleware('auth:admin')->name('admin.settings');
+Route::patch('/admin/settings/profile', [AdminSettingsController::class, 'update'])->middleware(['auth:admin', 'throttle:10,1'])->name('admin.settings.profile');
+Route::post('/admin/settings/administrators', [AdminSettingsController::class, 'store'])->middleware(['auth:admin', 'throttle:10,1'])->name('admin.settings.administrators');
 Route::get('/admin/reports', [AdminReportController::class, 'index'])->middleware('auth:admin')->name('admin.reports');
 Route::post('/admin/notifications/{notification}/read', [AdminDashboardController::class, 'markNotificationRead'])->whereNumber('notification')->middleware('auth:admin')->name('admin.notifications.read');
 Route::post('/admin/notifications/mark-read', [AdminDashboardController::class, 'markAllNotificationsRead'])->middleware('auth:admin')->name('admin.notifications.mark-read');

@@ -15,6 +15,39 @@ class AdminReviewTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_settings_require_an_admin_and_current_password_for_account_changes(): void
+    {
+        $admin = Administrator::create(['name' => 'settings-admin', 'email' => 'settings-admin@example.test', 'password' => 'existing123']);
+        $business = User::factory()->create();
+        $newAccount = [
+            'name' => 'new-review-admin',
+            'email' => 'NEW-REVIEW-ADMIN@example.test',
+            'password' => 'newadmin123',
+            'password_confirmation' => 'newadmin123',
+            'current_password' => 'existing123',
+        ];
+
+        $this->actingAs($business, 'web')->postJson(route('admin.settings.administrators'), $newAccount)->assertUnauthorized();
+        $this->actingAs($admin, 'admin')->get(route('admin.settings'))->assertOk()->assertSee('Add administrator');
+
+        $this->post(route('admin.settings.administrators'), [...$newAccount, 'current_password' => 'incorrect'])
+            ->assertSessionHasErrorsIn('account', ['current_password']);
+        $this->assertDatabaseMissing('administrator', ['name' => 'new-review-admin']);
+
+        $this->post(route('admin.settings.administrators'), [...$newAccount, 'email' => $business->email])
+            ->assertSessionHasErrorsIn('account', ['email']);
+
+        $this->post(route('admin.settings.administrators'), $newAccount)->assertRedirect(route('admin.settings'));
+        $created = Administrator::query()->where('name', 'new-review-admin')->firstOrFail();
+        $this->assertSame('new-review-admin@example.test', $created->email);
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('newadmin123', $created->password));
+
+        $this->patch(route('admin.settings.profile'), [
+            'name' => 'renamed-admin', 'email' => $admin->email, 'current_password' => 'existing123',
+        ])->assertRedirect(route('admin.settings'));
+        $this->assertSame('renamed-admin', $admin->refresh()->name);
+    }
+
     public function test_admin_can_approve_business_and_foreign_key_is_saved(): void
     {
         Mail::fake();

@@ -43,7 +43,7 @@ $unreadNotificationsCount = $unreadNotificationsCount ?? 0;
     <?php } ?>
 
     <div class="admin-dashboard-overview">
-        <header class="admin-title admin-welcome">
+        <header class="admin-title admin-page-heading">
             <div>
                 <h1>Welcome, Administrator</h1>
                 <p class="admin-muted">Track business registrations and review applications that need your attention.</p>
@@ -120,101 +120,109 @@ $unreadNotificationsCount = $unreadNotificationsCount ?? 0;
         </section>
     </div>
 
-    <section class="application-list" id="admin-applications">
-        <h2>Submitted applications <span><?= $businesses->count() ?></span></h2>
-        <?php if ($businesses->isEmpty()) { ?>
-            <p class="admin-empty">No business applications have been submitted yet.</p>
-        <?php } ?>
-
-        <?php if ($businesses->isNotEmpty()) { ?>
-            <div class="application-view-switch" role="group" aria-label="Application view">
-                <button type="button" class="admin-outline" data-application-view="table" aria-controls="application-table" aria-pressed="false">Table</button>
-                <button type="button" class="admin-outline" data-application-view="catalog" aria-controls="application-catalog" aria-pressed="true">Catalog Grid</button>
+    <div id="admin-applications">
+        <header class="admin-title admin-page-heading">
+            <div>
+                <h1>Business Management</h1>
+                <p class="admin-muted">Review business profiles and SSM documents, then approve applications, request changes or reject them.</p>
             </div>
-        <?php } ?>
-        <div class="application-table" id="application-table" hidden>
-            <table>
-                <thead>
-                    <tr><th scope="col">Business</th><th scope="col">SSM number</th><th scope="col">Industry</th><th scope="col">Submitted Date</th><th scope="col">Status</th></tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($businesses as $business) { ?>
-                        <tr>
-                            <th scope="row"><?= e($business->business_name ?: $business->name) ?></th>
-                            <td><?= e($business->business_registration_number) ?></td>
-                            <td><?= e($business->industry) ?></td>
-                            <td><?= e($business->created_at?->timezone('Asia/Kuala_Lumpur')->format('j M Y')) ?></td>
-                            <td><span class="application-status status-<?= e($business->account_status) ?>"><?= e(ucfirst($business->account_status)) ?></span></td>
-                        </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
-        </div>
-        <div class="application-catalog" id="application-catalog">
-            <?php foreach ($businesses as $business) { ?>
-                <?php
-                $bizInitials = strtoupper(substr($business->business_name ?: $business->name, 0, 2));
-                $fullAddress = implode(', ', array_filter([
-                    $business->registered_address,
-                    $business->postcode,
-                    $business->city,
-                    $business->state,
-                ]));
-                ?>
-                <article class="application-card" id="business-card-<?= $business->id ?>">
-                    <div class="application-heading">
-                        <div class="application-identity">
-                            <div class="business-profile-avatar">
-                                <?php if ($business->profile_image) { ?>
-                                    <img src="<?= e($business->profile_image_url) ?>" alt="<?= e($business->business_name) ?>">
-                                <?php } else { ?>
-                                    <span><?= e($bizInitials) ?></span>
-                                <?php } ?>
-                            </div>
-                            <div>
-                                <h3><?= e($business->business_name) ?></h3>
-                                <p>
-                                    @<?= e($business->name) ?> &middot; <?= e($business->email) ?> &middot; <?= e($business->business_phone) ?>
-                                </p>
-                            </div>
-                        </div>
-                        <div class="application-heading-actions">
-                            <button type="button" class="btn-view-biz-profile" onclick='openBusinessModal(<?= json_encode([
-                                'id' => $business->id,
-                                'business_name' => $business->business_name,
-                                'name' => $business->name,
-                                'email' => $business->email,
-                                'phone' => $business->business_phone,
-                                'registration_no' => $business->business_registration_number,
-                                'industry' => $business->industry,
-                                'address' => $fullAddress,
-                                'city' => $business->city,
-                                'state' => $business->state,
-                                'status' => ucfirst($business->account_status),
-                                'image' => $business->profile_image_url,
-                                'inventory_count' => $business->inventory_items_count ?? 0,
-                                'listings_count' => $business->marketplace_listings_count ?? 0,
-                                'review_note' => $business->review_note,
-                                'submitted_at' => $business->created_at?->timezone('Asia/Kuala_Lumpur')->format('j M Y, g:i A').' MYT',
-                                'approve_url' => $business->account_status !== 'approved' ? route('admin.business.approve', $business) : null,
-                                'request_changes_url' => route('admin.business.request-changes', $business),
-                                'reject_url' => route('admin.business.reject', $business),
-                                'cert_url' => route('admin.business.document', [$business, 'certificate']),
-                                'profile_url' => route('admin.business.document', [$business, 'profile']),
-                            ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)'>
-                                View Profile
-                            </button>
-                            <span class="application-status status-<?= e($business->account_status) ?>">
-                                <?= e(ucfirst($business->account_status)) ?>
-                            </span>
-                        </div>
-                    </div>
-
-                    <p class="application-card-summary"><?= e($business->industry) ?> &middot; <?= e($business->city) ?>, <?= e($business->state) ?></p>
-                </article>
+        </header>
+        <section class="application-list">
+            <h2>Submitted applications <span><?= $businesses->count() ?></span></h2>
+            <?php if ($businesses->isEmpty()) { ?>
+                <p class="admin-empty">No business applications have been submitted yet.</p>
             <?php } ?>
-        </div>
-    </section>
+
+            <?php if ($businesses->isNotEmpty()) { ?>
+                <div class="application-view-switch" role="group" aria-label="Application view">
+                    <button type="button" class="admin-outline" data-application-view="table" aria-controls="application-table" aria-pressed="false">Table</button>
+                    <button type="button" class="admin-outline" data-application-view="catalog" aria-controls="application-catalog" aria-pressed="true">Catalog Grid</button>
+                </div>
+            <?php } ?>
+            <div class="application-table" id="application-table" hidden>
+                <table>
+                    <thead>
+                        <tr><th scope="col">Business</th><th scope="col">SSM number</th><th scope="col">Industry</th><th scope="col">Submitted Date</th><th scope="col">Status</th></tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($businesses as $business) { ?>
+                            <tr>
+                                <th scope="row"><?= e($business->business_name ?: $business->name) ?></th>
+                                <td><?= e($business->business_registration_number) ?></td>
+                                <td><?= e($business->industry) ?></td>
+                                <td><?= e($business->created_at?->timezone('Asia/Kuala_Lumpur')->format('j M Y')) ?></td>
+                                <td><span class="application-status status-<?= e($business->account_status) ?>"><?= e(ucfirst($business->account_status)) ?></span></td>
+                            </tr>
+                        <?php } ?>
+                    </tbody>
+                </table>
+            </div>
+            <div class="application-catalog" id="application-catalog">
+                <?php foreach ($businesses as $business) { ?>
+                    <?php
+                    $bizInitials = strtoupper(substr($business->business_name ?: $business->name, 0, 2));
+                    $fullAddress = implode(', ', array_filter([
+                        $business->registered_address,
+                        $business->postcode,
+                        $business->city,
+                        $business->state,
+                    ]));
+                    ?>
+                    <article class="application-card" id="business-card-<?= $business->id ?>">
+                        <div class="application-heading">
+                            <div class="application-identity">
+                                <div class="business-profile-avatar">
+                                    <?php if ($business->profile_image) { ?>
+                                        <img src="<?= e($business->profile_image_url) ?>" alt="<?= e($business->business_name) ?>">
+                                    <?php } else { ?>
+                                        <span><?= e($bizInitials) ?></span>
+                                    <?php } ?>
+                                </div>
+                                <div>
+                                    <h3><?= e($business->business_name) ?></h3>
+                                    <p>
+                                        @<?= e($business->name) ?> &middot; <?= e($business->email) ?> &middot; <?= e($business->business_phone) ?>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="application-heading-actions">
+                                <button type="button" class="btn-view-biz-profile" onclick='openBusinessModal(<?= json_encode([
+                                    'id' => $business->id,
+                                    'business_name' => $business->business_name,
+                                    'name' => $business->name,
+                                    'email' => $business->email,
+                                    'phone' => $business->business_phone,
+                                    'registration_no' => $business->business_registration_number,
+                                    'industry' => $business->industry,
+                                    'address' => $fullAddress,
+                                    'city' => $business->city,
+                                    'state' => $business->state,
+                                    'status' => ucfirst($business->account_status),
+                                    'image' => $business->profile_image_url,
+                                    'inventory_count' => $business->inventory_items_count ?? 0,
+                                    'listings_count' => $business->marketplace_listings_count ?? 0,
+                                    'review_note' => $business->review_note,
+                                    'submitted_at' => $business->created_at?->timezone('Asia/Kuala_Lumpur')->format('j M Y, g:i A').' MYT',
+                                    'approve_url' => $business->account_status !== 'approved' ? route('admin.business.approve', $business) : null,
+                                    'request_changes_url' => route('admin.business.request-changes', $business),
+                                    'reject_url' => route('admin.business.reject', $business),
+                                    'cert_url' => route('admin.business.document', [$business, 'certificate']),
+                                    'profile_url' => route('admin.business.document', [$business, 'profile']),
+                                ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)'>
+                                    View Profile
+                                </button>
+                                <span class="application-status status-<?= e($business->account_status) ?>">
+                                    <?= e(ucfirst($business->account_status)) ?>
+                                </span>
+                            </div>
+                        </div>
+
+                        <p class="application-card-summary"><?= e($business->industry) ?> &middot; <?= e($business->city) ?>, <?= e($business->state) ?></p>
+                    </article>
+                <?php } ?>
+            </div>
+        </section>
+    </div>
 </main>
 <dialog class="admin-review-dialog" id="admin-review-dialog" aria-labelledby="admin-review-title" aria-describedby="admin-review-business">
     <h2 id="admin-review-title"></h2>
@@ -411,6 +419,9 @@ window.addEventListener('hashchange', () => {
         document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
 });
+if (new URLSearchParams(location.search).get('profile') === '1' && location.hash.startsWith('#business-card-')) {
+    document.getElementById(location.hash.slice(1))?.querySelector('.btn-view-biz-profile')?.click();
+}
 </script>
 </body>
 </html>

@@ -27,9 +27,8 @@ $chartEmptyMessages = ['statuses' => 'No order activity for this period.', 'cate
 <body class="admin-page">
 <?php include resource_path('views/admin/workspace-header.php'); ?>
 <main class="admin-content admin-workspace admin-reports">
-    <header class="reports-heading">
+    <header class="admin-title admin-page-heading">
         <div>
-            <p class="reports-eyebrow">Admin workspace / Reports</p>
             <h1>Reports &amp; Analytics</h1>
             <p class="admin-muted">A clear view of business activity, material exchanges and waste records.</p>
         </div>

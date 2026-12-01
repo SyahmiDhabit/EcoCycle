@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\AdminInventoryController;
 use App\Http\Controllers\Admin\AdminReportController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -121,6 +122,9 @@ Route::middleware(['auth', 'business.approved'])->group(function () {
 });
 Route::redirect('/admin', '/admin/dashboard')->name('admin.entry');
 Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->middleware('auth:admin')->name('admin.dashboard');
+Route::get('/admin/inventory', [AdminInventoryController::class, 'index'])->middleware('auth:admin')->name('admin.inventory');
+Route::get('/admin/inventory/{company}', [AdminInventoryController::class, 'show'])->middleware('auth:admin')->name('admin.inventory.show');
+Route::patch('/admin/inventory/{company}/items/{item}', [AdminInventoryController::class, 'remove'])->middleware('auth:admin')->name('admin.inventory.remove');
 Route::get('/admin/reports', [AdminReportController::class, 'index'])->middleware('auth:admin')->name('admin.reports');
 Route::post('/admin/notifications/{notification}/read', [AdminDashboardController::class, 'markNotificationRead'])->whereNumber('notification')->middleware('auth:admin')->name('admin.notifications.read');
 Route::post('/admin/notifications/mark-read', [AdminDashboardController::class, 'markAllNotificationsRead'])->middleware('auth:admin')->name('admin.notifications.mark-read');

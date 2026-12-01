@@ -55,6 +55,41 @@ class AdminReportTest extends TestCase
         $this->assertSame(['amount' => 0, 'orders' => 0], $summary['months']['Aug 2026']);
     }
 
+    public function test_admin_inventory_shows_purchase_quantity_and_can_unpublish_a_company_item(): void
+    {
+        $seller = $this->business('Inventory Seller');
+        $buyer = $this->business('Inventory Buyer');
+        $order = $this->order($seller, $buyer, ['quantity' => '2.50']);
+        $item = Item::findOrFail($order->item_id);
+        $remove = route('admin.inventory.remove', [$seller, $item]);
+
+        $this->actingAs($buyer)->patchJson($remove)->assertUnauthorized();
+        $this->signInAdmin();
+
+        $this->get(route('admin.inventory'))->assertOk()->assertSee('Inventory Seller')->assertSee('View Items');
+        $response = $this->get(route('admin.inventory.show', $seller))->assertOk()->assertSee('Stock overview');
+        $this->assertSame(1, (int) $response->viewData('stockGroups')->get('In stock'));
+        $this->assertEquals(2.5, $response->viewData('items')->first()->purchased_quantity);
+
+        $item->replicate()->fill(['name' => 'Non-reusable offcuts', 'reusability' => 'not_reusable'])->save();
+
+        $filtered = $this->get(route('admin.inventory.show', [$seller, 'reusability' => 'not_reusable']))
+            ->assertOk()->assertSee('Material reusability')->assertSee('Non-reusable offcuts');
+        $this->assertSame(1, $filtered->viewData('items')->total());
+        $this->assertSame(1, (int) $filtered->viewData('reusabilityGroups')->get('reusable'));
+        $this->assertSame('not_reusable', $filtered->viewData('items')->first()->reusability);
+
+        $this->get(route('admin.inventory.show', [$seller, 'reusability' => 'reusable']))
+            ->assertOk()->assertDontSee('Non-reusable offcuts');
+
+        $this->patch(route('admin.inventory.remove', [$buyer, $item]))->assertNotFound();
+        $this->patch($remove)->assertRedirect(route('admin.inventory.show', $seller));
+
+        $this->assertDatabaseHas('item', ['id' => $item->id, 'status' => 'inactive']);
+        $this->assertDatabaseHas('material_exchange', ['id' => $order->id, 'item_id' => $item->id]);
+        $this->assertFalse(\App\Models\MarketplaceListing::query()->visibleInMarketplace()->whereKey($item->id)->exists());
+    }
+
     public function test_guest_cannot_access_admin_reports(): void
     {
         $this->get(route('admin.reports'))->assertRedirect(route('login'));

@@ -25,7 +25,7 @@
         }
         @media (min-width: 1000px) {
             .report-metric-row {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
+                grid-template-columns: repeat(5, minmax(0, 1fr));
             }
         }
         .report-metric-box {
@@ -198,7 +198,7 @@
             .report-section-card { padding: 12px; margin-bottom: 12px; }
             .report-chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
             .report-chart-grid > section, .report-metric-box { break-inside: avoid; }
-            .report-metric-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+            .report-metric-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
             .report-metric-box { padding: 8px; }
             .report-metric-box span { font-size: 15pt; }
             .report-canvas { height: 175px; }
@@ -257,6 +257,7 @@
                         ['Total Items', number_format($totalItems), 'Inventory items added in this period'],
                         ['Total Transactions', number_format($totalTransactions), 'Orders placed in this period as buyer or seller'],
                         ['Total Revenue', 'RM '.number_format($totalSalesRevenue, 2), 'Paid sales in this period'],
+                        ['Waste Facility Payments', 'RM '.number_format($totalFacilityPayments, 2), 'Payments for waste records dated within this period'],
                         ['Total Purchases', 'RM '.number_format($totalPurchasesSpent, 2), 'Spending on paid purchases in this period'],
                     ] as [$label, $value, $note]): ?>
                         <div class="report-metric-box">

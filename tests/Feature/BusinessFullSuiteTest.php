@@ -323,6 +323,7 @@ class BusinessFullSuiteTest extends TestCase
             WasteRecord::create([
                 'business_id' => $business->id,
                 'material_name' => 'Production waste',
+                'facility_payment_rm' => $status === 'recycled' ? '32.00' : null,
                 'waste_type' => 'Mixed waste',
                 'quantity' => 100,
                 'unit' => $unit,
@@ -333,6 +334,7 @@ class BusinessFullSuiteTest extends TestCase
         WasteRecord::create([
             'business_id' => $partner->id,
             'material_name' => 'Other business record',
+            'facility_payment_rm' => '99.00',
             'waste_type' => 'Mixed waste',
             'quantity' => 100,
             'unit' => 'kg',
@@ -347,6 +349,8 @@ class BusinessFullSuiteTest extends TestCase
             ->assertViewHas('purchaseTrend', fn (array $trend): bool => $trend['25 Nov 2026'] === 0.0 && $trend['24 Nov 2026'] === 0.0)
             ->assertSee('Sales and purchases over time')
             ->assertSee('Total Purchases')
+            ->assertSee('Waste Facility Payments')
+            ->assertViewHas('totalFacilityPayments', 32.0)
             ->assertDontSee('Reusable Materials</small>', false)
             ->assertDontSee('Non-Reusable Materials</small>', false)
             ->assertViewHas('period', 'week')
@@ -434,7 +438,9 @@ class BusinessFullSuiteTest extends TestCase
 
         $this->get(route('business.transactions', ['tab' => 'purchases']))
             ->assertOk()->assertSee('Purchased Paper')->assertDontSee('Sold Offcuts')
-            ->assertSee('Total Purchases')->assertDontSee('Total Sales')
+            ->assertSee('Total Purchases')
+            ->assertSee('Waste Facility Payments')
+            ->assertViewHas('totalFacilityPayments', 32.0)->assertDontSee('Total Sales')
             ->assertViewHas('pendingPaymentsCount', 1)->assertViewHas('completedExchangesCount', 0);
 
         $this->get(route('business.transactions'))

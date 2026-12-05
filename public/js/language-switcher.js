@@ -253,6 +253,8 @@
         'Total Items': 'Jumlah item',
         'Total Transactions': 'Jumlah transaksi',
         'Total Revenue': 'Jumlah hasil jualan',
+        'Waste Facility Payments': 'Bayaran daripada fasiliti sisa',
+        'Payments for waste records dated within this period': 'Bayaran bagi rekod sisa yang bertarikh dalam tempoh ini',
         'Total Purchases': 'Jumlah pembelian',
         'Period': 'Tempoh',
         'Today': 'Hari ini',

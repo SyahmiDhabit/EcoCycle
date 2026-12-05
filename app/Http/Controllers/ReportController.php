@@ -109,6 +109,7 @@ class ReportController extends Controller
             'trendInterval' => $trendInterval,
             'totalSalesOrders' => $paidSales->count(),
             'totalPurchasesSpent' => (float) $paidPurchases->sum('total_price'),
+            'totalFacilityPayments' => (float) $wasteRecords->sum('facility_payment_rm'),
             'totalPurchasesOrders' => $paidPurchases->count(),
             'listingCategories' => $listingCategories,
             'reusability' => $reusability,

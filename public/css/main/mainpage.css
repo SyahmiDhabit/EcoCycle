@@ -621,3 +621,6 @@ main{width:100%;max-width:none}
     outline: 2px solid #efa927;
     outline-offset: -2px;
 }
+
+.market-card-gallery { position: relative; overflow: hidden; }
+.market-card-gallery > img[hidden] { display: none; }

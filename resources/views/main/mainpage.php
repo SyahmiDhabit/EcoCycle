@@ -99,12 +99,51 @@
     <section class="landing-section marketplace-section" id="marketplace" data-node-id="32:3124">
         <div class="landing-container">
             <div class="section-title marketplace-heading"><p class="eyebrow"><img src="/images/figma/market-sprout.svg" alt=""> The waste-to-value exchange</p><h2>Give Surplus Materials a Second Life</h2><p class="section-subtitle">Discover reusable materials offered by other businesses and find opportunities to reduce material costs.</p></div>
-            <div class="market-grid">
-                <article class="material-card"><img class="material-photo" src="/images/figma/market-boards.png" alt="Reclaimed wooden boards stacked in a workshop"><div class="material-details"><p class="material-location"><img src="/images/figma/market-pin.svg" alt=""> Shah Alam, Selangor</p><h3>Reclaimed Wooden Boards</h3><div class="material-availability"><span>80 boards available</span><small>Used · Good condition</small></div><div class="material-price"><strong>RM 12 / board</strong><span>Sample</span></div></div></article>
-                <article class="material-card"><img class="material-photo" src="/images/figma/market-cardboard.png" alt="Clean recyclable cardboard boxes in a workshop"><div class="material-details"><p class="material-location"><img src="/images/figma/market-pin.svg" alt=""> Petaling Jaya, Selangor</p><h3>Recyclable Cardboard Boxes</h3><div class="material-availability"><span>200 boxes available</span><small>Used · Clean and dry</small></div><div class="material-price"><strong>RM 1.50 / box</strong><span>Sample</span></div></div></article>
-                <article class="material-card"><img class="material-photo" src="/images/figma/market-packaging.png" alt="Surplus cardboard packaging rolls on a workbench"><div class="material-details"><p class="material-location"><img src="/images/figma/market-pin.svg" alt=""> Johor Bahru, Johor</p><h3>Surplus Packaging Materials</h3><div class="material-availability"><span>25 rolls available</span><small>Unused · Original stock</small></div><div class="material-price"><strong>RM 18 / roll</strong><span>Sample</span></div></div></article>
-                <article class="material-card"><img class="material-photo" src="/images/figma/market-textiles.png" alt="Reusable folded textiles in a small business workshop"><div class="material-details"><p class="material-location"><img src="/images/figma/market-pin.svg" alt=""> George Town, Penang</p><h3>Reusable Production Materials</h3><div class="material-availability"><span>40 kg available</span><small>Offcuts · Sorted and clean</small></div><div class="material-price"><strong>Free</strong><span>Sample</span></div></div></article>
-            </div>
+            <?php if ($marketplacePreview->isEmpty()): ?>
+                <p class="section-subtitle">No marketplace items are available right now.</p>
+            <?php else: ?>
+                <div class="market-grid">
+                    <?php foreach ($marketplacePreview as $listing): ?>
+                        <?php
+                        $quantity = rtrim(rtrim(number_format((float) $listing->quantity, 2, '.', ''), '0'), '.');
+                        $unit = $listing->unit;
+                        ?>
+                        <article class="material-card">
+                            <?php $photos = $listing->getAllImages(); ?>
+                            <?php if ($photos): ?>
+                                <div class="market-card-gallery"<?= count($photos) > 1 ? ' data-market-carousel' : '' ?>>
+                                    <?php foreach ($photos as $index => $photo): ?>
+                                        <img class="material-photo" src="<?= e($photo) ?>" alt="" loading="lazy"<?= $index > 0 ? ' hidden' : '' ?>>
+                                    <?php endforeach; ?>
+                                    <?php if (count($photos) > 1): ?>
+                                        <div class="hero-carousel-controls" hidden>
+                                            <button type="button" data-slide-step="-1" aria-label="Previous image">‹</button>
+                                            <span class="image-index" role="status"><span data-slide-number>01</span> / <?= str_pad((string) count($photos), 2, '0', STR_PAD_LEFT) ?></span>
+                                            <button type="button" data-slide-step="1" aria-label="Next image">›</button>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+                            <div class="material-details">
+                                <h3><?= e($listing->title ?: $listing->name) ?></h3>
+                                <div class="material-availability">
+                                    <span><?= e($quantity.' '.$unit) ?> <span>available</span></span>
+                                    <?php if ($listing->condition): ?><small><?= e($listing->condition) ?></small><?php endif; ?>
+                                </div>
+                                <div class="material-price">
+                                    <?php if ($listing->listing_type === 'lend'): ?>
+                                        <strong>For lending</strong>
+                                    <?php elseif ($listing->listing_type === 'free' || $listing->is_free): ?>
+                                        <strong>Free</strong>
+                                    <?php else: ?>
+                                        <strong>RM <?= e(number_format((float) $listing->price, 2)) ?> / <?= e($unit) ?></strong>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </div>
     </section>
 
@@ -133,6 +172,6 @@
 </main>
 <footer class="site-footer"><a class="brand" href="/"><span class="brand-mark"><img src="/images/figma/ecocycle-leaf.svg" alt=""></span><span>EcoCycle</span></a><div>© 2026 EcoCycle Malaysia</div></footer>
 <script src="/js/main-nav.js" defer></script>
-<script src="/js/hero-carousel.js" defer></script>
+<script src="/js/hero-carousel.js?v=<?= filemtime(public_path('js/hero-carousel.js')) ?>" defer></script>
 </body>
 </html>

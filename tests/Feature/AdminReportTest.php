@@ -116,6 +116,14 @@ class AdminReportTest extends TestCase
         $this->get(route('admin.reviews.show', $seller))->assertSee('Text to moderate');
         $this->patch(route('admin.reviews.feedback', [$other, $review]))->assertNotFound();
         $this->patch(route('admin.reviews.feedback', [$buyer, $review]))->assertNotFound();
+        $editUrl = route('admin.reviews.feedback.update', [$seller, $review]);
+        $this->get(route('admin.reviews.show', $seller))->assertSee('Edit feedback');
+        $this->put(route('admin.reviews.feedback.update', [$other, $review]), ['comment' => 'Invalid target'])->assertNotFound();
+        $this->put($editUrl, ['comment' => 'x'])->assertSessionHasErrorsIn('feedback_'.$review->id, ['comment']);
+        $this->from(route('admin.reviews.show', $seller))
+            ->put($editUrl, ['comment' => 'Moderated feedback', 'rating' => 1])
+            ->assertRedirect(route('admin.reviews.show', $seller));
+        $this->assertDatabaseHas('marketplace_review', ['id' => $review->id, 'comment' => 'Moderated feedback', 'rating' => 5]);
         $this->patch($url)->assertRedirect(route('admin.reviews.show', $seller));
         $this->assertDatabaseHas('marketplace_review', ['id' => $review->id, 'comment' => '', 'rating' => 5]);
     }

@@ -8,6 +8,7 @@ use App\Models\MarketplaceReview;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class AdminReviewController extends Controller
@@ -34,6 +35,18 @@ class AdminReviewController extends Controller
             'reviews' => MarketplaceReview::query()->fromItemBuyers()->where('seller_business_id', $company->id)
                 ->with(['reviewer', 'item', 'exchange'])->latest()->orderByDesc('id')->paginate(12),
         ]);
+    }
+
+    public function updateFeedback(Request $request, User $company, MarketplaceReview $review): RedirectResponse
+    {
+        abort_unless((int) $review->seller_business_id === (int) $company->id, 404);
+
+        $validated = $request->validateWithBag('feedback_'.$review->id, [
+            'comment' => ['required', 'string', 'min:3', 'max:1000'],
+        ]);
+        $review->update(['comment' => $validated['comment']]);
+
+        return back()->with('status', 'Feedback updated.');
     }
 
     public function removeFeedback(User $company, MarketplaceReview $review): RedirectResponse

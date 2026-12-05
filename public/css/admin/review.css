@@ -583,3 +583,19 @@
 .admin-settings-forms button { justify-self: start; margin-top: 12px; }
 .admin-settings-forms ul.admin-alert { padding-inline-start: 28px; }
 .admin-settings-pagination { padding: 0 20px 16px; }
+.admin-feedback-editor { margin-bottom: 8px; }
+.admin-feedback-editor summary { width: fit-content; cursor: pointer; }
+.admin-feedback-editor form { margin-top: 10px; max-width: 640px; }
+.admin-feedback-editor label { display: block; font-weight: 700; }
+.admin-feedback-editor textarea {
+    display: block;
+    width: 100%;
+    margin: 6px 0 10px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    resize: vertical;
+}

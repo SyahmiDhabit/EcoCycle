@@ -25,11 +25,20 @@ use App\Http\Controllers\StripePaymentController;
 use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\WastageMonitoringController;
+use App\Models\MarketplaceListing;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
-Route::view('/', 'main.mainpage')->name('home');
+Route::get('/', function (): \Illuminate\View\View {
+    $marketplacePreview = MarketplaceListing::query()
+        ->visibleInMarketplace()
+        ->where('quantity', '>', 0)
+        ->whereHas('business', fn ($query) => $query->where('account_status', 'approved'))
+        ->latest()->orderByDesc('id')->limit(4)->get();
+
+    return view('main.mainpage', compact('marketplacePreview'));
+})->name('home');
 
 // Stripe Webhook Endpoint (CSRF-exempt; verified strictly via Stripe-Signature HMAC-SHA256)
 Route::post('/webhooks/stripe', [StripeWebhookController::class, 'handle'])->name('webhooks.stripe');
@@ -129,6 +138,7 @@ Route::get('/admin/inventory/{company}', [AdminInventoryController::class, 'show
 Route::patch('/admin/inventory/{company}/items/{item}', [AdminInventoryController::class, 'remove'])->middleware('auth:admin')->name('admin.inventory.remove');
 Route::get('/admin/reviews', [AdminReviewController::class, 'index'])->middleware('auth:admin')->name('admin.reviews');
 Route::get('/admin/reviews/{company}', [AdminReviewController::class, 'show'])->middleware('auth:admin')->name('admin.reviews.show');
+Route::put('/admin/reviews/{company}/{review}/feedback', [AdminReviewController::class, 'updateFeedback'])->middleware('auth:admin')->name('admin.reviews.feedback.update');
 Route::patch('/admin/reviews/{company}/{review}/feedback', [AdminReviewController::class, 'removeFeedback'])->middleware('auth:admin')->name('admin.reviews.feedback');
 Route::get('/admin/settings', [AdminSettingsController::class, 'index'])->middleware('auth:admin')->name('admin.settings');
 Route::patch('/admin/settings/profile', [AdminSettingsController::class, 'update'])->middleware(['auth:admin', 'throttle:10,1'])->name('admin.settings.profile');

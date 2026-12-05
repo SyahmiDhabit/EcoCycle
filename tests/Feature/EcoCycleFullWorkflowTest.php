@@ -65,6 +65,35 @@ class EcoCycleFullWorkflowTest extends TestCase
         );
     }
 
+    public function test_home_shows_only_available_published_marketplace_items_as_a_preview(): void
+    {
+        $seller = $this->createApprovedBusiness('Preview Seller Sdn Bhd');
+        $this->get(route('home'))->assertOk()->assertSee('No marketplace items are available right now.');
+
+        foreach ([
+            ['Public preview timber', 'active', 'reusable', 10],
+            ['Private draft timber', 'draft', 'reusable', 10],
+            ['Sold timber', 'sold', 'reusable', 0],
+            ['Scrap timber', 'active', 'not_reusable', 10],
+        ] as [$name, $status, $reusability, $quantity]) {
+            \App\Models\Item::create([
+                'business_id' => $seller->id, 'name' => $name, 'category' => 'Wood',
+                'quantity' => $quantity, 'unit' => 'kg', 'price' => '12.00',
+                'listing_type' => 'buy', 'status' => $status, 'reusability' => $reusability,
+            ]);
+        }
+
+        \App\Models\Item::where('name', 'Public preview timber')->firstOrFail()->update([
+            'image_1' => '/inventory-images/timber-front.jpg',
+            'image_2' => '/inventory-images/timber-back.jpg',
+        ]);
+
+        $this->get(route('home'))->assertOk()
+            ->assertSee('Public preview timber')->assertSee('10 kg')->assertSee('RM 12.00 / kg')
+            ->assertSee('data-market-carousel')->assertSee('Previous image')->assertSee('Next image')->assertSee('timber-back.jpg')
+            ->assertDontSee('Private draft timber')->assertDontSee('Sold timber')->assertDontSee('Scrap timber');
+    }
+
     public function test_part_1_and_2_ai_analysis_8_reusable_suggestions_update_item_details_and_separate_publish(): void
     {
         $seller = $this->createApprovedBusiness('SolarWood Industries Sdn Bhd', 'Lot 88, Kawasan Perindustrian Rawang');

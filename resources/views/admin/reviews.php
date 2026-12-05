@@ -83,6 +83,18 @@
                 <p class="admin-muted"><?= e($review->item?->name ?? $review->exchange?->item_name ?? '') ?> · <?= e($review->created_at?->format('j M Y')) ?></p>
                 <?php if (trim((string) $review->comment) !== '') { ?>
                     <p class="admin-review-feedback"><?= e($review->comment) ?></p>
+                    <?php $feedbackErrors = $errors->getBag('feedback_'.$review->id); ?>
+                    <details class="admin-feedback-editor"<?= $feedbackErrors->any() ? ' open' : '' ?>>
+                        <summary class="admin-outline inventory-link">Edit feedback</summary>
+                        <form method="POST" action="<?= e(route('admin.reviews.feedback.update', [$company, $review])) ?>">
+                            <?= csrf_field() ?>
+                            <?= method_field('PUT') ?>
+                            <label for="feedback-<?= (int) $review->id ?>">Review Comment</label>
+                            <textarea id="feedback-<?= (int) $review->id ?>" name="comment" rows="4" minlength="3" maxlength="1000" required><?= e($feedbackErrors->any() ? old('comment', $review->comment) : $review->comment) ?></textarea>
+                            <?php if ($feedbackErrors->any()) { ?><p class="admin-alert" role="alert"><?= e($feedbackErrors->first()) ?></p><?php } ?>
+                            <button class="admin-primary" type="submit">Save feedback</button>
+                        </form>
+                    </details>
                     <form method="POST" action="<?= e(route('admin.reviews.feedback', [$company, $review])) ?>" data-feedback-removal>
                         <?= csrf_field() ?>
                         <?= method_field('PATCH') ?>

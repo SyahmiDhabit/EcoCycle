@@ -1,8 +1,4 @@
-(() => {
-    const carousel = document.querySelector('[data-hero-carousel]');
-
-    if (!carousel) return;
-
+document.querySelectorAll('[data-hero-carousel], [data-market-carousel]').forEach((carousel) => {
     const photos = [...carousel.querySelectorAll('img')];
     const controls = carousel.querySelector('.hero-carousel-controls');
     const counter = carousel.querySelector('[data-slide-number]');
@@ -28,4 +24,4 @@
     });
 
     controls.hidden = false;
-})();
+});

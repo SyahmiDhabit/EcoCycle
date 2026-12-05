@@ -347,6 +347,8 @@
         'No reviews received yet.': 'Belum ada ulasan diterima.',
 
         'Reviewed by buyer': 'Diulas oleh pembeli',
+        'Edit feedback': 'Sunting teks ulasan', 'Save feedback': 'Simpan teks ulasan',
+        'Feedback updated.': 'Teks ulasan telah dikemas kini.',
         'Remove feedback': 'Buang teks ulasan', 'No written feedback': 'Tiada ulasan bertulis',
         'Feedback removed. The star rating was retained.': 'Teks ulasan telah dibuang. Penarafan bintang dikekalkan.',
         'Update your profile and manage administrator accounts.': 'Kemas kini profil anda dan urus akaun pentadbir.',
@@ -376,6 +378,8 @@
         'No items match this filter.': 'Tiada item yang sepadan dengan penapis ini.',
         'Matches are ordered by estimated distance from your registered business area, including matches elsewhere in Malaysia. Confirm acceptance before travelling or booking collection.': 'Padanan disusun mengikut anggaran jarak dari kawasan perniagaan berdaftar anda, termasuk padanan di kawasan lain di Malaysia. Sahkan penerimaan bahan sebelum pergi atau menempah kutipan.',
         'No listed facility in Malaysia matches this material. Contact your local council (PBT) for a suitable facility.': 'Tiada fasiliti dalam senarai di Malaysia yang sepadan dengan bahan ini. Hubungi pihak berkuasa tempatan (PBT) untuk mendapatkan fasiliti yang sesuai.',
+        'No marketplace items are available right now.': 'Tiada item di pasaran buat masa ini.',
+        'For lending': 'Untuk dipinjam', 'available': 'tersedia',
         'Stock overview': 'Ringkasan stok', 'Item catalog': 'Katalog item',
         'This company has no inventory items.': 'Syarikat ini tiada item dalam inventori.',
         'Quantity purchased': 'Kuantiti dibeli', 'Unpublished': 'Tidak dipaparkan',

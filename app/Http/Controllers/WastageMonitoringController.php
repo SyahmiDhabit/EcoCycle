@@ -152,7 +152,7 @@ class WastageMonitoringController extends Controller
             'facility_name' => ['nullable', 'string', 'max:150'],
             'facility_location' => ['nullable', 'string', 'max:255'],
             'notes' => ['nullable', 'string', 'max:1000'],
-            'facility_payment_rm' => ['required_if:status,sent_to_facility,recycled,composted', 'nullable', 'decimal:0,2', 'between:0,99999999.99'],
+            'facility_payment_rm' => ['exclude_unless:status,sent_to_facility', 'required', 'nullable', 'decimal:0,2', 'between:0,99999999.99'],
         ]);
 
         $record->getConnection()->transaction(function () use ($record, $validated): void {

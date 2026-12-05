@@ -27,7 +27,7 @@ $errorLabels = [
     'ssm_profile' => 'SSM business profile',
 ];
 $states = ['Johor', 'Kedah', 'Kelantan', 'Kuala Lumpur', 'Labuan', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Penang', 'Perak', 'Perlis', 'Putrajaya', 'Sabah', 'Sarawak', 'Selangor', 'Terengganu'];
-$industries = ['Agriculture & food', 'Construction & building materials', 'Furniture & wood products', 'Manufacturing', 'Packaging & paper', 'Textiles & apparel', 'Other'];
+$industries = \App\Models\User::INDUSTRY_SECTORS;
 ?>
 <!doctype html>
 <html lang="<?= e(app()->getLocale()) ?>">
@@ -122,9 +122,9 @@ $industries = ['Agriculture & food', 'Construction & building materials', 'Furni
                             <?php if ($fieldErrors['business_registration_number']): ?><small class="field-error"><?= e($fieldErrors['business_registration_number']) ?></small><?php endif; ?>
                         </div>
                         <div class="form-field">
-                            <label for="industry">Industry <span class="required-marker">*</span></label>
+                            <label for="industry">Industry Sector <span class="required-marker">*</span></label>
                             <select id="industry" name="industry" required aria-invalid="<?= $fieldErrors['industry'] ? 'true' : 'false' ?>">
-                                <option value="">e.g. Select your industry</option>
+                                <option value="">Select your industry</option>
                                 <?php foreach ($industries as $industry): ?>
                                     <option value="<?= e($industry) ?>" <?= old('industry') === $industry ? 'selected' : '' ?>><?= e($industry) ?></option>
                                 <?php endforeach; ?>

@@ -530,6 +530,7 @@ class RecyclingCentreLocatorService
             'electronics' => ['electronic', 'electrical', 'e-waste', 'pcb', 'circuit', 'battery', 'cable', 'wire', 'elektronik'],
             'chemicals' => ['chemical', 'solvent', 'oil', 'sludge', 'lubricant', 'paint', 'acid', 'hazardous', 'scheduled', 'kimia', 'minyak'],
             'textiles' => ['textile', 'fabric', 'cotton', 'garment', 'apparel', 'yarn', 'cloth', 'rag', 'kain', 'tekstil'],
+            'ceramic' => ['ceramic', 'porcelain', 'stoneware', 'seramik', 'porselin'],
             'glass' => ['glass', 'kaca', 'borosilicate', 'cullet', 'mirror'],
             'rubber & tires' => ['rubber', 'tire', 'tyre', 'tayar', 'getah', 'latex'],
             'organic & food waste' => ['organic', 'food', 'sisa makanan', 'compost', 'vegetable', 'fruit', 'kitchen', 'makanan'],
@@ -549,6 +550,25 @@ class RecyclingCentreLocatorService
         return $matched;
     }
 
+    /**
+     * @param array{lat: float, lng: float} $coordinates
+     * @return array<int, array<string, mixed>>
+     */
+    public static function findDisposalMatches(array $coordinates, string $category, string $itemName): array
+    {
+        $material = trim($category);
+        if (preg_match('/\b(ceramics?|porcelain|stoneware|seramik|porselin)\b/iu', $itemName.' '.$material)) {
+            $material = 'ceramic';
+        } elseif (in_array(mb_strtolower($material), ['', 'all', 'general', 'other', 'others'], true)) {
+            $material = trim($itemName);
+        }
+
+        if ($material === '' || in_array(mb_strtolower($material), ['all', 'general'], true)) {
+            return [];
+        }
+
+        return self::findNearby($coordinates['lat'], $coordinates['lng'], $material, 4, itemName: $itemName, closestFirst: true);
+    }
     /**
      * Find verified nearby recycling centres that accept the given material category and AI analysis context.
      * Prioritises the most suitable locations (specialized capabilities & exact subtype alignment), not just the nearest ones.

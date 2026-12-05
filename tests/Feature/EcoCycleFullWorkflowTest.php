@@ -575,6 +575,13 @@ class EcoCycleFullWorkflowTest extends TestCase
         ])->assertSessionHasErrors('review');
         $this->assertSame(1, MarketplaceReview::where('material_exchange_id', $order->id)->count());
 
+        $this->actingAs($seller)->get(route('business.orders.show', $order))
+            ->assertOk()
+            ->assertSee('Verified Buyer Review')
+            ->assertSee('Rating: 5 / 5 Stars')
+            ->assertSee('High quality timber planks')
+            ->assertDontSee('Submit Verified Review');
+
         // Seller sees received review in My Reviews and buyer sees seller rating on Marketplace
         $this->actingAs($seller)->get(route('business.reviews.index', ['tab' => 'received']))
             ->assertOk()

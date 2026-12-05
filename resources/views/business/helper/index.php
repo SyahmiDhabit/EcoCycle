@@ -12,7 +12,6 @@ use Illuminate\Database\Eloquent\Collection;
 /** @var array<string, mixed>|null $initialAnalysis */
 /** @var array<string, float> $defaultCoords */
 /** @var array<int, array<string, mixed>> $nearbyCentres */
-/** @var string $googleMapsApiKey */
 
 $companyName = $business->business_name ?: ($business->name ?? 'EcoCycle Business');
 $businessAddress = $businessAddress ?? trim(implode(', ', array_filter([
@@ -24,7 +23,6 @@ $businessAddress = $businessAddress ?? trim(implode(', ', array_filter([
 $businessCoords = $businessCoords ?? ($defaultCoords ?? ['lat' => 3.0738, 'lng' => 101.5183]);
 $defaultCoords = $businessCoords;
 $activeNav = 'helper';
-$googleMapsApiKey = trim((string) ($googleMapsApiKey ?? ''));
 $hasSelected = $selectedItem !== null && is_array($initialAnalysis);
 ?>
 <!doctype html>
@@ -32,17 +30,15 @@ $hasSelected = $selectedItem !== null && is_array($initialAnalysis);
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>EcoCycle Helper &amp; Google Maps GPS Locator &mdash; EcoCycle</title>
+    <title>EcoCycle Helper &amp; Facility Map &mdash; EcoCycle</title>
     <link rel="icon" type="image/svg+xml" href="/images/figma/ecocycle-leaf.svg">
     <meta name="csrf-token" content="<?= csrf_token() ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/business/dashboard.css?v=<?= filemtime(public_path('css/business/dashboard.css')) ?>">
-    <?php if ($googleMapsApiKey === ''): ?>
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-    <?php endif; ?>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <style>
         .helper-grid {
             display: grid;
@@ -713,7 +709,7 @@ $hasSelected = $selectedItem !== null && is_array($initialAnalysis);
                 </div>
             </div>
 
-            <!-- Main Helper Grid: Left = Material Analysis & Guidance, Right = Google Maps GPS Locator & Suitable Places -->
+            <!-- Main Helper Grid: Left = Material Analysis & Guidance, Right = Facility Map & Suitable Places -->
             <div class="helper-grid">
                 <!-- Left Column: Non-Reusable Item Selector + Carried-Forward AI Guidance (NO CHATBOX) -->
                 <section class="helper-card">
@@ -896,10 +892,10 @@ $hasSelected = $selectedItem !== null && is_array($initialAnalysis);
                     </div>
                 </section>
 
-                <!-- Right Column: Interactive Google Maps GPS Locator & Suitable Disposal Facilities -->
+                <!-- Right Column: Interactive Facility Map & Suitable Disposal Facilities -->
                 <section class="helper-card">
                     <div class="helper-card-header">
-                        <h2 class="helper-card-title">Google Maps GPS Locator</h2>
+                        <h2 class="helper-card-title">Facility Map</h2>
                     </div>
 
                     <!-- GPS Controls & Main Registered SME Address Reference Box -->
@@ -937,7 +933,7 @@ $hasSelected = $selectedItem !== null && is_array($initialAnalysis);
                     </div>
 
                     <!-- Interactive Google Maps Container -->
-                    <div id="ecocycle-gps-map" aria-label="Interactive Google Maps Recycling Facilities Locator"></div>
+                    <div id="ecocycle-gps-map" aria-label="Interactive map of recycling facilities"></div>
 
                     <!-- Suitable Places List (Filtered by material & prioritised by suitability) -->
                     <div class="facility-list" id="facility-list-container">
@@ -1008,13 +1004,7 @@ var currentLat = registeredLat;
 var currentLng = registeredLng;
 var currentItemId = <?= $selectedItem ? (int) $selectedItem->id : 'null' ?>;
 var currentCentres = <?= json_encode($nearbyCentres) ?>;
-var googleMapsApiKey = <?= json_encode($googleMapsApiKey) ?>;
 
-var mapEngine = null; // 'google' or 'leaflet'
-var gMap = null;
-var gMarkers = [];
-var gUserMarker = null;
-var gInfoWindow = null;
 
 var lMap = null;
 var lRoadLayer = null;
@@ -1050,33 +1040,17 @@ function initInteractiveMap() {
     var mapEl = document.getElementById('ecocycle-gps-map');
     if (!mapEl) return;
 
-    if (googleMapsApiKey && window.google && window.google.maps) {
-        mapEngine = 'google';
-        gMap = new google.maps.Map(mapEl, {
-            center: { lat: currentLat, lng: currentLng },
-            zoom: 12,
-            mapTypeControl: false,
-            streetViewControl: false
-        });
-        gInfoWindow = new google.maps.InfoWindow();
-        updateMapMarkers(currentCentres);
-        return;
-    }
-
     if (typeof window.L !== 'undefined') {
-        mapEngine = 'leaflet';
         lMap = L.map(mapEl).setView([currentLat, currentLng], 12);
-        lMap.attributionControl.setPrefix(false);
 
-        // Google Maps roadmap & hybrid satellite tile layers
         lRoadLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
-            maxZoom: 20,
+            maxZoom: 19,
             attribution: 'Map data &copy; Google Maps'
         }).addTo(lMap);
 
         lSatLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
             maxZoom: 20,
-            attribution: 'Map data &copy; Google Maps'
+            attribution: 'Imagery &copy; Google Maps'
         });
 
         updateMapMarkers(currentCentres);
@@ -1089,9 +1063,7 @@ function switchMapType(mode) {
     if (btnMap) btnMap.classList.toggle('active', mode === 'roadmap');
     if (btnSat) btnSat.classList.toggle('active', mode === 'satellite');
 
-    if (mapEngine === 'google' && gMap) {
-        gMap.setMapTypeId(mode === 'satellite' ? 'hybrid' : 'roadmap');
-    } else if (mapEngine === 'leaflet' && lMap) {
+    if (lMap) {
         if (mode === 'satellite') {
             if (lMap.hasLayer(lRoadLayer)) lMap.removeLayer(lRoadLayer);
             if (!lMap.hasLayer(lSatLayer)) lSatLayer.addTo(lMap);
@@ -1132,58 +1104,7 @@ function updateMapMarkers(centres) {
         countEl.textContent = currentCentres.length + ' place(s) found';
     }
 
-    if (mapEngine === 'google' && gMap) {
-        gMarkers.forEach(function(m) { m.setMap(null); });
-        gMarkers = [];
-        if (gUserMarker) gUserMarker.setMap(null);
-
-        var bounds = new google.maps.LatLngBounds();
-        var userPos = { lat: currentLat, lng: currentLng };
-        gUserMarker = new google.maps.Marker({
-            position: userPos,
-            map: gMap,
-            title: companyName + ' (My Address)',
-            icon: {
-                url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(createPinSvg('#2563eb', true)),
-                scaledSize: new google.maps.Size(28, 36)
-            }
-        });
-        bounds.extend(userPos);
-
-        currentCentres.forEach(function(c, idx) {
-            if (typeof c.lat !== 'number' || typeof c.lng !== 'number') return;
-            var pos = { lat: c.lat, lng: c.lng };
-            var isTopMatch = (c.suitability_tier === 'Most Suitable');
-            var pinColor = isTopMatch ? '#143825' : '#15803d';
-
-            var marker = new google.maps.Marker({
-                position: pos,
-                map: gMap,
-                title: c.name + ' (' + (c.verified_acceptance ? (c.suitability_badge || 'Suitable').replace('⭐', '').trim() : 'Contact to confirm') + ')',
-                icon: {
-                    url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(createPinSvg(pinColor, false)),
-                    scaledSize: new google.maps.Size(26, 34)
-                }
-            });
-            marker.addListener('click', function() {
-                gInfoWindow.setContent(buildFacilityPopupHtml(c));
-                gInfoWindow.open(gMap, marker);
-                highlightFacilityCard(c.id);
-            });
-            gMarkers.push(marker);
-            bounds.extend(pos);
-        });
-
-        if (currentCentres.length > 0) {
-            gMap.fitBounds(bounds);
-        } else {
-            gMap.setCenter(userPos);
-            gMap.setZoom(12);
-        }
-        return;
-    }
-
-    if (mapEngine === 'leaflet' && lMap) {
+    if (lMap) {
         lMarkers.forEach(function(m) { lMap.removeLayer(m); });
         lMarkers = [];
         if (lUserMarker) lMap.removeLayer(lUserMarker);
@@ -1241,12 +1162,7 @@ function focusFacilityOnMap(index) {
 
     highlightFacilityCard(c.id);
 
-    if (mapEngine === 'google' && gMap && gMarkers[index]) {
-        gMap.panTo({ lat: c.lat, lng: c.lng });
-        gMap.setZoom(14);
-        gInfoWindow.setContent(buildFacilityPopupHtml(c));
-        gInfoWindow.open(gMap, gMarkers[index]);
-    } else if (mapEngine === 'leaflet' && lMap && lMarkers[index]) {
+    if (lMap && lMarkers[index]) {
         lMap.setView([c.lat, c.lng], 14, { animate: true });
         lMarkers[index].openPopup();
     }
@@ -1477,15 +1393,7 @@ function escapeHtml(text) {
     return String(text).replace(/[&<>"']/g, function(m) { return map[m]; });
 }
 
-window.initEcoCycleGoogleMap = initInteractiveMap;
-document.addEventListener('DOMContentLoaded', function() {
-    if (!googleMapsApiKey) {
-        initInteractiveMap();
-    }
-});
+document.addEventListener('DOMContentLoaded', initInteractiveMap);
 </script>
-<?php if ($googleMapsApiKey !== ''): ?>
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=<?= urlencode($googleMapsApiKey) ?>&callback=initEcoCycleGoogleMap"></script>
-<?php endif; ?>
 </body>
 </html>

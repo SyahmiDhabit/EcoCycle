@@ -84,7 +84,6 @@ class EcoCycleHelperController extends Controller
             'hasWasteRecord' => $hasWasteRecord,
             'wasteReportFacilities' => $wasteReportFacilities,
             'verifiedMatchFound' => ! empty($nearbyCentres),
-            'googleMapsApiKey' => trim((string) config('services.google_maps.api_key', '')),
             'activeNav' => 'helper',
         ]);
     }

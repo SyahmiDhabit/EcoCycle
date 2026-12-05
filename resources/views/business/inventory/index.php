@@ -1404,7 +1404,7 @@ $activeNav = 'inventory';
                             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-bottom:1px solid #e2e8f0;padding-bottom:8px;">
                                 <h4 style="margin:0;font-size:13.5px;font-weight:700;color:#18422d;">Suitable Disposal Locations &amp; Facilities</h4>
                             </div>
-                            <p class="nr-location-note">Confirm that a facility accepts your material before travelling or booking collection.</p>
+                            <p class="nr-location-note">Matches are ordered by estimated distance from your registered business area, including matches elsewhere in Malaysia. Confirm acceptance before travelling or booking collection.</p>
                             <div id="nr_locations_list" style="display:flex;flex-direction:column;gap:10px;">
                                 <!-- Populated dynamically from RecyclingCentreLocatorService -->
                             </div>
@@ -2498,7 +2498,7 @@ function triggerNonReusableAnalysis(force) {
                     
                     var title = document.createElement('div');
                     title.style.cssText = 'font-weight:700;font-size:13px;color:#18422d;margin-bottom:2px;';
-                    title.textContent = loc.name + ' (' + (loc.distance_km || loc.distance || 'Near') + ' km)';
+                    title.textContent = loc.name + (loc.distance_km == null ? '' : ' (' + loc.distance_km + ' km)');
                     left.appendChild(title);
 
                     var addr = document.createElement('div');
@@ -2529,7 +2529,7 @@ function triggerNonReusableAnalysis(force) {
                     locationsContainer.appendChild(locCard);
                 });
             } else {
-                locationsContainer.innerHTML = '<div style="font-size:12px;color:#64748b;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;">No specific facility found in the immediate radius. Check EcoCycle Helper or local council (PBT) licensed scheduled waste collectors.</div>';
+                locationsContainer.innerHTML = '<div style="font-size:12px;color:#64748b;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;">No listed facility in Malaysia matches this material. Contact your local council (PBT) for a suitable facility.</div>';
             }
         }
 

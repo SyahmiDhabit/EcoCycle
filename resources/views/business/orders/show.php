@@ -263,7 +263,7 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                             </div>
                         <?php endif; ?>
 
-                        <?php if ($isBuyer && $exchange->isReviewable()): ?>
+                        <?php if (($isSeller && $exchange->review) || ($isBuyer && $exchange->isReviewable())): ?>
                             <div class="od-card" style="border-left:4px solid #d97706;">
                                 <div class="od-card-head">
                                     <h3>Verified Buyer Review</h3>

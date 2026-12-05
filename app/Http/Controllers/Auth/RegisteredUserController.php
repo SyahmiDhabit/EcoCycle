@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
@@ -36,7 +37,7 @@ class RegisteredUserController extends Controller
         $validated = $request->validate([
             'business_name' => ['required', 'string', 'max:255'],
             'business_registration_number' => ['required', 'string', 'max:60', 'unique:business,business_registration_number'],
-            'industry' => ['required', 'in:Agriculture & food,Construction & building materials,Furniture & wood products,Manufacturing,Packaging & paper,Textiles & apparel,Other'],
+            'industry' => ['required', Rule::in([...User::INDUSTRY_SECTORS, 'Agriculture & food', 'Construction & building materials', 'Furniture & wood products', 'Manufacturing', 'Packaging & paper', 'Other'])],
             'business_phone' => ['required', 'string', 'max:30'],
             'registered_address' => ['required', 'string', 'max:255'],
             'city' => ['required', 'string', 'max:100'],

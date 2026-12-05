@@ -563,14 +563,12 @@ $canPublishNow = ! $isPermanentlySoldOut
                                             <input type="radio" name="listing_type" value="buy" <?= $currentListingType === 'buy' ? 'checked' : '' ?> onchange="updateEditListingTypeUI()">
                                             <div>
                                                 <strong style="display:block;font-size:13px;color:#143825;">Sell</strong>
-                                                <span style="font-size:11.5px;color:#64748b;">Set Price per Unit (RM &gt; 0.00). Buyers pay via Stripe.</span>
                                             </div>
                                         </label>
                                         <label class="edit-choice-card <?= $currentListingType === 'free' ? 'selected' : '' ?>" id="card_type_free">
                                             <input type="radio" name="listing_type" value="free" <?= $currentListingType === 'free' ? 'checked' : '' ?> onchange="updateEditListingTypeUI()">
                                             <div>
                                                 <strong style="display:block;font-size:13px;color:#143825;">Free</strong>
-                                                <span style="font-size:11.5px;color:#64748b;">Offered at RM 0.00. No Stripe payment required.</span>
                                             </div>
                                         </label>
                                     </div>

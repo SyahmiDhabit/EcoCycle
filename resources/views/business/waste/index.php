@@ -437,11 +437,11 @@
                         <label for="up_location">Facility Location</label>
                         <input type="text" id="up_location" name="facility_location" placeholder="e.g. Penang">
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" id="up_facility_payment_group" hidden>
                         <label for="up_facility_payment_rm">Facility Payment (RM)</label>
                         <input type="number" id="up_facility_payment_rm" name="facility_payment_rm" step="0.01"
-                               min="0" max="99999999.99" aria-describedby="up_facility_payment_rm_help">
-                        <small id="up_facility_payment_rm_help">Enter the total the facility paid for this batch. Required for Received by Facility, Recycled / Repurposed, or Composted. Enter 0 if the facility paid nothing.</small>
+                               min="0" max="99999999.99" aria-describedby="up_facility_payment_rm_help" disabled>
+                        <small id="up_facility_payment_rm_help">Enter the total the facility paid for this batch. Required for Received by Facility. Enter 0 if the facility paid nothing.</small>
                     </div>
                     <div class="form-group">
                         <label for="up_notes">Status Notes</label>
@@ -488,8 +488,11 @@
         document.body.style.overflow = 'hidden';
     }
     function updateFacilityPaymentRequirement(statusSelect) {
-        statusSelect.form.elements.facility_payment_rm.required =
-            ['sent_to_facility', 'recycled', 'composted'].includes(statusSelect.value);
+        const showPayment = statusSelect.value === 'sent_to_facility';
+        const payment = statusSelect.form.elements.facility_payment_rm;
+        document.getElementById('up_facility_payment_group').hidden = !showPayment;
+        payment.disabled = !showPayment;
+        payment.required = showPayment;
     }
     function closeUpdateStatusModal() {
         document.getElementById('update-status-modal').style.display = 'none';

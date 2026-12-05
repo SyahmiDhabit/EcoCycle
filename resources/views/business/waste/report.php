@@ -130,7 +130,7 @@
                             <span class="waste-tracking-dot" aria-hidden="true"></span>
                             <strong><?= e(\App\Models\WasteRecord::statusLabel($event['status'])) ?></strong>
                             <div class="waste-tracking-meta"><span><?= e($event['at'] ? \Illuminate\Support\Carbon::parse($event['at'])->format('d M Y, g:i A') : 'Previous status · date unavailable') ?></span>
-                            <?php if ($event['payment'] !== null): ?>
+                            <?php if ($event['status'] === 'sent_to_facility' && ($event['payment'] ?? null) !== null): ?>
                                 <span>· Facility payment RM <?= e(number_format((float) $event['payment'], 2)) ?></span>
                             <?php endif; ?>
                             </div>

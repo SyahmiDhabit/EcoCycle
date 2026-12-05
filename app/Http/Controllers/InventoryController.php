@@ -9,6 +9,7 @@ use App\Models\Item;
 use App\Models\MarketplaceListing;
 use App\Models\User;
 use App\Services\EcoCycleHelperService;
+use App\Services\RecyclingCentreLocatorService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -216,17 +217,9 @@ class InventoryController extends Controller
 
         /** @var User $business */
         $business = Auth::user();
-        $city = $business->city ?: 'Shah Alam';
-        $state = $business->state ?: 'Selangor';
-        $cityCoords = \App\Services\RecyclingCentreLocatorService::getCityCoordinates($city, $state);
-        $lat = (float) ($request->input('lat') ?: $cityCoords['lat']);
-        $lng = (float) ($request->input('lng') ?: $cityCoords['lng']);
-
-        $categoryForLocator = $analysis['suggested_category'] ?? $request->input('category') ?? $validated['name'];
-        $nearbyCentres = \App\Services\RecyclingCentreLocatorService::findNearby($lat, $lng, $categoryForLocator, 4, false);
-        if (empty($nearbyCentres)) {
-            $nearbyCentres = \App\Services\RecyclingCentreLocatorService::findNearby($lat, $lng, null, 3, false);
-        }
+        $coordinates = RecyclingCentreLocatorService::getBusinessCoordinates($business);
+        $categoryForLocator = $analysis['suggested_category'] ?? $request->input('category') ?? '';
+        $nearbyCentres = RecyclingCentreLocatorService::findDisposalMatches($coordinates, $categoryForLocator, $validated['name']);
 
         $analysis['nearby_centres'] = $nearbyCentres;
         $analysis['disposal_locations'] = $nearbyCentres;

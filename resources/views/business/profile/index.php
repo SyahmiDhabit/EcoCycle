@@ -408,20 +408,11 @@ $activeNav = 'profile'; // Note: removed from sidebar as requested, but kept for
                                 <label for="industry">Industry Sector *</label>
                                 <select id="industry" name="industry" required>
                                     <?php 
-                                        $inds = [
-                                            'Manufacturing & Industrial',
-                                            'Furniture & Wood Products',
-                                            'Plastics & Polymers Reprocessing',
-                                            'Metal & Fabrication',
-                                            'Textiles & Apparel',
-                                            'Food & Beverage Production',
-                                            'Electronics & Electrical Equipment',
-                                            'Construction & Demolition Resources',
-                                            'Packaging & Paper Goods',
-                                            'Chemicals & Specialty Materials',
-                                            'Other Surplus Commercial',
-                                        ];
+                                        $inds = \App\Models\User::INDUSTRY_SECTORS;
                                         $currInd = old('industry', $business->industry);
+                                        if ($business->industry && ! in_array($business->industry, $inds, true)) {
+                                            $inds[] = $business->industry;
+                                        }
                                     ?>
                                     <?php foreach ($inds as $ind): ?>
                                         <option value="<?= e($ind) ?>" <?= $currInd === $ind ? 'selected' : '' ?>><?= e($ind) ?></option>

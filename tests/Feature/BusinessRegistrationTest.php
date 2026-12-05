@@ -179,7 +179,7 @@ class BusinessRegistrationTest extends TestCase
         $response = $this->post(route('register.store'), [
             'business_name' => 'Eco Ventures',
             'business_registration_number' => '202601009988 (1999999-Z)',
-            'industry' => 'Manufacturing',
+            'industry' => 'Plastics & Polymers Reprocessing',
             'business_phone' => '+60 12-999 8888',
             'registered_address' => '22 Jalan Hijau',
             'city' => 'Kuala Lumpur',

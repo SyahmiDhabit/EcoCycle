@@ -60,7 +60,7 @@ class EcoCycleHelperAndGPSLocatorTest extends TestCase
         $response->assertOk();
         $response->assertSee('EcoCycle Helper');
         $response->assertSee('Material Analysis', false);
-        $response->assertSee('GPS Locator');
+        $response->assertSee('Facility Map')->assertSee('dist/leaflet.js')->assertDontSee('maps.googleapis.com/maps/api/js');
     }
 
     public function test_ecocycle_helper_analyzes_item_when_item_id_provided(): void
@@ -173,11 +173,11 @@ class EcoCycleHelperAndGPSLocatorTest extends TestCase
             ->assertSee('Received by Facility')
             ->assertSee('RM 30.50')
             ->assertDontSee('Disposal method');
-        $this->put(route('business.waste.update', $record), ['status' => 'in_storage', 'facility_payment_rm' => '10.001'])
+        $this->put(route('business.waste.update', $record), ['status' => 'sent_to_facility', 'facility_payment_rm' => '10.001'])
             ->assertSessionHasErrors('facility_payment_rm');
         $this->put(route('business.waste.update', $record), ['status' => 'in_storage', 'facility_payment_rm' => '0'])
             ->assertRedirect(route('business.waste.index'));
-        $this->get(route('business.waste.report', $record))->assertOk()->assertSee('RM 0.00');
+        $this->get(route('business.waste.report', $record))->assertOk()->assertSee('RM 30.50');
         $this->actingAs($this->createApprovedBusiness('Other business'))
             ->get(route('business.waste.report', $record))->assertForbidden();
         $this->assertDatabaseCount('waste_record', 1);
@@ -186,6 +186,13 @@ class EcoCycleHelperAndGPSLocatorTest extends TestCase
             'status' => 'in_storage',
             'is_diverted' => false,
         ]);
+        $this->actingAs($business)->put(route('business.waste.update', $record), ['status' => 'recycled'])
+            ->assertRedirect(route('business.waste.index'));
+        $this->assertDatabaseHas('waste_record', ['id' => $record->id, 'status' => 'recycled', 'facility_payment_rm' => '30.50']);
+        $report = $this->get(route('business.waste.report', $record))->assertOk()->assertSee('Recycled / Repurposed');
+        $this->assertSame(1, substr_count($report->getContent(), 'Facility payment RM 30.50'));
+        $receivedEvent = explode('<li class="waste-tracking-item" data-status="sent_to_facility">', $report->getContent(), 2)[1] ?? '';
+        $this->assertStringContainsString('Facility payment RM 30.50', explode('</li>', $receivedEvent, 2)[0]);
     }
 
 

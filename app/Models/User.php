@@ -39,6 +39,20 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const INDUSTRY_SECTORS = [
+        'Manufacturing & Industrial',
+        'Furniture & Wood Products',
+        'Plastics & Polymers Reprocessing',
+        'Metal & Fabrication',
+        'Textiles & Apparel',
+        'Food & Beverage Production',
+        'Electronics & Electrical Equipment',
+        'Construction & Demolition Resources',
+        'Packaging & Paper Goods',
+        'Chemicals & Specialty Materials',
+        'Other Surplus Commercial',
+    ];
+
     protected $table = 'business';
 
     public function getProfileImageUrlAttribute(): ?string

@@ -587,7 +587,22 @@ class InventoryGeminiWorkflowTest extends TestCase
             ],
             'disposal_locations',
         ]);
-        $this->assertNotEmpty($response->json('disposal_locations'));
+        $facilities = $response->json('disposal_locations');
+        $this->assertNotEmpty($facilities);
+        $this->assertNotContains(false, array_column($facilities, 'is_material_match'));
+        $distances = array_column($facilities, 'distance_km');
+        $sorted = $distances;
+        sort($sorted);
+        $this->assertSame($sorted, $distances);
+    }
+
+    public function test_disposal_directory_can_find_distant_matches_but_avoids_unrelated_facilities(): void
+    {
+        $origin = \App\Services\RecyclingCentreLocatorService::getCityCoordinates('Sandakan', 'Sabah');
+        $matches = \App\Services\RecyclingCentreLocatorService::findDisposalMatches($origin, 'Glass', 'Broken glass bottles');
+        $this->assertNotEmpty($matches);
+        $this->assertGreaterThan(100, $matches[0]['distance_km']);
+        $this->assertSame([], \App\Services\RecyclingCentreLocatorService::findDisposalMatches($origin, 'Glass', 'Broken ceramic plates'));
     }
 
     public function test_non_reusable_item_cannot_be_published_to_marketplace_even_with_manual_request(): void

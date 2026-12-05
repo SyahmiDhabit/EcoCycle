@@ -1,7 +1,29 @@
 const adminNavigation = document.getElementById('admin-navigation');
 const adminMenuToggle = document.getElementById('admin-menu-toggle');
 
-adminMenuToggle.addEventListener('click', () => adminNavigation.showModal());
+function updateAdminDashboardMenu() {
+    if (!document.getElementById('admin-overview')) return;
+
+    const hash = window.location.hash;
+    const currentSection = hash === '#admin-applications' || hash.startsWith('#business-card-')
+        ? '#admin-applications'
+        : '#admin-overview';
+
+    adminNavigation.querySelectorAll('a[href$="#admin-overview"], a[href$="#admin-applications"]').forEach((link) => {
+        if (link.hash === currentSection) {
+            link.setAttribute('aria-current', 'page');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+}
+
+updateAdminDashboardMenu();
+window.addEventListener('hashchange', updateAdminDashboardMenu);
+adminMenuToggle.addEventListener('click', () => {
+    updateAdminDashboardMenu();
+    adminNavigation.showModal();
+});
 adminNavigation.addEventListener('click', (event) => {
     if (event.target === adminNavigation || event.target.closest('nav a')) {
         adminNavigation.close();

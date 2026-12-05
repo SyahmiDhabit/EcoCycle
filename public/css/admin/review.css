@@ -126,6 +126,10 @@
     border-inline-start-color: var(--green);
     background: #eef5ed;
 }
+.admin-navigation a.admin-nav-item[aria-current="page"] {
+    background: var(--surface-subtle, #f2f8f1);
+    border-inline-start-color: var(--green);
+}
 .admin-navigation .admin-nav-item[aria-disabled="true"] { color: var(--muted); }
 .admin-navigation-footer {
     margin-top: auto;

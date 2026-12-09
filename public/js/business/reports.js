@@ -87,11 +87,18 @@
         });
     }
     if (charts.length) new MutationObserver(() => charts.forEach(applyTheme)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    const resizeForPrint = () => charts.forEach(chart => {
+        const width = chart.canvas.parentElement.clientWidth;
+        if (width > 0) chart.resize(width, 160);
+    });
+    window.matchMedia?.('print').addEventListener('change', event => {
+        if (event.matches) resizeForPrint();
+    });
     let savedDetails = [];
     window.addEventListener('beforeprint', () => {
         savedDetails = Array.from(document.querySelectorAll('.report-chart-data'), details => [details, details.open]);
         savedDetails.forEach(([details]) => { details.open = true; });
-        charts.forEach(chart => chart.resize(520, 175));
+        resizeForPrint();
     });
     window.addEventListener('afterprint', () => {
         savedDetails.forEach(([details, open]) => { details.open = open; });

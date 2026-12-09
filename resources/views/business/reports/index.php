@@ -322,10 +322,11 @@
                                 <details class="report-chart-data" open>
                                     <summary>Chart data</summary>
                                     <div class="report-table-scroll">
-                                        <table class="inventory-table">
+                                        <table class="inventory-table report-trend-data">
                                             <thead><tr><th>Period</th><th>Sales revenue</th><th>Purchase spending</th></tr></thead>
                                             <tbody>
                                                 <?php foreach ($series['Sales revenue'] as $label => $value): ?>
+                                                    <?php if ($value == 0 && $series['Purchase spending'][$label] == 0) { continue; } ?>
                                                     <tr><td><?= e($label) ?></td><td><?= e($metric) ?> <?= number_format($value, 2) ?></td><td><?= e($metric) ?> <?= number_format($series['Purchase spending'][$label], 2) ?></td></tr>
                                                 <?php endforeach; ?>
                                             </tbody>
@@ -347,6 +348,7 @@
                                 <summary>Chart data</summary>
                                 <dl>
                                     <?php foreach ($series as $label => $value): ?>
+                                        <?php if ($value == 0) { continue; } ?>
                                         <dt><?= e($label) ?></dt>
                                         <dd><?= $metric === 'RM' ? 'RM '.number_format($value, 2) : number_format($value) ?></dd>
                                     <?php endforeach; ?>

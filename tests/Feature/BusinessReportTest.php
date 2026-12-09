@@ -97,6 +97,31 @@ class BusinessReportTest extends TestCase
         $response->assertSee('No paid transaction activity for this period.')->assertSee('No verified paid amount');
     }
 
+    public function test_chart_tables_hide_only_zero_activity_rows_without_removing_chart_periods(): void
+    {
+        $seller = $this->company('Seller');
+        $buyer = $this->company('Buyer');
+        $this->pay($this->order($seller, $buyer), '1.25', 'myr', ['paid_at' => '2026-11-05 12:00:00']);
+        $this->pay($this->order($buyer, $seller), '2.50', 'myr', ['paid_at' => '2026-11-06 12:00:00']);
+        $response = $this->actingAs($seller)->get('/business/reports?period=month')->assertOk();
+        $document = new \DOMDocument;
+        $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+        $xpath = new \DOMXPath($document);
+        $rows = $xpath->query('//table[contains(@class, "report-trend-data")]/tbody/tr');
+        $this->assertCount(2, $rows);
+        $this->assertStringContainsString('5 Nov 2026', $rows->item(0)->textContent);
+        $this->assertStringContainsString('6 Nov 2026', $rows->item(1)->textContent);
+        $this->assertStringContainsString('MYR 0.00', $rows->item(0)->textContent);
+        $canvas = $xpath->query('//canvas[@data-currency="MYR"]')->item(0);
+        $series = json_decode($canvas->getAttribute('data-series'), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertCount(29, $series['Sales revenue']);
+        $this->assertSame(0, $series['Sales revenue']['4 Nov 2026']);
+        $this->assertEquals(1.25, array_sum($series['Sales revenue']));
+        $this->assertEquals(2.5, array_sum($series['Purchase spending']));
+        $this->assertSame(['MYR' => 125], $response['paidSalesByCurrency']);
+        $this->assertSame(['MYR' => 250], $response['paidPurchasesByCurrency']);
+    }
+
     public function test_custom_dates_include_last_second_and_exclude_next_day(): void
     {
         $seller = $this->company('Seller');

@@ -43,16 +43,32 @@ html[data-theme-scope="business-reports"] { --report-chart-text: #4e6254; --repo
     html[data-theme-scope="business-reports"] { filter: none !important; color-scheme: light; }
     .reports-workspace :is(.report-section-card, .report-metric-box, .inventory-table, .inventory-table tr) { background: #fff !important; color: #111 !important; box-shadow: none; }
     .reports-workspace :is(p, small, .report-period-range) { color: #333 !important; }
-    .reports-workspace .report-metric-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .reports-workspace .report-metric-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .reports-workspace .report-chart-data { display: block !important; }
     .reports-workspace .report-chart-data > * { display: block; }
     .reports-workspace .report-chart-data summary { display: none; }
     .reports-workspace .report-chart-data table { display: table; }
-    .reports-workspace .report-transactions { min-width: 0; width: 100%; font-size: 8pt; table-layout: fixed; }
-    .reports-workspace .report-transactions :is(th, td) { padding: 6px 4px; }
-    .reports-workspace .report-transactions small { font-size: 7pt; }
+    .reports-workspace .report-transactions { min-width: 0; width: 100%; font-size: 8pt; line-height: 1.25; table-layout: fixed; }
+    .reports-workspace .report-transactions :is(th, td) { padding: 5px 4px; }
+    .reports-workspace .report-transactions small { font-size: 7pt; line-height: 1.2; margin-top: 2px; }
+    .reports-workspace .report-transactions th:nth-child(1) { width: 14%; }
+    .reports-workspace .report-transactions th:nth-child(2) { width: 15%; }
+    .reports-workspace .report-transactions th:nth-child(3) { width: 7%; }
+    .reports-workspace .report-transactions th:nth-child(4) { width: 14%; }
+    .reports-workspace .report-transactions th:nth-child(5) { width: 12%; }
+    .reports-workspace .report-transactions th:nth-child(6) { width: 12%; }
+    .reports-workspace .report-transactions th:nth-child(7) { width: 13%; }
+    .reports-workspace .report-transactions th:nth-child(8) { width: 13%; }
     .reports-workspace .report-section-card { break-inside: auto; }
-    .reports-workspace .report-chart-grid > .report-section-card { break-inside: avoid; }
+    .reports-workspace .report-chart-grid { align-items: start; gap: 10px; margin-bottom: 10px; }
+    .reports-workspace .report-chart-grid > .report-section-card { min-width: 0; break-inside: auto; padding: 10px; }
+    .reports-workspace .report-canvas { width: 100%; min-width: 0; max-width: 100%; height: 160px; break-inside: avoid; }
+    .reports-workspace .report-canvas canvas { display: block; width: 100% !important; max-width: 100% !important; height: 160px !important; }
+    .reports-workspace .report-chart-data { margin-top: 6px; break-inside: auto; }
+    .reports-workspace .report-chart-data table { width: 100%; min-width: 0; table-layout: fixed; font-size: 9pt; }
+    .reports-workspace .report-chart-data :is(th, td) { padding: 5px 7px; }
+    .reports-workspace :is(h2, h4, .report-chart-description) { break-after: avoid; }
+    .reports-workspace :is(p, dl) { orphans: 2; widows: 2; }
     .reports-workspace table thead { display: table-header-group; }
     .reports-workspace table tr { break-inside: avoid; }
 }

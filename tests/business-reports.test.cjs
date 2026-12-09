@@ -6,26 +6,26 @@ const vm = require('node:vm');
 const postcss = require('postcss');
 const root = path.resolve(__dirname, '..');
 
-function runtime({ empty = false, offline = false, type = 'line' } = {}) {
+function runtime({ empty = false, offline = false, type = 'line', width = 280 } = {}) {
     const events = {};
     const details = { open: true };
     const input = {};
     const label = { hidden: false, querySelector: () => input };
     const period = { value: 'month', addEventListener: (_, callback) => { events.change = callback; } };
     const canvas = { dataset: { chartType: type, series: JSON.stringify(type === 'line' ? { Sales: { Nov: empty ? 0 : 12.3 }, Purchases: { Nov: 0 } } : { Paper: empty ? 0 : 3 }), currency: type === 'line' ? 'MYR' : '', metric: 'Records' },
-        parentElement: { classList: { add() {}, remove() {} } }, closest: () => ({ querySelector: () => details }) };
+        parentElement: { clientWidth: width, classList: { add() {}, remove() {} } }, closest: () => ({ querySelector: () => details }) };
     const charts = [];
     let observer;
     let dark = false;
     class ChartDouble {
-        constructor(_, config) { this.options = config.options; this.data = config.data; charts.push(this); }
+        constructor(canvas, config) { this.canvas = canvas; this.options = config.options; this.data = config.data; this.sizes = []; charts.push(this); }
         update() {}
-        resize() {}
+        resize(...size) { this.sizes.push(size); }
     }
     const context = {
         document: { documentElement: {}, getElementById: () => period,
             querySelectorAll: selector => selector === '[data-custom-date]' ? [label] : selector === '.report-chart-data' ? [details] : [canvas] },
-        window: { Chart: offline ? undefined : ChartDouble, addEventListener: (name, callback) => { events[name] = callback; } },
+        window: { Chart: offline ? undefined : ChartDouble, addEventListener: (name, callback) => { events[name] = callback; }, matchMedia: () => ({ addEventListener: (_, callback) => { events.printMedia = callback; } }) },
         Chart: ChartDouble, MutationObserver: class { constructor(callback) { observer = callback; } observe() {} },
         getComputedStyle: () => ({ getPropertyValue: name => name === '--report-chart-text' ? (dark ? '#acbcb0' : '#4e6254') : '' }),
     };
@@ -68,6 +68,20 @@ test('horizontal bar tooltips use quantities rather than category indices', () =
     const page = runtime({ type: 'bar' });
     assert.equal(page.charts[0].options.plugins.tooltip.callbacks.label({ dataset: { label: 'Records' }, parsed: { x: 3, y: 0 } }), 'Records: 3');
     assert.equal(page.charts[0].options.scales.y.ticks.callback, undefined);
+});
+
+test('printing fits each chart to its own card and preserves the original values', () => {
+    for (const width of [280, 620]) {
+        const page = runtime({ width });
+        const data = JSON.stringify(page.charts[0].data);
+        page.events.beforeprint();
+        assert.deepEqual(page.charts[0].sizes.at(-1), [width, 160]);
+        page.events.printMedia({ matches: true });
+        assert.deepEqual(page.charts[0].sizes.at(-1), [width, 160]);
+        page.events.afterprint();
+        assert.deepEqual(page.charts[0].sizes.at(-1), []);
+        assert.equal(JSON.stringify(page.charts[0].data), data);
+    }
 });
 
 test('business native dark mode and print changes are scoped to the reports page', () => {

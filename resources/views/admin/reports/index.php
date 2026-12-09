@@ -7,6 +7,7 @@ $formatQuantity = static fn (int $value): string => number_format($value / 100, 
 $chartTitles = ['statuses' => 'Order status', 'categories' => 'Material categories', 'waste' => 'Waste record status'];
 $hasTransactionActivity = array_sum($charts['trend']['orders']) > 0 || array_sum($charts['trend']['paid']) > 0;
 $chartEmptyMessages = ['statuses' => 'No order activity for this period.', 'categories' => 'No material records for this period.', 'waste' => 'No waste records for this period.'];
+$selectedCompany = empty($filters['business_id']) ? null : $businessOptions->firstWhere('id', (int) $filters['business_id']);
 ?>
 <!doctype html>
 <html lang="<?= e(app()->getLocale()) ?>" data-theme-scope="admin">
@@ -82,6 +83,7 @@ $chartEmptyMessages = ['statuses' => 'No order activity for this period.', 'cate
             </div>
         </form>
         <p class="reports-help">Company includes both buyer and seller activity. Status filters apply to orders and payments only. Dates use <?= e(config('app.timezone')) ?>.</p>
+        <p class="reports-print-filters">Company: <?= e($selectedCompany ? ($selectedCompany->business_name ?: $selectedCompany->name) : 'All companies') ?> | Order status: <?= e(isset($filters['order_status']) ? \App\Models\MaterialExchange::formatDeliveryStatus($filters['order_status']) : 'All statuses') ?> | Payment status: <?= e(isset($filters['payment_status']) ? ucfirst($filters['payment_status']) : 'All statuses') ?></p>
     </section>
 
     <section class="reports-overview" aria-label="Overview">
@@ -121,8 +123,11 @@ $chartEmptyMessages = ['statuses' => 'No order activity for this period.', 'cate
                 <?php if (! $hasTransactionActivity) { ?>
                     <p class="reports-empty" role="status">No transaction activity for this period</p>
                 <?php } else { ?>
-                <table class="reports-table"><caption class="visually-hidden">Transaction activity by <?= e($trendInterval) ?></caption><thead><tr><th scope="col">Period</th><th scope="col">Orders created</th><th scope="col">Paid transactions</th></tr></thead><tbody>
-                <?php foreach ($charts['trend']['labels'] as $index => $label) { ?><tr><th scope="row"><?= e($label) ?></th><td><?= $charts['trend']['orders'][$index] ?></td><td><?= $charts['trend']['paid'][$index] ?></td></tr><?php } ?>
+                <table class="reports-table" id="report-activity-data"><caption class="visually-hidden">Transaction activity by <?= e($trendInterval) ?></caption><thead><tr><th scope="col">Period</th><th scope="col">Orders created</th><th scope="col">Paid transactions</th></tr></thead><tbody>
+                <?php foreach ($charts['trend']['labels'] as $index => $label) { ?>
+                    <?php if ($charts['trend']['orders'][$index] === 0 && $charts['trend']['paid'][$index] === 0) { continue; } ?>
+                    <tr><th scope="row"><?= e($label) ?></th><td><?= $charts['trend']['orders'][$index] ?></td><td><?= $charts['trend']['paid'][$index] ?></td></tr>
+                <?php } ?>
                 </tbody></table>
                 <?php } ?>
             </div>
@@ -155,7 +160,7 @@ $chartEmptyMessages = ['statuses' => 'No order activity for this period.', 'cate
     <section class="reports-panel reports-traded-panel" aria-labelledby="report-traded-title">
         <div class="reports-section-heading"><h2 id="report-traded-title">Most Traded Materials</h2><span class="reports-tag">Top 10 by completed exchanges</span></div>
         <p class="reports-help">Material listings from orders created in this period: fulfilled exchanges only. Purchases require a valid paid payment record; fulfilled free and lending exchanges are included. Quantities stay separate by unit.</p>
-        <div class="reports-table-scroll"><table class="reports-table">
+        <div class="reports-table-scroll"><table class="reports-table" id="report-traded-materials">
             <caption class="visually-hidden">Completed exchanges by material listing and unit</caption>
             <thead><tr><th scope="col">Material listing</th><th scope="col">Transactions</th><th scope="col">Quantity</th><th scope="col">Unit</th></tr></thead>
             <tbody><?php foreach ($mostTradedMaterials as $material) { ?>

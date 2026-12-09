@@ -221,7 +221,7 @@ class AdminReportService
             ->where(fn (Builder $query): Builder => $query->whereNull('status')->orWhereNotIn('status', ['cancelled', 'declined']))
             ->where(fn (Builder $query): Builder => $query->whereNull('payment_status')->orWhereNotIn('payment_status', ['failed', 'refunded', 'cancelled']))
             ->where(fn (Builder $query): Builder => $query->whereIn('delivery_status', ['delivered', 'completed', 'returned'])
-                ->orWhere(fn (Builder $legacy): Builder => $legacy->where('status', 'completed')->where(fn (Builder $status): Builder => $status->whereNull('delivery_status')->orWhere('delivery_status', '!=', 'cancelled'))))
+                ->orWhere(fn (Builder $legacy): Builder => $legacy->where('status', 'completed')->where(fn (Builder $status): Builder => $status->whereNull('delivery_status')->orWhere('delivery_status', ''))))
             ->where(fn (Builder $query): Builder => $query->whereIn('listing_type', ['free', 'lend'])
                 ->orWhere(fn (Builder $purchase): Builder => ReportPayments::eligible($purchase)->whereHas('payment', fn (Builder $payment): Builder => ReportPayments::usable($payment))));
         $materials = [];

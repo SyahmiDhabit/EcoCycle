@@ -204,6 +204,85 @@ class AdminReportTest extends TestCase
         $this->assertSame(1, $this->activityTableCount($response->getContent()));
     }
 
+    public function test_activity_tables_omit_only_zero_periods_and_keep_order_only_and_payment_only_rows(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Activity seller');
+        $buyer = $this->business('Activity buyer');
+        $order = $this->order($seller, $buyer, ['created_at' => '2026-11-05 10:00:00']);
+        $this->payment($order, ['paid_at' => '2026-11-06 10:00:00']);
+
+        $response = $this->get(route('admin.reports', ['period' => 'month']))->assertOk();
+
+        $document = new \DOMDocument;
+        $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+        $rows = (new \DOMXPath($document))->query('//table[@id="report-activity-data"]/tbody/tr');
+        $this->assertCount(2, $rows);
+        $this->assertSame('5 Nov 2026', $rows->item(0)->firstChild->textContent);
+        $this->assertSame('6 Nov 2026', $rows->item(1)->firstChild->textContent);
+        $this->assertSame('1', $rows->item(0)->childNodes->item(1)->textContent);
+        $this->assertSame('0', $rows->item(0)->childNodes->item(2)->textContent);
+        $this->assertSame('0', $rows->item(1)->childNodes->item(1)->textContent);
+        $this->assertSame('1', $rows->item(1)->childNodes->item(2)->textContent);
+        $this->assertCount(29, $response['charts']['trend']['labels']);
+        $this->assertSame(0, $response['charts']['trend']['orders'][3]);
+        $this->assertSame(0, $response['charts']['trend']['paid'][3]);
+    }
+
+    public function test_most_traded_uses_fulfilled_exchanges_and_combined_filters_without_mixing_units(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Trading seller');
+        $buyer = $this->business('Trading buyer');
+        $first = $this->order($seller, $buyer, ['quantity' => '1.25', 'created_at' => '2026-11-25 00:00:00']);
+        $this->payment($first, ['amount' => '0.10']);
+        $this->payment($this->order($seller, $buyer, ['item_id' => $first->item_id, 'quantity' => '2.35']), ['amount' => '0.20']);
+        $this->payment($this->order($seller, $buyer, ['item_id' => $first->item_id, 'quantity' => '4.00', 'unit' => 'L']), ['amount' => '3.00']);
+        $this->payment($this->order($seller, $buyer, ['quantity' => '900.00', 'delivery_status' => 'preparing']), ['amount' => '5.00']);
+        $this->payment($this->order($seller, $buyer, ['item_id' => $first->item_id, 'quantity' => '800.00', 'created_at' => '2026-10-01 10:00:00']));
+        $other = $this->business('Unrelated seller');
+        $this->payment($this->order($other, $this->business('Unrelated buyer'), ['quantity' => '700.00']));
+        $this->order($seller, $buyer, ['listing_type' => 'lend', 'total_price' => '0.00', 'payment_status' => 'free', 'delivery_status' => 'returned', 'quantity' => '9.50', 'unit' => 'pcs']);
+        $filters = ['period' => 'custom', 'from' => '2026-11-25', 'to' => '2026-11-29', 'business_id' => $buyer->id, 'payment_status' => 'paid'];
+
+        $response = $this->get(route('admin.reports', $filters))->assertOk();
+
+        $rows = $response['mostTradedMaterials'];
+        $this->assertCount(2, $rows);
+        $this->assertSame(['material' => 'Paper', 'item_id' => $first->item_id, 'unit' => 'kg', 'transactions' => 2, 'quantity' => 360], $rows[0]);
+        $this->assertSame('L', $rows[1]['unit']);
+        $this->assertSame(400, $rows[1]['quantity']);
+        $this->assertSame(['MYR' => 2030], $response['metrics']['paidByCurrency']);
+        $this->assertSame(5, $response['metrics']['paidTransactions']);
+        $response->assertSee('Company: Trading buyer')->assertSee('Payment status: Paid');
+        $filters['order_status'] = 'completed';
+        $completed = $this->get(route('admin.reports', $filters))->assertOk();
+        $this->assertSame(['MYR' => 1530], $completed['metrics']['paidByCurrency']);
+        $this->assertSame($rows, $completed['mostTradedMaterials']);
+        unset($filters['order_status']);
+        $filters['payment_status'] = 'free';
+        $free = $this->get(route('admin.reports', $filters))->assertOk();
+        $this->assertSame([], $free['metrics']['paidByCurrency']);
+        $this->assertCount(1, $free['mostTradedMaterials']);
+        $this->assertSame('pcs', $free['mostTradedMaterials'][0]['unit']);
+        $this->assertSame(950, $free['mostTradedMaterials'][0]['quantity']);
+    }
+
+    public function test_most_traded_retains_completed_legacy_orders_with_blank_delivery_status(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Legacy seller');
+        $buyer = $this->business('Legacy buyer');
+        $legacy = $this->order($seller, $buyer, ['delivery_status' => '', 'quantity' => '1.25']);
+        $this->payment($legacy);
+
+        $response = $this->get(route('admin.reports'))->assertOk();
+
+        $this->assertCount(1, $response['mostTradedMaterials']);
+        $this->assertSame(1, $response['mostTradedMaterials'][0]['transactions']);
+        $this->assertSame(125, $response['mostTradedMaterials'][0]['quantity']);
+    }
+
     public function test_filters_with_no_matching_activity_render_empty_states_instead_of_zero_filled_tables(): void
     {
         $this->signInAdmin();

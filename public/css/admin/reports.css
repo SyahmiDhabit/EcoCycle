@@ -49,6 +49,7 @@
 .admin-reports .reports-traded-panel { border-top: 3px solid var(--green); }
 .admin-reports .reports-traded-panel .reports-table-scroll { margin-top: 12px; }
 .admin-reports .reports-print-note { color: var(--muted); font-size: 11px; line-height: 1.6; }
+.admin-reports .reports-print-filters { display: none; }
 @media (min-width: 1400px) { .reports-filters { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @media (max-width: 1100px) { .reports-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
@@ -86,4 +87,34 @@
     .admin-reports .reports-orders-table :is(th, td) { overflow-wrap: anywhere; }
     .admin-reports .reports-nowrap { white-space: normal; }
     .admin-reports .reports-print-note { color: #333; }
+    .admin-reports .reports-print-filters { display: block; margin: 8px 0 0; color: #333; font-size: 9pt; }
+    .admin-reports .reports-panel { padding: 12px; margin-bottom: 12px; }
+    .admin-reports .reports-overview { gap: 10px; }
+    .admin-reports .reports-metric { padding: 12px; }
+    .admin-reports .reports-charts .reports-panel { margin-bottom: 12px; break-inside: auto; }
+    .admin-reports .reports-section-heading { break-after: avoid; }
+    .admin-reports .reports-chart-fallback { margin-top: 8px; }
+    .admin-reports .reports-orders-table { font-size: 8pt; line-height: 1.3; }
+    .admin-reports .reports-table :is(th, td) { padding: 6px 5px; }
+    .admin-reports .reports-table small { margin-top: 2px; font-size: 7pt; line-height: 1.25; }
+    .admin-reports.admin-workspace { width: 100%; max-width: none; margin: 0; padding: 0; font-size: 9pt; line-height: 1.35; }
+    .admin-reports .admin-title h1 { font-size: 22pt; }
+    .admin-reports .reports-overview { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .admin-reports .reports-metric { padding: 10px; }
+    .admin-reports .reports-metric > strong { margin-top: 8px; font-size: 18pt; }
+    .admin-reports .reports-metric-financial > strong { font-size: 14pt; }
+    .admin-reports .reports-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; margin-bottom: 12px; }
+    .admin-reports .reports-charts .reports-panel { margin: 0; break-inside: avoid; }
+    .admin-reports .reports-traded-panel { break-inside: avoid; page-break-inside: avoid; }
+    .admin-reports .reports-help { font-size: 8.5pt; line-height: 1.4; }
+    .admin-reports .reports-section-heading h2 { font-size: 12pt; }
+    .admin-reports .reports-orders-table thead th { font-size: 7pt; letter-spacing: 0; }
+    .admin-reports .reports-orders-table th:nth-child(1) { width: 16%; }
+    .admin-reports .reports-orders-table th:nth-child(2) { width: 15%; }
+    .admin-reports .reports-orders-table th:nth-child(3) { width: 21%; }
+    .admin-reports .reports-orders-table th:nth-child(4) { width: 8%; }
+    .admin-reports .reports-orders-table th:nth-child(5) { width: 11%; }
+    .admin-reports .reports-orders-table th:nth-child(6) { width: 13%; }
+    .admin-reports .reports-orders-table th:nth-child(7) { width: 16%; }
+    .admin-reports .reports-status { padding: 2px 4px; font-size: 7pt; }
 }

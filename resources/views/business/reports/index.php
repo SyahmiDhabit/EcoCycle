@@ -235,7 +235,12 @@
                 <button type="button" class="btn-search btn-print-report" onclick="window.print()">Print / Save as PDF</button>
             </header>
 
-            <form class="report-section-card report-filters" method="get">
+            <section class="report-section-card report-filters-panel" aria-labelledby="business-report-filters">
+                <div class="report-section-heading">
+                    <h2 id="business-report-filters">Report filters</h2>
+                    <span class="report-filter-range"><?= e($start->format('j M Y')) ?> - <?= e($end->format('j M Y')) ?></span>
+                </div>
+            <form class="report-filters" method="get">
                 <label>Period
                     <select id="report-period" name="period">
                         <?php foreach (['day' => 'Today', 'week' => 'This Week', 'month' => 'This Month', 'quarter' => 'Last 3 Months', 'year' => 'This Year', 'custom' => 'Custom Date Range'] as $key => $label): ?>
@@ -252,14 +257,17 @@
                         <?php endforeach; ?>
                     </select>
                 </label>
-                <button type="submit" class="btn-search report-action">Apply filters</button>
+                <div class="report-filter-actions">
+                    <button type="submit" class="btn-search report-action">Apply filters</button>
+                </div>
                 <p class="report-chart-description">Dates use <?= e(config('app.timezone')) ?>. Financial totals use the recorded payment date; the role filter applies to the transaction table.</p>
                 <?php if ($filterErrors->any()): ?>
                     <p class="report-filter-error" role="alert"><?= e($filterErrors->first()) ?> Showing this week.</p>
                 <?php endif; ?>
             </form>
+            </section>
 
-            <section class="report-section-card" aria-labelledby="summary-heading">
+            <section class="report-section-card report-overview" aria-labelledby="summary-heading">
                 <h2 id="summary-heading">Dashboard summary</h2>
                 <div class="report-metric-row">
                     <?php foreach ([
@@ -269,7 +277,7 @@
                         ['Waste Facility Payments', 'RM '.number_format($totalFacilityPayments, 2), 'Recorded MYR payments for waste records in this period'],
                         ['Total Purchases', null, 'Verified payments made in this period'],
                     ] as [$label, $value, $note]): ?>
-                        <div class="report-metric-box">
+                        <div class="report-metric-box<?= $value === null ? ' report-metric-financial' : '' ?>">
                             <small><?= e($label) ?></small>
                             <?php if ($value === null): ?>
                                 <?php $amounts = $label === 'Total Revenue' ? $paidSalesByCurrency : $paidPurchasesByCurrency; ?>

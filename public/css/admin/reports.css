@@ -46,6 +46,9 @@
 .reports-empty { text-align: center !important; padding: 30px 16px !important; color: var(--muted); font-size: 12px; }
 .reports-pagination, .reports-pagination > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .reports-pagination { padding-top: 20px; color: var(--muted); font-size: 12px; }
+.admin-reports .reports-traded-panel { border-top: 3px solid var(--green); }
+.admin-reports .reports-traded-panel .reports-table-scroll { margin-top: 12px; }
+.admin-reports .reports-print-note { color: var(--muted); font-size: 11px; line-height: 1.6; }
 @media (min-width: 1400px) { .reports-filters { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @media (max-width: 1100px) { .reports-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
@@ -74,4 +77,13 @@
     .reports-chart-fallback, .reports-table-scroll { max-height: none; overflow: visible; }
     .reports-orders-table { min-width: 0; font-size: 8px; }
     .reports-table :is(th, td) { padding: 8px 5px; }
+    body:has(.admin-reports) { background: #fff; }
+    .admin-reports .reports-panel { break-inside: auto; }
+    .admin-reports :is(.reports-metric, .reports-charts .reports-panel) { break-inside: avoid; }
+    .admin-reports table thead { display: table-header-group; }
+    .admin-reports table tr { break-inside: avoid; }
+    .admin-reports .reports-orders-table { table-layout: fixed; width: 100%; }
+    .admin-reports .reports-orders-table :is(th, td) { overflow-wrap: anywhere; }
+    .admin-reports .reports-nowrap { white-space: normal; }
+    .admin-reports .reports-print-note { color: #333; }
 }

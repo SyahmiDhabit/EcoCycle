@@ -152,9 +152,24 @@ $chartEmptyMessages = ['statuses' => 'No order activity for this period.', 'cate
         </table></div>
     </section>
 
+    <section class="reports-panel reports-traded-panel" aria-labelledby="report-traded-title">
+        <div class="reports-section-heading"><h2 id="report-traded-title">Most Traded Materials</h2><span class="reports-tag">Top 10 by completed exchanges</span></div>
+        <p class="reports-help">Material listings from orders created in this period: fulfilled exchanges only. Purchases require a valid paid payment record; fulfilled free and lending exchanges are included. Quantities stay separate by unit.</p>
+        <div class="reports-table-scroll"><table class="reports-table">
+            <caption class="visually-hidden">Completed exchanges by material listing and unit</caption>
+            <thead><tr><th scope="col">Material listing</th><th scope="col">Transactions</th><th scope="col">Quantity</th><th scope="col">Unit</th></tr></thead>
+            <tbody><?php foreach ($mostTradedMaterials as $material) { ?>
+                <tr><th scope="row"><?= e($material['material']) ?><?php if ($material['item_id']) { ?><small>Listing #<?= (int) $material['item_id'] ?></small><?php } ?></th>
+                    <td><?= number_format($material['transactions']) ?></td><td><?= $formatQuantity($material['quantity']) ?></td><td><?= e($material['unit']) ?></td></tr>
+            <?php } ?>
+            <?php if ($mostTradedMaterials === []) { ?><tr><td colspan="4" class="reports-empty" role="status">No completed trades match this period and filters.</td></tr><?php } ?></tbody>
+        </table></div>
+    </section>
+
     <section class="reports-panel" aria-labelledby="report-orders-title">
         <div class="reports-section-heading"><h2 id="report-orders-title">Orders report</h2><span class="reports-tag"><?= number_format($orders->total()) ?> orders</span></div>
         <p class="reports-help">Orders created within the selected dates. Order totals below are not an additional financial total.</p>
+        <p class="reports-print-note">Orders table: page <?= $orders->currentPage() ?> of <?= $orders->lastPage() ?>; <?= $orders->count() ?> of <?= $orders->total() ?> matching orders. Summary totals cover all matching records.</p>
         <div class="reports-table-scroll"><table class="reports-table reports-orders-table">
             <caption class="visually-hidden">Material exchange orders matching the report filters</caption>
             <thead><tr><th scope="col">Order / created</th><th scope="col">Material</th><th scope="col">Seller / buyer</th><th scope="col">Quantity</th><th scope="col">Order total</th><th scope="col">Order status</th><th scope="col">Payment</th></tr></thead>

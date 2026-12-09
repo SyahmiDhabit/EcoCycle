@@ -6,6 +6,7 @@ use App\Models\InventoryItem;
 use App\Models\MarketplaceListing;
 use App\Models\MarketplaceReview;
 use App\Models\MaterialExchange;
+use App\Models\Payment;
 use App\Models\User;
 use App\Models\WasteRecord;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -298,17 +299,21 @@ class BusinessFullSuiteTest extends TestCase
         ]);
 
         foreach (['paid' => 125, 'pending' => 500] as $status => $price) {
-            MaterialExchange::create([
+            $order = MaterialExchange::create([
                 'item_id' => $listing->id,
                 'provider_business_id' => $business->id,
                 'requester_business_id' => $partner->id,
                 'quantity' => 5,
                 'unit' => 'kg',
                 'total_price' => $price,
+                'listing_type' => 'buy',
                 'status' => $status === 'paid' ? 'completed' : 'accepted',
                 'completed_at' => $status === 'paid' ? now() : null,
                 'payment_status' => $status,
             ]);
+            if ($status === 'paid') {
+                Payment::create(['material_exchange_id' => $order->id, 'buyer_business_id' => $partner->id, 'seller_business_id' => $business->id, 'amount' => $price, 'currency' => 'myr', 'status' => 'paid', 'paid_at' => now()]);
+            }
         }
 
         \App\Models\MarketplaceReview::create([

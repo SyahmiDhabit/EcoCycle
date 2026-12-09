@@ -142,6 +142,7 @@ class AdminReportService
                 'waste' => $wasteStatuses,
             ],
             'wasteByUnit' => $wasteByUnit,
+            'mostTradedMaterials' => $this->mostTradedMaterials(clone $periodOrders),
             'orders' => (clone $periodOrders)->with(['provider:id,business_name,name', 'requester:id,business_name,name', 'item:id,name', 'payment'])
                 ->latest()->orderByDesc('id')->paginate(15, ['*'], 'page', (int) ($filters['page'] ?? 1))->appends(collect($filters)->except('page')->all()),
             'trendInterval' => $interval,
@@ -205,15 +206,38 @@ class AdminReportService
 
     private function eligiblePaidOrders(Builder $query): Builder
     {
-        return $query->where('payment_status', 'paid')->where('listing_type', 'buy')->where('total_price', '>', 0)
-            ->where(fn (Builder $query): Builder => $query->whereNull('status')->orWhereNotIn('status', ['cancelled', 'declined']))
-            ->where(fn (Builder $query): Builder => $query->whereNull('delivery_status')->orWhere('delivery_status', '!=', 'cancelled'));
+        return ReportPayments::eligible($query);
     }
 
     private function usablePayment(Builder $query): Builder
     {
-        return $query->where('status', 'paid')->where('amount', '>', 0)->whereNotNull('paid_at')
-            ->whereNotNull('currency')->whereRaw("TRIM(currency) <> ''");
+        return ReportPayments::usable($query);
+    }
+
+    /** @return list<array{material: string, item_id: ?int, unit: string, transactions: int, quantity: int}> */
+    private function mostTradedMaterials(Builder $orders): array
+    {
+        $orders->where('quantity', '>', 0)
+            ->where(fn (Builder $query): Builder => $query->whereNull('status')->orWhereNotIn('status', ['cancelled', 'declined']))
+            ->where(fn (Builder $query): Builder => $query->whereNull('payment_status')->orWhereNotIn('payment_status', ['failed', 'refunded', 'cancelled']))
+            ->where(fn (Builder $query): Builder => $query->whereIn('delivery_status', ['delivered', 'completed', 'returned'])
+                ->orWhere(fn (Builder $legacy): Builder => $legacy->where('status', 'completed')->where(fn (Builder $status): Builder => $status->whereNull('delivery_status')->orWhere('delivery_status', '!=', 'cancelled'))))
+            ->where(fn (Builder $query): Builder => $query->whereIn('listing_type', ['free', 'lend'])
+                ->orWhere(fn (Builder $purchase): Builder => ReportPayments::eligible($purchase)->whereHas('payment', fn (Builder $payment): Builder => ReportPayments::usable($payment))));
+        $materials = [];
+        foreach ($orders->with('item:id,name')->lazyById(250) as $order) {
+            $unit = trim((string) $order->unit) ?: 'Unspecified';
+            $name = trim((string) ($order->item_name ?: $order->item?->name)) ?: 'Unavailable material';
+            $key = json_encode([$order->item_id ?? $name, $unit], JSON_THROW_ON_ERROR);
+            $materials[$key] ??= ['material' => $name, 'item_id' => $order->item_id, 'unit' => $unit, 'transactions' => 0, 'quantity' => 0];
+            $materials[$key]['transactions']++;
+            $materials[$key]['quantity'] += ReportPayments::minorUnits((string) $order->quantity);
+        }
+        $materials = array_values($materials);
+        usort($materials, static fn (array $a, array $b): int => ($b['transactions'] <=> $a['transactions'])
+            ?: strcasecmp($a['material'], $b['material']) ?: strcmp($a['unit'], $b['unit']) ?: (($a['item_id'] ?? 0) <=> ($b['item_id'] ?? 0)));
+
+        return array_slice($materials, 0, 10);
     }
 
     /** The same display rules as MaterialExchange::normalizedPaymentStatus(). */
@@ -234,10 +258,6 @@ class AdminReportService
 
     private function hundredths(string $decimal): int
     {
-        $negative = str_starts_with($decimal, '-');
-        [$whole, $fraction] = array_pad(explode('.', ltrim($decimal, '-'), 2), 2, '');
-        $value = ((int) $whole * 100) + (int) str_pad(substr($fraction, 0, 2), 2, '0');
-
-        return $negative ? -$value : $value;
+        return ReportPayments::minorUnits($decimal);
     }
 }

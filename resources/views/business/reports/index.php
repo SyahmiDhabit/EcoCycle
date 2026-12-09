@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<?= e(app()->getLocale()) ?>">
+<html lang="<?= e(app()->getLocale()) ?>" data-theme-scope="business-reports">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -211,6 +211,7 @@
         }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
+    <link rel="stylesheet" href="/css/business/reports.css?v=<?= filemtime(public_path('css/business/reports.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
     <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
 </head>
@@ -228,7 +229,7 @@
                 <div>
                     <div class="report-print-heading">EcoCycle · <?= e($business->business_name ?: $business->name) ?></div>
                     <h1>Business Analytics</h1>
-                    <p>Inventory, Marketplace performance, and waste recovery for your business.</p>
+                    <p>Inventory, marketplace performance, and waste recovery for your business.</p>
                     <p class="report-period-range">Reporting period: <?= e($start->format('d M Y')) ?> – <?= e($end->format('d M Y')) ?></p>
                 </div>
                 <button type="button" class="btn-search btn-print-report" onclick="window.print()">Print / Save as PDF</button>
@@ -244,7 +245,15 @@
                 </label>
                 <label data-custom-date>From <input type="date" name="from" value="<?= $start->format('Y-m-d') ?>"></label>
                 <label data-custom-date>To <input type="date" name="to" value="<?= $end->format('Y-m-d') ?>"></label>
+                <label>Role (transaction table)
+                    <select name="role" id="report-role">
+                        <?php foreach (['all' => 'All activity', 'sales' => 'Sales', 'purchases' => 'Purchases'] as $key => $label): ?>
+                            <option value="<?= e($key) ?>"<?= $role === $key ? ' selected' : '' ?>><?= e($label) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
                 <button type="submit" class="btn-search report-action">Apply filters</button>
+                <p class="report-chart-description">Dates use <?= e(config('app.timezone')) ?>. Financial totals use the recorded payment date; the role filter applies to the transaction table.</p>
                 <?php if ($filterErrors->any()): ?>
                     <p class="report-filter-error" role="alert"><?= e($filterErrors->first()) ?> Showing this week.</p>
                 <?php endif; ?>
@@ -256,13 +265,17 @@
                     <?php foreach ([
                         ['Total Items', number_format($totalItems), 'Inventory items added in this period'],
                         ['Total Transactions', number_format($totalTransactions), 'Orders placed in this period as buyer or seller'],
-                        ['Total Revenue', 'RM '.number_format($totalSalesRevenue, 2), 'Paid sales in this period'],
-                        ['Waste Facility Payments', 'RM '.number_format($totalFacilityPayments, 2), 'Payments for waste records dated within this period'],
-                        ['Total Purchases', 'RM '.number_format($totalPurchasesSpent, 2), 'Spending on paid purchases in this period'],
+                        ['Total Revenue', null, 'Verified payments received in this period'],
+                        ['Waste Facility Payments', 'RM '.number_format($totalFacilityPayments, 2), 'Recorded MYR payments for waste records in this period'],
+                        ['Total Purchases', null, 'Verified payments made in this period'],
                     ] as [$label, $value, $note]): ?>
                         <div class="report-metric-box">
                             <small><?= e($label) ?></small>
-                            <span><?= e($value) ?></span>
+                            <?php if ($value === null): ?>
+                                <?php $amounts = $label === 'Total Revenue' ? $paidSalesByCurrency : $paidPurchasesByCurrency; ?>
+                                <?php if ($amounts === []): ?><span class="report-no-value">No paid transactions</span><?php endif; ?>
+                                <?php foreach ($amounts as $currency => $minor): ?><span class="report-money"><?= e($currency) ?> <?= number_format($minor / 100, 2) ?></span><?php endforeach; ?>
+                            <?php else: ?><span><?= e($value) ?></span><?php endif; ?>
                             <p><?= e($note) ?></p>
                         </div>
                     <?php endforeach; ?>
@@ -271,11 +284,21 @@
 
             <?php
                 $analyticsCharts = [
-                    ['financial-trend', 'Sales and purchases over time', 'Paid sales and purchase spending grouped by '.$trendInterval.'.', 'line', ['Sales revenue' => $salesTrend, 'Purchase spending' => $purchaseTrend], 'RM'],
+
                     ['listing-categories', 'Item listings by category', 'Marketplace listings from items added in this period.', 'bar', $listingCategories, 'Listings'],
                     ['material-reusability', 'Material reusability', 'Reusable and non-reusable inventory items added in this period.', 'doughnut', $reusability, 'Items'],
                 ];
+                $financialCharts = [];
+                foreach ($financialTrends as $currency => $points) {
+                    $series = [
+                        'Sales revenue' => array_map(static fn (int $minor): float => $minor / 100, $points['sales']),
+                        'Purchase spending' => array_map(static fn (int $minor): float => $minor / 100, $points['purchases']),
+                    ];
+                    $financialCharts[] = ['financial-trend-'.count($financialCharts), 'Sales and purchases over time ('.$currency.')', 'Verified payment amounts, grouped by '.$trendInterval.'. Currencies are never added together.', 'line', $series, $currency];
+                }
+                $analyticsCharts = [...$financialCharts, ...$analyticsCharts];
             ?>
+            <?php if ($financialTrends === []): ?><p class="report-section-card report-chart-empty" role="status">No paid transaction activity for this period.</p><?php endif; ?>
             <div class="report-chart-grid analytics-chart-grid">
                 <?php foreach ($analyticsCharts as [$chartId, $chartTitle, $description, $type, $series, $metric]): ?>
                     <?php
@@ -291,9 +314,9 @@
                     <section class="report-section-card<?= $type === 'line' ? ' report-financial-trend' : '' ?><?= $chartColors ? ' report-side-legend-chart' : '' ?>" aria-labelledby="<?= $chartId ?>">
                         <h2 id="<?= $chartId ?>"><?= e($chartTitle) ?></h2>
                         <p class="report-chart-description"><?= e($description) ?></p>
-                        <?php if ($type === 'line' ? array_sum($salesTrend) + array_sum($purchaseTrend) > 0 : array_sum($series) > 0): ?>
+                        <?php if ($type === 'line' ? array_sum($series['Sales revenue']) + array_sum($series['Purchase spending']) > 0 : array_sum($series) > 0): ?>
                             <div class="report-canvas">
-                                <canvas aria-hidden="true" data-chart-type="<?= $type ?>" data-series="<?= e(json_encode($series, JSON_INVALID_UTF8_SUBSTITUTE)) ?>" data-metric="<?= e($metric) ?>" data-colors="<?= e(json_encode($chartColors)) ?>"></canvas>
+                                <canvas aria-hidden="true" data-chart-type="<?= $type ?>" data-series="<?= e(json_encode($series, JSON_INVALID_UTF8_SUBSTITUTE)) ?>" data-metric="<?= e($metric) ?>" data-currency="<?= $type === 'line' ? e($metric) : '' ?>" data-colors="<?= e(json_encode($chartColors)) ?>"></canvas>
                             </div>
                             <?php if ($type === 'line'): ?>
                                 <details class="report-chart-data" open>
@@ -302,8 +325,8 @@
                                         <table class="inventory-table">
                                             <thead><tr><th>Period</th><th>Sales revenue</th><th>Purchase spending</th></tr></thead>
                                             <tbody>
-                                                <?php foreach ($salesTrend as $label => $value): ?>
-                                                    <tr><td><?= e($label) ?></td><td>RM <?= number_format($value, 2) ?></td><td>RM <?= number_format($purchaseTrend[$label], 2) ?></td></tr>
+                                                <?php foreach ($series['Sales revenue'] as $label => $value): ?>
+                                                    <tr><td><?= e($label) ?></td><td><?= e($metric) ?> <?= number_format($value, 2) ?></td><td><?= e($metric) ?> <?= number_format($series['Purchase spending'][$label], 2) ?></td></tr>
                                                 <?php endforeach; ?>
                                             </tbody>
                                         </table>
@@ -339,7 +362,7 @@
 
             <div class="report-chart-grid">
                 <?php foreach ([
-                    ['payments-chart', 'Paid sales vs purchases', ['Sales' => $totalSalesRevenue, 'Purchases' => $totalPurchasesSpent], true],
+
                     ['seller-ratings-chart', 'Buyer ratings received', [], false],
                     ['waste-status-chart', 'Waste records by status', $wasteStatuses, false],
                 ] as [$chartId, $chartTitle, $series, $isMoney]): ?>
@@ -386,40 +409,38 @@
             <div class="report-section-card">
                 <h2>Recent activity</h2>
                 
-                <h4 style="margin:0 0 8px;font-size:13px;color:#18422d;">Marketplace transactions</h4>
-                <p class="report-chart-description">Up to eight recent orders in each role, based on the order date.</p>
+                <h4 class="report-subheading">Marketplace transactions</h4>
+                <p class="report-chart-description">All matching orders created or verified as paid during the selected period, listed once. Totals above use payment dates. Role: <?= e(ucfirst($role)) ?>.</p>
                 <?php if ($recentTransactions->isNotEmpty()): ?>
                     <div class="report-table-scroll">
-                        <table class="inventory-table" style="width:100%;border-collapse:collapse;margin-bottom:20px;font-size:12.5px;">
-                        <thead>
-                            <tr style="background:#f4f8f3;border-bottom:1px solid #d8e5d6;text-align:left;">
-                                <th style="padding:10px 14px;">Order reference</th>
-                                <th style="padding:10px 14px;">Material</th>
-                                <th style="padding:10px 14px;">Your role</th>
-                                <th style="padding:10px 14px;">Counterparty</th>
-                                <th style="padding:10px 14px;">Amount</th>
-                                <th style="padding:10px 14px;">Status</th>
+                    <table class="inventory-table report-transactions" id="business-transactions">
+                        <caption class="visually-hidden">Sales and purchases with recorded payment details</caption>
+                        <thead><tr><th>Order / created</th><th>Material / quantity</th><th>Your role</th><th>Counterparty</th><th>Order value</th><th>Recorded paid amount</th><th>Payment status</th><th>Paid date</th></tr></thead>
+                        <tbody><?php foreach ($recentTransactions as $tx): ?>
+                            <?php
+                                $isSeller = (int) $tx->provider_business_id === (int) $business->id;
+                                $isBoth = $isSeller && (int) $tx->requester_business_id === (int) $business->id;
+                                $payment = \App\Services\ReportPayments::settled($tx) ? $tx->payment : null;
+                                $currency = strtoupper(trim((string) $tx->payment?->currency));
+                                $counterparty = $isSeller ? $tx->requester : $tx->provider;
+                                $partnerName = $counterparty?->business_name ?: ($isSeller ? $tx->buyer_business_name : $tx->seller_business_name);
+                            ?>
+                            <tr data-order-id="<?= (int) $tx->id ?>">
+                                <th scope="row"><?= e($tx->resolvedOrderReference()) ?><small><?= e($tx->created_at?->format('j M Y H:i')) ?></small></th>
+                                <td><?= e($tx->item_name ?: $tx->listing?->name ?: 'Unavailable material') ?><small><?= e($tx->quantity) ?> <?= e($tx->unit) ?></small></td>
+                                <td><?= $isBoth ? 'Buyer &amp; seller' : ($isSeller ? 'Seller' : 'Buyer') ?></td>
+                                <td><?= e($partnerName ?: $counterparty?->name ?: 'Unavailable company') ?></td>
+                                <td><?= e($currency ?: 'Currency not recorded') ?> <?= e($tx->total_price) ?><small>Order value, not a payment total</small></td>
+                                <td><?php if ($payment): ?><?= e(strtoupper(trim((string) $payment->currency))) ?> <?= e($payment->amount) ?><?php else: ?><span class="report-not-paid">No verified paid amount</span><?php endif; ?></td>
+                                <td><span class="report-status"><?= e($tx->paymentStatusLabel()) ?></span><?php if ($tx->payment): ?><small>Payment record: <?= e($tx->payment->statusLabel()) ?></small><?php endif; ?></td>
+                                <td><?= e($payment?->paid_at?->format('j M Y H:i') ?: 'Not recorded') ?></td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach ($recentTransactions as $tx): ?>
-                                <?php $isSeller = $tx->provider_business_id === $business->id; ?>
-                                <tr style="border-bottom:1px solid #eef4ed;">
-                                    <td style="padding:10px 14px;font-family:monospace;"><?= e($tx->resolvedOrderReference()) ?></td>
-                                    <td style="padding:10px 14px;"><?= e($tx->item_name ?: ($tx->listing?->title ?: 'Material')) ?></td>
-                                    <td style="padding:10px 14px;"><?= $isSeller ? 'Seller' : 'Buyer' ?></td>
-                                    <td style="padding:10px 14px;"><?= e(($isSeller ? $tx->requester : $tx->provider)?->business_name ?: 'Partner') ?></td>
-                                    <td style="padding:10px 14px;font-weight:700;">RM <?= number_format((float)$tx->total_price, 2) ?></td>
-                                    <td style="padding:10px 14px;"><?= e($tx->paymentStatusLabel()) ?></td>
-                                </tr>
-                            <?php endforeach; ?>
-                        </tbody>
+                        <?php endforeach; ?></tbody>
                     </table>
                     </div>
                 <?php else: ?>
-                    <p style="font-size:12.5px;color:#617769;margin-bottom:20px;">No transaction logs yet.</p>
+                    <p class="report-empty" role="status">No sales or purchases match this period and role.</p>
                 <?php endif; ?>
-
                 <h4 style="margin:0 0 8px;font-size:13px;color:#18422d;">Waste records</h4>
                 <?php if ($recentWasteLogs->isNotEmpty()): ?>
                     <div class="report-table-scroll">
@@ -453,75 +474,6 @@
         </main>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js"></script>
-    <script>
-    const periodSelect = document.getElementById('report-period');
-    function updateCustomDates() {
-        const custom = periodSelect.value === 'custom';
-        for (const label of document.querySelectorAll('[data-custom-date]')) {
-            label.hidden = !custom;
-            const input = label.querySelector('input');
-            input.disabled = !custom;
-            input.required = custom;
-        }
-    }
-    periodSelect.addEventListener('change', updateCustomDates);
-    updateCustomDates();
-
-    if (window.Chart) {
-        const palette = ['#176b40', '#356e98', '#a55c22', '#674fa0', '#348681', '#9a4b63', '#62734e', '#806846'];
-        for (const canvas of document.querySelectorAll('canvas[data-series]')) {
-            const type = canvas.dataset.chartType;
-            const series = JSON.parse(canvas.dataset.series);
-            const isTrend = type === 'line';
-            const labels = Object.keys(isTrend ? Object.values(series)[0] : series);
-            const values = Object.values(series);
-            const colors = JSON.parse(canvas.dataset.colors);
-            const hasSideLegend = Object.keys(colors).length > 0;
-            const isBar = type === 'bar';
-            const isCurrency = canvas.dataset.metric === 'RM';
-            const formatValue = value => isCurrency
-                ? new Intl.NumberFormat('en-MY', { style: 'currency', currency: 'MYR' }).format(value)
-                : value;
-            const datasets = isTrend ? Object.entries(series).map(([label, points], index) => ({
-                label,
-                data: Object.values(points),
-                borderColor: palette[index],
-                backgroundColor: palette[index],
-                borderDash: index === 1 ? [6, 3] : [],
-                pointStyle: index === 1 ? 'rect' : 'circle',
-                pointRadius: labels.length > 10 ? 1 : 3,
-                pointHoverRadius: 5
-            })) : [{
-                label: canvas.dataset.metric,
-                data: values,
-                backgroundColor: labels.map((label, index) => colors[label] ?? palette[index % palette.length])
-            }];
-            const chart = new Chart(canvas, {
-                type,
-                data: { labels, datasets },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    animation: false,
-                    indexAxis: isBar ? 'y' : 'x',
-                    interaction: isTrend ? { mode: 'index', intersect: false } : undefined,
-                    scales: isTrend ? {
-                        x: { ticks: { maxTicksLimit: 7 }, grid: { display: false } },
-                        y: { beginAtZero: true, ticks: isCurrency ? { callback: formatValue } : { precision: 0 } }
-                    } : isBar ? { x: { beginAtZero: true, ticks: { precision: 0 } } } : undefined,
-                    plugins: {
-                        legend: { display: !hasSideLegend, position: 'bottom' },
-                        tooltip: isTrend ? { callbacks: { label: context => context.dataset.label + ' · ' + formatValue(context.parsed.y) } } : undefined
-                    }
-                }
-            });
-            canvas.parentElement.classList.add('is-rendered');
-            const details = canvas.parentElement.nextElementSibling;
-            if (details instanceof HTMLDetailsElement) details.open = false;
-            window.addEventListener('beforeprint', () => chart.resize());
-            window.addEventListener('afterprint', () => chart.resize());
-        }
-    }
-    </script>
+    <script src="/js/business/reports.js?v=<?= filemtime(public_path('js/business/reports.js')) ?>" defer></script>
 </body>
 </html>

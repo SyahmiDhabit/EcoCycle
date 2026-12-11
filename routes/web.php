@@ -26,6 +26,7 @@ use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\WastageMonitoringController;
 use App\Models\MarketplaceListing;
+use App\Models\User;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
@@ -35,9 +36,37 @@ Route::get('/', function (): \Illuminate\View\View {
         ->visibleInMarketplace()
         ->where('quantity', '>', 0)
         ->whereHas('business', fn ($query) => $query->where('account_status', 'approved'))
-        ->latest()->orderByDesc('id')->limit(4)->get();
+        ->latest()->orderByDesc('id')->limit(6)->get();
 
-    return view('main.mainpage', compact('marketplacePreview'));
+    $mapStates = ['Johor', 'Kedah', 'Kelantan', 'Kuala Lumpur', 'Labuan', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Penang', 'Perak', 'Perlis', 'Putrajaya', 'Sabah', 'Sarawak', 'Selangor', 'Terengganu'];
+    $stateNames = array_combine(array_map('strtolower', $mapStates), $mapStates);
+    $stateNames += [
+        'malacca' => 'Melaka',
+        'pulau pinang' => 'Penang',
+        'w.p. kuala lumpur' => 'Kuala Lumpur',
+        'w.p. labuan' => 'Labuan',
+        'w.p. putrajaya' => 'Putrajaya',
+    ];
+    $mapBusinesses = array_fill_keys($mapStates, []);
+
+    $registeredBusinesses = User::query()
+        ->where('account_status', 'approved')
+        ->whereNotNull('business_name')
+        ->where('business_name', '!=', '')
+        ->whereNotNull('state')
+        ->where('state', '!=', '')
+        ->orderBy('business_name')
+        ->get(['business_name', 'city', 'industry', 'state']);
+
+    foreach ($registeredBusinesses as $business) {
+        $state = $stateNames[strtolower(trim($business->state))] ?? null;
+
+        if ($state !== null) {
+            $mapBusinesses[$state][] = $business;
+        }
+    }
+
+    return view('main.mainpage', compact('marketplacePreview', 'mapBusinesses'));
 })->name('home');
 
 // Stripe Webhook Endpoint (CSRF-exempt; verified strictly via Stripe-Signature HMAC-SHA256)

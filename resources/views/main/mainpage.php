@@ -8,7 +8,8 @@
     <link rel="icon" type="image/svg+xml" href="/images/figma/ecocycle-leaf.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <link rel="stylesheet" href="/css/main/mainpage.css?v=<?= filemtime(public_path('css/main/mainpage.css')) ?>">
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
@@ -41,19 +42,36 @@
 <main>
     <section class="hero wrap" id="home">
         <div class="hero-copy">
-            <h1>Manage smarter.<br>Waste less.<br><em>Create more<br class="desktop-break"> value.</em></h1>
-            <p class="hero-description">EcoCycle helps SMEs manage inventory, monitor waste, and connect with other businesses to turn surplus materials into valuable resources.</p>
-            <div class="hero-actions"><a class="button button-dark button-large" href="/register">Get started</a><a class="button button-outline button-large" href="#features">Explore our features</a></div>
-        </div>
-        <div class="hero-visual" data-hero-carousel role="region" aria-label="EcoCycle in action" aria-roledescription="carousel">
-            <img src="/images/figma/hero-free-packaging-pickup.png" alt="A bakery owner confirms pickup of free cardboard packaging from a print shop">
-            <img src="/images/figma/hero-borrowed-equipment-return.png" alt="A small-business owner returns a borrowed hand truck while the lender records the return" loading="lazy" hidden>
-            <img src="/images/figma/hero-sme-material-exchange.png" alt="Two small-business operators exchange reclaimed timber beside an inventory checklist" loading="lazy" hidden>
-            <div class="hero-carousel-controls" hidden>
-                <button type="button" data-slide-step="-1" aria-label="Previous photo">‹</button>
-                <span class="image-index" role="status"><span data-slide-number>01</span> / 03</span>
-                <button type="button" data-slide-step="1" aria-label="Next photo">›</button>
+            <h1>
+                <span>Manage smarter.</span>
+                <span>Waste less.</span>
+                <em>Create more value.</em>
+            </h1>
+            <div class="hero-summary">
+                <p class="hero-description">EcoCycle helps SMEs manage inventory, monitor waste, and connect with other businesses to turn surplus materials into valuable resources.</p>
+                <div class="hero-actions"><a class="button button-dark button-large" href="/register">Get started</a><a class="button button-outline button-large" href="#features">Explore our features</a></div>
             </div>
+        </div>
+        <div class="hero-map" data-company-map>
+            <div class="hero-map-canvas" id="malaysia-company-map" role="region" aria-label="Clickable map of Malaysian states"><p class="map-status" data-map-status>Loading map…</p></div>
+            <div class="map-detail" data-map-detail aria-live="polite" hidden>
+                <button class="map-detail-close" type="button" data-map-close aria-label="Close company list">×</button>
+                <?php foreach ($mapBusinesses as $state => $companies): ?>
+                    <section data-map-state="<?= e($state) ?>" data-company-count="<?= count($companies) ?>" hidden>
+                        <h2><?= e($state) ?> <span><?= count($companies) ?> <?= app()->getLocale() === 'ms' ? 'syarikat disahkan' : (count($companies) === 1 ? 'verified company' : 'verified companies') ?></span></h2>
+                        <?php if ($companies === []): ?>
+                            <p>No verified companies listed in this state yet.</p>
+                        <?php else: ?>
+                            <ul>
+                                <?php foreach ($companies as $company): ?>
+                                    <li><strong><?= e($company->business_name) ?></strong><span><?= e(implode(' · ', array_filter([$company->city, $company->industry]))) ?></span></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php endif; ?>
+                    </section>
+                <?php endforeach; ?>
+            </div>
+            <a class="map-source" href="https://github.com/dosm-malaysia/data-open/blob/main/datasets/geodata/administrative_1_state.geojson" target="_blank" rel="noopener noreferrer">State boundaries © DOSM</a>
         </div>
     </section>
 
@@ -111,17 +129,10 @@
                         <article class="material-card">
                             <?php $photos = $listing->getAllImages(); ?>
                             <?php if ($photos): ?>
-                                <div class="market-card-gallery"<?= count($photos) > 1 ? ' data-market-carousel' : '' ?>>
+                                <div class="market-card-gallery"<?= count($photos) > 1 ? ' data-market-carousel role="group" tabindex="0" aria-label="Listing photos. Swipe or use arrow keys to browse. Press Space to toggle automatic slides."' : '' ?>>
                                     <?php foreach ($photos as $index => $photo): ?>
-                                        <img class="material-photo" src="<?= e($photo) ?>" alt="" loading="lazy"<?= $index > 0 ? ' hidden' : '' ?>>
+                                        <img class="material-photo" src="<?= e($photo) ?>" alt="" loading="lazy" draggable="false"<?= $index > 0 ? ' hidden' : '' ?>>
                                     <?php endforeach; ?>
-                                    <?php if (count($photos) > 1): ?>
-                                        <div class="hero-carousel-controls" hidden>
-                                            <button type="button" data-slide-step="-1" aria-label="Previous image">‹</button>
-                                            <span class="image-index" role="status"><span data-slide-number>01</span> / <?= str_pad((string) count($photos), 2, '0', STR_PAD_LEFT) ?></span>
-                                            <button type="button" data-slide-step="1" aria-label="Next image">›</button>
-                                        </div>
-                                    <?php endif; ?>
                                 </div>
                             <?php endif; ?>
                             <div class="material-details">
@@ -166,12 +177,14 @@
     </section>
 
     <section class="landing-section final-cta" id="contact" data-node-id="32:3257">
-        <img class="cta-ring cta-ring-top" src="/images/figma/cta-ring.svg" alt=""><img class="cta-ring cta-ring-bottom" src="/images/figma/cta-ring.svg" alt="">
         <div class="cta-content"><img class="cta-sprout" src="/images/figma/cta-sprout.svg" alt=""><h2>Ready to Make Your Business More Resource-Efficient?</h2><p>Join EcoCycle to manage your resources, reduce unnecessary waste, and explore new opportunities for material reuse.</p><div class="cta-actions"><a class="button cta-primary" href="/register">Register Your Business</a><a class="button cta-secondary" href="/login">Login to EcoCycle</a></div></div>
     </section>
 </main>
 <footer class="site-footer"><a class="brand" href="/"><span class="brand-mark"><img src="/images/figma/ecocycle-leaf.svg" alt=""></span><span>EcoCycle</span></a><div>© 2026 EcoCycle Malaysia</div></footer>
 <script src="/js/main-nav.js" defer></script>
 <script src="/js/hero-carousel.js?v=<?= filemtime(public_path('js/hero-carousel.js')) ?>" defer></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script src="/js/company-map.js?v=<?= filemtime(public_path('js/company-map.js')) ?>" defer></script>
+<script src="/js/landing-motion.js?v=<?= filemtime(public_path('js/landing-motion.js')) ?>" defer></script>
 </body>
 </html>

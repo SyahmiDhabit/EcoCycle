@@ -286,6 +286,9 @@
         'Manage smarter.': 'Urus dengan lebih bijak.', 'Waste less.': 'Kurangkan pembaziran.', 'Create more': 'Cipta lebih banyak',
         'value.': 'nilai.', 'EcoCycle helps SMEs manage inventory, monitor waste, and connect with other businesses to turn surplus materials into valuable resources.': 'EcoCycle membantu PKS mengurus inventori, memantau sisa dan berhubung dengan perniagaan lain untuk menjadikan bahan lebihan sebagai sumber bernilai.',
         'Get started': 'Mula sekarang', 'Explore our features': 'Terokai ciri-ciri kami', 'Built for businesses in Malaysia': 'Direka untuk perniagaan di Malaysia',
+        'Loading map…': 'Memuatkan peta…', 'Map unavailable. Please refresh the page.': 'Peta tidak tersedia. Sila muat semula halaman.',
+        'No verified companies listed in this state yet.': 'Belum ada syarikat disahkan yang disenaraikan di negeri ini.',
+        'State boundaries © DOSM': 'Sempadan negeri © DOSM',
         'A resource, not a leftover.': 'Sumber, bukan bahan buangan.', 'Better operations. More possibilities.': 'Operasi lebih baik. Lebih banyak peluang.',
         'Purpose meets possibility': 'Matlamat bertemu potensi', 'About EcoCycle': 'Tentang EcoCycle',
         'EcoCycle is a digital platform designed to help Small and Medium Enterprises manage their daily operations more efficiently while encouraging sustainable resource use. By bringing inventory management, waste monitoring, and material exchange together in one platform, EcoCycle helps businesses reduce unnecessary waste and discover new value in surplus materials.': 'EcoCycle ialah platform digital yang membantu Perusahaan Kecil dan Sederhana mengurus operasi harian dengan lebih cekap serta menggalakkan penggunaan sumber secara mampan. Dengan menggabungkan pengurusan inventori, pemantauan sisa dan pertukaran bahan dalam satu platform, EcoCycle membantu perniagaan mengurangkan pembaziran dan mencari nilai baharu daripada bahan lebihan.',
@@ -492,6 +495,7 @@
             'Explain what needs to change': 'Terangkan perubahan yang diperlukan',
         },
         'aria-label': {
+            'Listing photos. Swipe or use arrow keys to browse. Press Space to toggle automatic slides.': 'Foto penyenaraian. Leret atau gunakan kekunci anak panah untuk melihat foto. Tekan Space untuk menghentikan atau memainkan slaid automatik.',
             'Toggle navigation menu': 'Buka atau tutup menu navigasi',
             'Business Navigation Menu': 'Menu navigasi perniagaan',
             'Delivery status': 'Status penghantaran',

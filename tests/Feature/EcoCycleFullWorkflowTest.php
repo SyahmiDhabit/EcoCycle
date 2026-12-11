@@ -90,8 +90,99 @@ class EcoCycleFullWorkflowTest extends TestCase
 
         $this->get(route('home'))->assertOk()
             ->assertSee('Public preview timber')->assertSee('10 kg')->assertSee('RM 12.00 / kg')
-            ->assertSee('data-market-carousel')->assertSee('Previous image')->assertSee('Next image')->assertSee('timber-back.jpg')
+            ->assertSee('data-market-carousel')->assertSee('timber-back.jpg')
+            ->assertDontSee('Previous image')->assertDontSee('Next image')
             ->assertDontSee('Private draft timber')->assertDontSee('Sold timber')->assertDontSee('Scrap timber');
+    }
+
+    public function test_home_shows_only_the_six_latest_available_marketplace_items(): void
+    {
+        $seller = $this->createApprovedBusiness('Six Listing Seller Sdn Bhd');
+
+        for ($position = 1; $position <= 7; $position++) {
+            Item::create([
+                'business_id' => $seller->id,
+                'name' => "Preview listing {$position}",
+                'category' => 'Wood',
+                'quantity' => 10,
+                'unit' => 'kg',
+                'price' => '12.00',
+                'listing_type' => 'buy',
+                'status' => 'active',
+                'reusability' => 'reusable',
+            ]);
+        }
+
+        $response = $this->get(route('home'))->assertOk()->assertDontSee('Preview listing 1');
+
+        for ($position = 2; $position <= 7; $position++) {
+            $response->assertSee("Preview listing {$position}");
+        }
+    }
+
+    public function test_home_map_lists_only_approved_businesses_by_state(): void
+    {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('data-map-state="Selangor"', false)
+            ->assertSee('0 verified companies');
+
+        $this->createApprovedBusiness('Kayu Kita Sdn Bhd', city: 'Shah Alam', state: 'Selangor');
+        $this->createApprovedBusiness('Reuse Sabah Sdn Bhd', city: 'Kota Kinabalu', state: 'Sabah');
+        $this->createApprovedBusiness('Pulau Pinang Reuse Sdn Bhd', city: 'George Town', state: 'Pulau Pinang');
+
+        User::factory()->create([
+            'business_name' => 'Pending Materials Sdn Bhd',
+            'account_status' => 'pending',
+            'state' => 'Selangor',
+        ]);
+
+        User::factory()->create([
+            'business_name' => 'Unlocated Business Sdn Bhd',
+            'account_status' => 'approved',
+            'state' => null,
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('data-company-map')
+            ->assertSee('data-map-state="Selangor"', false)
+            ->assertSee('data-map-state="Sabah"', false)
+            ->assertSee('data-map-state="Penang"', false)
+            ->assertSee('Selangor <span>1 verified company</span>', false)
+            ->assertSee('Sabah <span>1 verified company</span>', false)
+            ->assertSee('Penang <span>1 verified company</span>', false)
+            ->assertSee('Kayu Kita Sdn Bhd')
+            ->assertSee('Reuse Sabah Sdn Bhd')
+            ->assertSee('Pulau Pinang Reuse Sdn Bhd')
+            ->assertDontSee('No. 10, Jalan Perindustrian 3')
+            ->assertDontSee('03-55119988')
+            ->assertDontSee('Pending Materials Sdn Bhd')
+            ->assertDontSee('Unlocated Business Sdn Bhd');
+    }
+
+    public function test_home_map_increases_melaka_count_after_a_business_is_approved(): void
+    {
+        $this->createApprovedBusiness('First Melaka Sdn Bhd', city: 'Melaka', state: 'Melaka');
+        $pendingBusiness = User::factory()->create([
+            'business_name' => 'Second Melaka Sdn Bhd',
+            'account_status' => 'pending',
+            'state' => 'Melaka',
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('data-map-state="Melaka" data-company-count="1"', false)
+            ->assertDontSee('Second Melaka Sdn Bhd');
+
+        $pendingBusiness->update(['account_status' => 'approved']);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('data-map-state="Melaka" data-company-count="2"', false)
+            ->assertSee('Melaka <span>2 verified companies</span>', false)
+            ->assertSee('First Melaka Sdn Bhd')
+            ->assertSee('Second Melaka Sdn Bhd');
     }
 
     public function test_part_1_and_2_ai_analysis_8_reusable_suggestions_update_item_details_and_separate_publish(): void

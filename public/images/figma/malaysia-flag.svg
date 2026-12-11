@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" aria-hidden="true">
+  <rect width="1200" height="600" fill="#fff"/>
+  <g fill="#d6222a">
+    <rect y="0" width="1200" height="42.858"/>
+    <rect y="85.714" width="1200" height="42.858"/>
+    <rect y="171.428" width="1200" height="42.858"/>
+    <rect y="257.142" width="1200" height="42.858"/>
+    <rect y="342.856" width="1200" height="42.858"/>
+    <rect y="428.570" width="1200" height="42.858"/>
+    <rect y="514.284" width="1200" height="42.858"/>
+  </g>
+  <rect width="600" height="342.858" fill="#052a66"/>
+  <mask id="crescent-cutout">
+    <rect width="600" height="342.858" fill="#fff"/>
+    <circle cx="288" cy="171" r="84" fill="#000"/>
+  </mask>
+  <circle cx="251" cy="171" r="101" fill="#ffcc29" mask="url(#crescent-cutout)"/>
+  <polygon fill="#ffcc29" points="442.0,103.0 448.9,140.8 471.5,109.7 461.3,146.8 495.2,128.6 469.9,157.5 508.3,155.9 473.0,171.0 508.3,186.1 469.9,184.5 495.2,213.4 461.3,195.2 471.5,232.3 448.9,201.2 442.0,239.0 435.1,201.2 412.5,232.3 422.7,195.2 388.8,213.4 414.1,184.5 375.7,186.1 411.0,171.0 375.7,155.9 414.1,157.5 388.8,128.6 422.7,146.8 412.5,109.7 435.1,140.8"/>
+</svg>

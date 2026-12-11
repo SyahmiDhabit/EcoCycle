@@ -12,6 +12,7 @@ if ('IntersectionObserver' in window) {
 
     document.querySelectorAll([
         '.about-intro',
+        '.company-map-section .landing-container',
         '.purpose-grid',
         '.features-section .section-title',
         '.feature-grid',

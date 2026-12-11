@@ -8,10 +8,11 @@
     <link rel="icon" type="image/svg+xml" href="/images/figma/ecocycle-leaf.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <link rel="stylesheet" href="/css/main/mainpage.css?v=<?= filemtime(public_path('css/main/mainpage.css')) ?>">
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
+    <link rel="stylesheet" href="/css/main/lawncare-inspired.css?v=<?= filemtime(public_path('css/main/lawncare-inspired.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
     <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
 </head>
@@ -52,34 +53,48 @@
                 <div class="hero-actions"><a class="button button-dark button-large" href="/register">Get started</a><a class="button button-outline button-large" href="#features">Explore our features</a></div>
             </div>
         </div>
-        <div class="hero-map" data-company-map>
-            <div class="hero-map-canvas" id="malaysia-company-map" role="region" aria-label="Clickable map of Malaysian states"><p class="map-status" data-map-status>Loading map…</p></div>
-            <div class="map-detail" data-map-detail aria-live="polite" hidden>
-                <button class="map-detail-close" type="button" data-map-close aria-label="Close company list">×</button>
-                <?php foreach ($mapBusinesses as $state => $companies): ?>
-                    <section data-map-state="<?= e($state) ?>" data-company-count="<?= count($companies) ?>" hidden>
-                        <h2><?= e($state) ?> <span><?= count($companies) ?> <?= app()->getLocale() === 'ms' ? 'syarikat disahkan' : (count($companies) === 1 ? 'verified company' : 'verified companies') ?></span></h2>
-                        <?php if ($companies === []): ?>
-                            <p>No verified companies listed in this state yet.</p>
-                        <?php else: ?>
-                            <ul>
-                                <?php foreach ($companies as $company): ?>
-                                    <li><strong><?= e($company->business_name) ?></strong><span><?= e(implode(' · ', array_filter([$company->city, $company->industry]))) ?></span></li>
-                                <?php endforeach; ?>
-                            </ul>
-                        <?php endif; ?>
-                    </section>
-                <?php endforeach; ?>
+        <nav class="hero-quick-links" aria-label="Explore EcoCycle features">
+            <a href="#feature-inventory">Inventory Management <span aria-hidden="true">↗</span></a>
+            <a href="#feature-waste">Waste Management <span aria-hidden="true">↗</span></a>
+            <a href="#feature-marketplace">Waste-to-Value Marketplace <span aria-hidden="true">↗</span></a>
+        </nav>
+    </section>
+
+    <section class="company-map-section" aria-labelledby="company-map-title">
+        <div class="landing-container">
+            <h2 id="company-map-title">Explore EcoCycle across Malaysia</h2>
+            <div class="hero-map" data-company-map>
+                <div class="hero-map-canvas" id="malaysia-company-map" role="region" aria-label="Clickable map of Malaysian states"><p class="map-status" data-map-status>Loading map…</p></div>
+                <div class="map-detail" data-map-detail aria-live="polite" hidden>
+                    <button class="map-detail-close" type="button" data-map-close aria-label="Close company list">×</button>
+                    <?php foreach ($mapBusinesses as $state => $companies): ?>
+                        <section data-map-state="<?= e($state) ?>" data-company-count="<?= count($companies) ?>" hidden>
+                            <h2><?= e($state) ?> <span><?= count($companies) ?> <?= app()->getLocale() === 'ms' ? 'syarikat disahkan' : (count($companies) === 1 ? 'verified company' : 'verified companies') ?></span></h2>
+                            <?php if ($companies === []): ?>
+                                <p>No verified companies listed in this state yet.</p>
+                            <?php else: ?>
+                                <ul>
+                                    <?php foreach ($companies as $company): ?>
+                                        <li><strong><?= e($company->business_name) ?></strong><span><?= e(implode(' · ', array_filter([$company->city, $company->industry]))) ?></span></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            <?php endif; ?>
+                        </section>
+                    <?php endforeach; ?>
+                </div>
+                <a class="map-source" href="https://github.com/dosm-malaysia/data-open/blob/main/datasets/geodata/administrative_1_state.geojson" target="_blank" rel="noopener noreferrer">State boundaries © DOSM</a>
             </div>
-            <a class="map-source" href="https://github.com/dosm-malaysia/data-open/blob/main/datasets/geodata/administrative_1_state.geojson" target="_blank" rel="noopener noreferrer">State boundaries © DOSM</a>
         </div>
     </section>
 
     <section class="landing-section about-section" id="about" data-node-id="32:3007">
         <div class="landing-container">
             <div class="about-intro">
-                <div class="section-title"><p class="eyebrow"><img src="/images/figma/about-sprout.svg" alt=""> Purpose meets possibility</p><h2>About EcoCycle</h2></div>
-                <p class="section-lead">EcoCycle is a digital platform designed to help Small and Medium Enterprises manage their daily operations more efficiently while encouraging sustainable resource use. By bringing inventory management, waste monitoring, and material exchange together in one platform, EcoCycle helps businesses reduce unnecessary waste and discover new value in surplus materials.</p>
+                <img class="about-photo" src="/images/figma/about-malaysian-recycling-team.png" alt="">
+                <div class="about-intro-copy">
+                    <div class="section-title"><p class="eyebrow"><img src="/images/figma/about-sprout.svg" alt=""> Purpose meets possibility</p><h2>About EcoCycle</h2></div>
+                    <p class="section-lead">EcoCycle is a digital platform designed to help Small and Medium Enterprises manage their daily operations more efficiently while encouraging sustainable resource use. By bringing inventory management, waste monitoring, and material exchange together in one platform, EcoCycle helps businesses reduce unnecessary waste and discover new value in surplus materials.</p>
+                </div>
             </div>
             <div class="purpose-grid">
                 <article class="landing-card purpose-card"><span class="icon-tile"><img src="/images/figma/about-target.svg" alt=""></span><div><h3>Our Mission</h3><p>To help SMEs manage resources efficiently and reduce unnecessary material waste.</p></div></article>
@@ -92,12 +107,16 @@
     <section class="landing-section features-section" id="features" data-node-id="32:3039">
         <div class="landing-container">
             <div class="section-title feature-heading"><p class="eyebrow"><img src="/images/figma/features-sprout.svg" alt=""> Designed for your day-to-day</p><h2>Everything Your Business Needs in One Platform</h2></div>
-            <div class="feature-grid">
-                <article class="landing-card feature-card"><span class="icon-tile"><img src="/images/figma/feature-boxes.svg" alt=""></span><div><h3>Inventory Management</h3><p>Track raw materials, stock quantities, stock movements, and low-stock items in one place.</p></div></article>
-                <article class="landing-card feature-card"><span class="icon-tile"><img src="/images/figma/feature-recycle.svg" alt=""></span><div><h3>Waste Management</h3><p>Record and monitor waste from raw materials and finished products to identify opportunities for waste reduction.</p></div></article>
-                <article class="landing-card feature-card"><span class="icon-tile"><img src="/images/figma/feature-store.svg" alt=""></span><div><h3>Waste-to-Value Marketplace</h3><p>Connect with other businesses to sell, buy, request, or borrow surplus and reusable materials.</p></div></article>
-                <article class="landing-card feature-card feature-card-wide"><span class="icon-tile"><img src="/images/figma/feature-chart.svg" alt=""></span><div><h3>Dashboard and Reports</h3><p>View stock information, waste trends, and marketplace activities to support better business decisions.</p></div></article>
-                <article class="landing-card feature-card feature-card-wide"><span class="icon-tile"><img src="/images/figma/feature-business.svg" alt=""></span><div><h3>Business Management</h3><p>Register your business, manage your business profile, and access platform services after administrator approval.</p></div></article>
+            <div class="feature-carousel" data-feature-carousel role="region" aria-roledescription="carousel" aria-label="EcoCycle features">
+                <div class="feature-carousel-viewport" data-feature-viewport tabindex="0" aria-label="Feature cards">
+                    <div class="feature-grid" data-feature-track>
+                        <article class="landing-card feature-card feature-card--inventory" id="feature-inventory"><span class="feature-card-number" aria-hidden="true">01</span><span class="icon-tile"><img src="/images/figma/feature-boxes.svg" alt=""></span><div><h3>Inventory Management</h3><p>Track raw materials, stock quantities, stock movements, and low-stock items in one place.</p></div></article>
+                        <article class="landing-card feature-card feature-card--waste" id="feature-waste"><span class="feature-card-number" aria-hidden="true">02</span><span class="icon-tile"><img src="/images/figma/feature-recycle.svg" alt=""></span><div><h3>Waste Management</h3><p>Record and monitor waste from raw materials and finished products to identify opportunities for waste reduction.</p></div></article>
+                        <article class="landing-card feature-card feature-card--marketplace" id="feature-marketplace"><span class="feature-card-number" aria-hidden="true">03</span><span class="icon-tile"><img src="/images/figma/feature-store.svg" alt=""></span><div><h3>Waste-to-Value Marketplace</h3><p>Connect with other businesses to sell, buy, request, or borrow surplus and reusable materials.</p></div></article>
+                        <article class="landing-card feature-card feature-card--reports"><span class="feature-card-number" aria-hidden="true">04</span><span class="icon-tile"><img src="/images/figma/feature-chart.svg" alt=""></span><div><h3>Dashboard and Reports</h3><p>View stock information, waste trends, and marketplace activities to support better business decisions.</p></div></article>
+                        <article class="landing-card feature-card feature-card--business"><span class="feature-card-number" aria-hidden="true">05</span><span class="icon-tile"><img src="/images/figma/feature-business.svg" alt=""></span><div><h3>Business Management</h3><p>Register your business, manage your business profile, and access platform services after administrator approval.</p></div></article>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -186,5 +205,6 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
 <script src="/js/company-map.js?v=<?= filemtime(public_path('js/company-map.js')) ?>" defer></script>
 <script src="/js/landing-motion.js?v=<?= filemtime(public_path('js/landing-motion.js')) ?>" defer></script>
+<script src="/js/feature-carousel.js?v=<?= filemtime(public_path('js/feature-carousel.js')) ?>" defer></script>
 </body>
 </html>

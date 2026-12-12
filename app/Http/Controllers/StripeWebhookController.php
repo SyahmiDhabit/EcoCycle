@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\StripePaymentService;
+use App\Services\SubscriptionPaymentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -11,6 +12,7 @@ class StripeWebhookController extends Controller
 {
     public function __construct(
         private readonly StripePaymentService $stripeService,
+        private readonly SubscriptionPaymentService $subscriptionPayments,
     ) {}
 
     public function handle(Request $request): JsonResponse
@@ -33,11 +35,13 @@ class StripeWebhookController extends Controller
             ], 400);
         }
 
-        $result = $this->stripeService->processWebhookEvent($event);
+        $status = $this->subscriptionPayments->handlesEvent($event)
+            ? $this->subscriptionPayments->processWebhookEvent($event)
+            : $this->stripeService->processWebhookEvent($event)['status'];
 
         return response()->json([
             'received' => true,
-            'status' => $result['status'],
+            'status' => $status,
         ], 200);
     }
 }

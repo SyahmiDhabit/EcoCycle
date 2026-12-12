@@ -8,6 +8,7 @@ use App\Models\Item;
 use App\Models\MarketplaceListing;
 use App\Models\MarketplaceReview;
 use App\Models\User;
+use App\Services\SubscriptionService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -229,6 +230,8 @@ class MarketplaceController extends Controller
         $condition = ! empty($validated['condition']) ? $validated['condition'] : 'Used';
         $pickupAddressInput = trim((string) ($validated['pickup_address'] ?? ''));
 
+        app(SubscriptionService::class)->assertCanPublish($business, isset($validated['inventory_item_id']) ? (int) $validated['inventory_item_id'] : null);
+
         // Handle 1 to 3 uploaded images
         $uploadedImages = [];
         if ($request->hasFile('images')) {
@@ -246,86 +249,97 @@ class MarketplaceController extends Controller
             }
         }
 
-        // If inventory item is specified, ensure it belongs to the user, is reusable, and is not permanently Sold Out
-        $inventoryItemId = $validated['inventory_item_id'] ?? null;
-        if ($inventoryItemId) {
-            $listing = MarketplaceListing::find($inventoryItemId);
-            abort_unless($listing && $listing->business_id === $business->id, 403);
-            if ($listing->isPermanentlySoldOut()) {
-                return back()->withErrors([
-                    'quantity' => 'This item is permanently Sold Out and cannot be reactivated. Please add a new inventory item submission for new surplus stock.',
+        $result = DB::transaction(function () use ($validated, $business, &$uploadedImages, $description, $condition, $pickupAddressInput, $listingType, $reusability, $price, $isFree): MarketplaceListing|RedirectResponse {
+            // If inventory item is specified, ensure it belongs to the user, is reusable, and is not permanently Sold Out
+            $inventoryItemId = $validated['inventory_item_id'] ?? null;
+            if ($inventoryItemId) {
+                $listing = MarketplaceListing::find($inventoryItemId);
+                abort_unless($listing && $listing->business_id === $business->id, 403);
+                if ($listing->isPermanentlySoldOut()) {
+                    return back()->withErrors([
+                        'quantity' => 'This item is permanently Sold Out and cannot be reactivated. Please add a new inventory item submission for new surplus stock.',
+                    ]);
+                }
+                if ($listing->reusability === 'not_reusable') {
+                    return back()->with('error', 'This item is marked as Not Reusable (Scrap). Only reusable materials can be listed on the public marketplace.');
+                }
+                if (empty($uploadedImages)) {
+                    $uploadedImages = $listing->getAllImages();
+                }
+                $listing->update([
+                    'title' => $validated['title'],
+                    'name' => $validated['title'],
+                    'description' => $description,
+                    'category' => $validated['category'],
+                    'quantity' => (float) $validated['quantity'],
+                    'original_quantity' => $listing->original_quantity ?? (float) $validated['quantity'],
+                    'unit' => $validated['unit'],
+                    'listing_type' => $listingType,
+                    'reusability' => $reusability,
+                    'price' => $price,
+                    'is_free' => $isFree,
+                    'condition' => $condition,
+                    'pickup_address' => $pickupAddressInput !== '' ? $pickupAddressInput : $listing->pickup_address,
+                    'status' => 'active',
+                    'image_path' => $uploadedImages[0] ?? $listing->image_path,
+                    'image_1' => $uploadedImages[0] ?? $listing->image_1,
+                    'image_2' => $uploadedImages[1] ?? $listing->image_2,
+                    'image_3' => $uploadedImages[2] ?? $listing->image_3,
+                    'images' => ! empty($uploadedImages) ? $uploadedImages : $listing->images,
                 ]);
-            }
-            if ($listing->reusability === 'not_reusable') {
-                return back()->with('error', 'This item is marked as Not Reusable (Scrap). Only reusable materials can be listed on the public marketplace.');
-            }
-            if (empty($uploadedImages)) {
-                $uploadedImages = $listing->getAllImages();
-            }
-            $listing->update([
-                'title' => $validated['title'],
-                'name' => $validated['title'],
-                'description' => $description,
-                'category' => $validated['category'],
-                'quantity' => (float) $validated['quantity'],
-                'original_quantity' => $listing->original_quantity ?? (float) $validated['quantity'],
-                'unit' => $validated['unit'],
-                'listing_type' => $listingType,
-                'reusability' => $reusability,
-                'price' => $price,
-                'is_free' => $isFree,
-                'condition' => $condition,
-                'pickup_address' => $pickupAddressInput !== '' ? $pickupAddressInput : $listing->pickup_address,
-                'status' => 'active',
-                'image_path' => $uploadedImages[0] ?? $listing->image_path,
-                'image_1' => $uploadedImages[0] ?? $listing->image_1,
-                'image_2' => $uploadedImages[1] ?? $listing->image_2,
-                'image_3' => $uploadedImages[2] ?? $listing->image_3,
-                'images' => ! empty($uploadedImages) ? $uploadedImages : $listing->images,
-            ]);
-        } else {
-            $defaultPickup = trim(implode(', ', array_filter([
-                $business->registered_address,
-                trim(implode(' ', array_filter([$business->postcode, $business->city ?: 'Kuala Lumpur']))),
-                $business->state ?: 'Selangor',
-            ])));
+            } else {
+                $defaultPickup = trim(implode(', ', array_filter([
+                    $business->registered_address,
+                    trim(implode(' ', array_filter([$business->postcode, $business->city ?: 'Kuala Lumpur']))),
+                    $business->state ?: 'Selangor',
+                ])));
 
-            $listing = MarketplaceListing::create([
-                'business_id' => $business->id,
-                'title' => $validated['title'],
-                'name' => $validated['title'],
-                'description' => $description,
-                'category' => $validated['category'],
-                'quantity' => (float) $validated['quantity'],
-                'original_quantity' => (float) $validated['quantity'],
-                'unit' => $validated['unit'],
-                'listing_type' => $listingType,
-                'reusability' => $reusability,
-                'price' => $price,
-                'is_free' => $isFree,
-                'condition' => $condition,
-                'image_path' => $uploadedImages[0] ?? null,
-                'image_1' => $uploadedImages[0] ?? null,
-                'image_2' => $uploadedImages[1] ?? null,
-                'image_3' => $uploadedImages[2] ?? null,
-                'images' => $uploadedImages,
-                'location_city' => $business->city ?: 'Kuala Lumpur',
-                'location_state' => $business->state ?: 'Selangor',
-                'pickup_address' => $pickupAddressInput !== '' ? $pickupAddressInput : ($defaultPickup !== '' ? $defaultPickup : null),
-                'status' => 'active',
-            ]);
-
-            if ((float) $validated['quantity'] > 0) {
-                InventoryTransaction::create([
+                $listing = MarketplaceListing::create([
                     'business_id' => $business->id,
-                    'inventory_item_id' => $listing->id,
-                    'transaction_type' => 'stock_in',
-                    'quantity_change' => (float) $validated['quantity'],
-                    'quantity_after' => (float) $validated['quantity'],
-                    'notes' => 'Created via Marketplace Listing',
+                    'title' => $validated['title'],
+                    'name' => $validated['title'],
+                    'description' => $description,
+                    'category' => $validated['category'],
+                    'quantity' => (float) $validated['quantity'],
+                    'original_quantity' => (float) $validated['quantity'],
+                    'unit' => $validated['unit'],
+                    'listing_type' => $listingType,
+                    'reusability' => $reusability,
+                    'price' => $price,
+                    'is_free' => $isFree,
+                    'condition' => $condition,
+                    'image_path' => $uploadedImages[0] ?? null,
+                    'image_1' => $uploadedImages[0] ?? null,
+                    'image_2' => $uploadedImages[1] ?? null,
+                    'image_3' => $uploadedImages[2] ?? null,
+                    'images' => $uploadedImages,
+                    'location_city' => $business->city ?: 'Kuala Lumpur',
+                    'location_state' => $business->state ?: 'Selangor',
+                    'pickup_address' => $pickupAddressInput !== '' ? $pickupAddressInput : ($defaultPickup !== '' ? $defaultPickup : null),
+                    'status' => 'active',
                 ]);
+
+                if ((float) $validated['quantity'] > 0) {
+                    InventoryTransaction::create([
+                        'business_id' => $business->id,
+                        'inventory_item_id' => $listing->id,
+                        'transaction_type' => 'stock_in',
+                        'quantity_change' => (float) $validated['quantity'],
+                        'quantity_after' => (float) $validated['quantity'],
+                        'notes' => 'Created via Marketplace Listing',
+                    ]);
+                }
             }
+
+            app(SubscriptionService::class)->recordPublication($listing);
+
+            return $listing;
+        });
+
+        if ($result instanceof RedirectResponse) {
+            return $result;
         }
+        $listing = $result;
 
         $typeLabel = match ($listingType) {
             'free' => 'for Free Claim',

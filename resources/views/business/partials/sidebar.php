@@ -14,7 +14,7 @@ $inventoryActive = in_array($activeNav, ['inventory', 'helper', 'waste'], true);
 $marketplaceActive = in_array($activeNav, ['marketplace', 'listings'], true);
 $transactionsActive = in_array($activeNav, ['transactions', 'invoices', 'orders', 'purchases', 'sales'], true);
 $reviewsActive = in_array($activeNav, ['reviews', 'seller-reviews'], true);
-$accountActive = in_array($activeNav, ['reports', 'profile'], true);
+$accountActive = in_array($activeNav, ['reports', 'profile', 'subscription'], true);
 ?>
 <!-- Left Slide-Out Sidebar Backdrop -->
 <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeSidebar()" aria-hidden="true"></div>
@@ -190,6 +190,9 @@ $accountActive = in_array($activeNav, ['reports', 'profile'], true);
                     </svg>
                 </button>
                 <div class="sidebar-submenu" id="submenu-account">
+                    <a href="<?= e(route('business.subscription.index')) ?>" class="sidebar-sublink <?= $activeNav === 'subscription' ? 'active' : '' ?>" title="Subscription plan and posting allowance">
+                        <span>Subscription</span>
+                    </a>
                     <a href="/business/reports" class="sidebar-sublink <?= $activeNav === 'reports' ? 'active' : '' ?>" title="Financial profit, expenditure, and wastage reports">
                         <span>Reports</span>
                     </a>

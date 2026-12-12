@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Invoice;
+use App\Models\SubscriptionPayment;
 
 /**
  * Pure-PHP PDF 1.4 generator for clean Malaysian EcoCycle Receipts.
@@ -15,6 +16,41 @@ class InvoicePdfGenerator
     private const PAGE_HEIGHT = 841.89;
 
     private const MARGIN = 48.0;
+
+    public function generateSubscription(SubscriptionPayment $payment): string
+    {
+        $payment->loadMissing(['business', 'plan']);
+        $rows = [
+            ['Receipt number', $payment->receiptNumber()],
+            ['Business', $payment->business?->business_name ?: 'Business'],
+            ['Subscription plan', $payment->plan?->name ?: ucfirst($payment->plan_code)],
+            ['Payment date / time', $payment->paid_at?->setTimezone('Asia/Kuala_Lumpur')->format('d M Y, h:i A') ?? 'Not recorded'],
+            ['Subscription starts', $payment->billing_starts_at?->setTimezone('Asia/Kuala_Lumpur')->format('d M Y, h:i A') ?? 'Not recorded'],
+            ['Subscription expires', $payment->billing_ends_at?->setTimezone('Asia/Kuala_Lumpur')->format('d M Y, h:i A') ?? 'Not recorded'],
+            ['Amount paid', 'RM '.number_format((float) $payment->amount, 2)],
+            ['Payment method', $payment->payment_method ?: 'Stripe Checkout (method not recorded)'],
+            ['Stripe transaction', $payment->stripe_payment_intent_id ?: ($payment->stripe_checkout_session_id ?: 'Not recorded')],
+            ['Payment status', ucfirst($payment->status)],
+        ];
+
+        $width = self::PAGE_WIDTH - self::MARGIN * 2;
+        $ops = [$this->rect(self::MARGIN, 730, $width, 72, [0.078, 0.220, 0.145], [0.078, 0.220, 0.145])];
+        $ops[] = $this->text(self::MARGIN + 18, 767, 'EcoCycle Receipt', 'F2', 18, [1, 1, 1]);
+        $ops[] = $this->text(self::MARGIN + 18, 747, 'Business subscription payment', 'F1', 10, [0.82, 0.90, 0.84]);
+        $top = 705.0;
+        foreach ($rows as $index => [$label, $value]) {
+            $bottom = $top - 40;
+            $fill = $index % 2 === 0 ? [1, 1, 1] : [0.980, 0.988, 0.980];
+            $ops[] = $this->rect(self::MARGIN, $bottom, 175, 40, $fill, [0.796, 0.835, 0.882]);
+            $ops[] = $this->rect(self::MARGIN + 175, $bottom, $width - 175, 40, $fill, [0.796, 0.835, 0.882]);
+            $ops[] = $this->text(self::MARGIN + 12, $bottom + 15, $label, 'F2', 9, [0.278, 0.333, 0.412]);
+            $ops[] = $this->text(self::MARGIN + 187, $bottom + 15, $this->truncate((string) $value, 46), 'F1', 9, [0.059, 0.090, 0.165]);
+            $top = $bottom;
+        }
+        $ops[] = $this->text(self::MARGIN, $top - 30, 'EcoCycle Malaysia - Electronic Subscription Receipt (MYR)', 'F1', 8.5, [0.45, 0.51, 0.59]);
+
+        return $this->assemblePdf(implode("\n", $ops));
+    }
 
     /**
      * Generate binary PDF content for the EcoCycle Receipt.

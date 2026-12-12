@@ -619,6 +619,13 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
                 </div>
             <?php } ?>
 
+            <?php if ($errors->has('posting_limit')) { ?>
+                <div role="alert" style="margin-bottom:18px;background:#fff8eb;border:1px solid #ebd4ad;border-left:3px solid #b7651b;color:#603910;padding:12px 16px;border-radius:0;font-size:13px;font-weight:600;">
+                    <?= e($errors->first('posting_limit')) ?>
+                    <a href="<?= e(route('business.subscription.index')) ?>" style="color:#176b40;margin-left:8px;">View subscription plans</a>
+                </div>
+            <?php } ?>
+
             <!-- Filter Card -->
             <section class="filter-card">
                 <form method="GET" action="/business/marketplace">

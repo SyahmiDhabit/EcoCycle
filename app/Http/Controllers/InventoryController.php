@@ -10,9 +10,11 @@ use App\Models\MarketplaceListing;
 use App\Models\User;
 use App\Services\EcoCycleHelperService;
 use App\Services\RecyclingCentreLocatorService;
+use App\Services\SubscriptionService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -111,7 +113,7 @@ class InventoryController extends Controller
     /**
      * Store a single uploaded inventory image on public storage and return its URL path.
      */
-    private function storeUploadedInventoryImage(\Illuminate\Http\UploadedFile $file): string
+    private function storeUploadedInventoryImage(UploadedFile $file): string
     {
         $disk = Storage::disk('public');
         $ext = $file->getClientOriginalExtension() ?: 'jpg';
@@ -380,6 +382,10 @@ class InventoryController extends Controller
             'price.required' => 'Price per Unit (RM) is required when Listing Type is Sell.',
             'price.gt' => 'Sell listings must have a valid Price per Unit (RM) greater than RM 0.00.',
         ]);
+
+        if ($isPublishingRequest && $validated['reusability'] === 'reusable') {
+            app(SubscriptionService::class)->assertCanPublish($business);
+        }
 
         // Resolve 3 independent image slots without ever duplicating pre-saved AI analysis images
         $imageSlots = [null, null, null];
@@ -876,14 +882,17 @@ class InventoryController extends Controller
             $price = round((float) $rawPrice, 2);
         }
 
-        $item->update([
-            'title' => $item->name,
-            'listing_type' => $listingType,
-            'is_free' => $isFree,
-            'price' => $price,
-            'pickup_address' => $pickupAddress !== '' ? $pickupAddress : $item->pickup_address,
-            'status' => 'active',
-        ]);
+        DB::transaction(function () use ($item, $listingType, $isFree, $price, $pickupAddress): void {
+            $item->update([
+                'title' => $item->name,
+                'listing_type' => $listingType,
+                'is_free' => $isFree,
+                'price' => $price,
+                'pickup_address' => $pickupAddress !== '' ? $pickupAddress : $item->pickup_address,
+                'status' => 'active',
+            ]);
+            app(SubscriptionService::class)->recordPublication($item);
+        });
 
         $typeLabel = match ($listingType) {
             'free' => 'for Free (RM 0.00)',
@@ -1018,6 +1027,8 @@ class InventoryController extends Controller
                 'location_state' => $item->location_state ?: ($business?->state ?: 'Selangor'),
                 'status' => $status,
             ]);
+
+            app(SubscriptionService::class)->recordPublication($item);
 
             return MarketplaceListing::find($item->id);
         }

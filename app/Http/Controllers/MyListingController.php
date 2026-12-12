@@ -6,9 +6,11 @@ use App\Models\BusinessNotification;
 use App\Models\MarketplaceListing;
 use App\Models\MarketplaceReview;
 use App\Models\User;
+use App\Services\SubscriptionService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class MyListingController extends Controller
@@ -89,8 +91,11 @@ class MyListingController extends Controller
             'status' => ['required', 'in:active,sold,inactive'],
         ]);
 
-        $listing->status = $validated['status'];
-        $listing->save();
+        DB::transaction(function () use ($listing, $validated): void {
+            $listing->status = $validated['status'];
+            $listing->save();
+            app(SubscriptionService::class)->recordPublication($listing);
+        });
 
         return back()->with('status', 'Listing status updated to: '.ucfirst($validated['status']));
     }

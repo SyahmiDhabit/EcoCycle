@@ -881,6 +881,7 @@ $activeNav = 'inventory';
             <?php if ($errors->any()): ?>
                 <div class="dashboard-alert error" role="alert" style="margin-bottom:16px;padding:12px 16px;border-radius:0;background:#fff5f4;border:1px solid #fed7d2;border-left:3px solid #b91c1c;color:#b91c1c;font-size:13px;font-weight:600;">
                     <?= e($errors->first()) ?>
+                    <?php if ($errors->has('posting_limit')): ?><a href="<?= e(route('business.subscription.index')) ?>" style="color:#176b40;margin-left:8px;">View subscription plans</a><?php endif; ?>
                 </div>
             <?php endif; ?>
 

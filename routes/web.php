@@ -1,10 +1,11 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminDashboardController;
-use App\Http\Controllers\Admin\AdminSettingsController;
-use App\Http\Controllers\Admin\AdminReviewController;
 use App\Http\Controllers\Admin\AdminInventoryController;
 use App\Http\Controllers\Admin\AdminReportController;
+use App\Http\Controllers\Admin\AdminReviewController;
+use App\Http\Controllers\Admin\AdminSettingsController;
+use App\Http\Controllers\Admin\AdminSubscriptionController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisteredUserController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\BusinessApplicationController;
 use App\Http\Controllers\BusinessDashboardController;
 use App\Http\Controllers\BusinessNotificationController;
 use App\Http\Controllers\BusinessProfileController;
+use App\Http\Controllers\BusinessSubscriptionController;
 use App\Http\Controllers\EcoCycleHelperController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\InvoiceController;
@@ -30,8 +32,9 @@ use App\Models\User;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
 
-Route::get('/', function (): \Illuminate\View\View {
+Route::get('/', function (): View {
     $marketplacePreview = MarketplaceListing::query()
         ->visibleInMarketplace()
         ->where('quantity', '>', 0)
@@ -86,6 +89,10 @@ Route::middleware('auth')->group(function () {
 // Protected Business Workspace & Dashboard (Strictly requires administrator approval)
 Route::middleware(['auth', 'business.approved'])->group(function () {
     Route::get('/business', BusinessDashboardController::class)->name('business.dashboard');
+    Route::get('/business/subscription', [BusinessSubscriptionController::class, 'index'])->name('business.subscription.index');
+    Route::post('/business/subscription/{plan}/checkout', [BusinessSubscriptionController::class, 'checkout'])->middleware('throttle:5,1')->name('business.subscription.checkout');
+    Route::get('/business/subscription/success', [BusinessSubscriptionController::class, 'success'])->name('business.subscription.success');
+    Route::get('/business/subscription/payments/{payment}/receipt', [BusinessSubscriptionController::class, 'receipt'])->name('business.subscription.receipt');
     Route::get('/business/directory/{company}', [BusinessDashboardController::class, 'show'])->name('business.directory.show');
     Route::get('/business/marketplace', [MarketplaceController::class, 'index'])->name('business.marketplace');
     Route::get('/business/marketplace/{listing}/seller-reviews', [MarketplaceController::class, 'sellerReviews'])->name('business.marketplace.seller-reviews');
@@ -173,6 +180,8 @@ Route::get('/admin/settings', [AdminSettingsController::class, 'index'])->middle
 Route::patch('/admin/settings/profile', [AdminSettingsController::class, 'update'])->middleware(['auth:admin', 'throttle:10,1'])->name('admin.settings.profile');
 Route::post('/admin/settings/administrators', [AdminSettingsController::class, 'store'])->middleware(['auth:admin', 'throttle:10,1'])->name('admin.settings.administrators');
 Route::get('/admin/reports', [AdminReportController::class, 'index'])->middleware('auth:admin')->name('admin.reports');
+Route::get('/admin/subscriptions', [AdminSubscriptionController::class, 'index'])->middleware('auth:admin')->name('admin.subscriptions');
+Route::get('/admin/subscriptions/payments/{payment}/receipt', [AdminSubscriptionController::class, 'receipt'])->middleware('auth:admin')->name('admin.subscriptions.receipt');
 Route::post('/admin/notifications/{notification}/read', [AdminDashboardController::class, 'markNotificationRead'])->whereNumber('notification')->middleware('auth:admin')->name('admin.notifications.read');
 Route::post('/admin/notifications/mark-read', [AdminDashboardController::class, 'markAllNotificationsRead'])->middleware('auth:admin')->name('admin.notifications.mark-read');
 Route::post('/admin/business/{business}/approve', [AdminDashboardController::class, 'approve'])->middleware('auth:admin')->name('admin.business.approve');

@@ -3119,6 +3119,9 @@ body.business-dashboard-page .sidebar-logout-btn svg { width:16px; height:16px; 
     scroll-snap-align:start;
 }
 .business-directory .business-card:hover { transform:none !important; }
+body.business-dashboard-page main.business-directory #featured-grid > article.business-card {
+    border-radius:50% 50% 0 0 / 180px 180px 0 0 !important;
+}
 .business-directory .card-image-wrap {
     width:88px;
     height:88px;
@@ -3183,6 +3186,9 @@ body.business-dashboard-page .sidebar-logout-btn svg { width:16px; height:16px; 
     .business-directory .directory-insight-card { min-height:0; }
     .business-directory .directory-donut-layout { justify-content:flex-start; }
     .business-directory .featured-grid { grid-auto-columns:100%; }
+    body.business-dashboard-page main.business-directory #featured-grid > article.business-card {
+        border-radius:50% 50% 0 0 / 150px 150px 0 0 !important;
+    }
 }
 body.business-dashboard-page .sidebar-brand-sub { display:none; }
 body.business-dashboard-page .sidebar-close-btn {

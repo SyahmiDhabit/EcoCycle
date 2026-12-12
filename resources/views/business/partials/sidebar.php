@@ -27,7 +27,6 @@ $accountActive = in_array($activeNav, ['reports', 'profile', 'subscription'], tr
             <span class="sidebar-brand-mark"><img src="/images/figma/ecocycle-leaf.svg" alt="EcoCycle"></span>
             <div>
                 <strong class="sidebar-brand-title">EcoCycle</strong>
-                <span class="sidebar-brand-sub">Business Workspace</span>
             </div>
         </div>
         <button type="button" class="sidebar-close-btn" onclick="closeSidebar()" aria-label="Close navigation menu" title="Close Menu (Esc)">
@@ -204,11 +203,35 @@ $accountActive = in_array($activeNav, ['reports', 'profile', 'subscription'], tr
         </nav>
     </div>
 
+    <!-- Business account information kept beneath the navigation. -->
+    <div class="sidebar-account-wrap">
+        <div class="sidebar-account">
+            <span class="sidebar-account-avatar">
+                <?php if ($business?->profile_image) { ?>
+                    <img src="<?= e($business->profile_image_url) ?>" alt="">
+                <?php } else { ?>
+                    <span aria-hidden="true"><?= e(strtoupper(substr($business?->name ?: $companyName, 0, 2))) ?></span>
+                <?php } ?>
+            </span>
+            <span class="sidebar-account-info">
+                <strong><?= e($business?->name ?? 'Business account') ?></strong>
+                <?php if ($business?->email) { ?>
+                    <small><?= e($business->email) ?></small>
+                <?php } ?>
+            </span>
+        </div>
+    </div>
+
     <!-- Sidebar Bottom Logout Form -->
     <div class="sidebar-bottom-action">
         <form method="POST" action="/logout" style="margin:0;">
             <?= csrf_field() ?>
             <button type="submit" class="sidebar-logout-btn" title="Sign out of your workspace">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 17l5-5-5-5"></path>
+                    <path d="M15 12H3"></path>
+                    <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+                </svg>
                 <span>Sign Out</span>
             </button>
         </form>

@@ -122,6 +122,9 @@ $activeNav = 'profile'; // Note: removed from sidebar as requested, but kept for
             color: #143825;
             letter-spacing: -0.01em;
         }
+        .prof-field-group label .required-marker {
+            color: #c62828;
+        }
         .prof-field-group input[type="text"],
         .prof-field-group input[type="tel"],
         .prof-field-group input[type="email"],
@@ -392,20 +395,20 @@ $activeNav = 'profile'; // Note: removed from sidebar as requested, but kept for
 
                         <!-- Registered Company Name -->
                         <div class="prof-field-group">
-                            <label for="business_name">Registered Business Name *</label>
+                            <label for="business_name">Registered Business Name <span class="required-marker">*</span></label>
                             <input type="text" id="business_name" name="business_name" value="<?= e(old('business_name', $business->business_name ?: $business->name)) ?>" required placeholder="e.g. KayuKita Manufacturing Sdn. Bhd.">
                         </div>
 
                         <div class="prof-grid-2">
                             <!-- SSM Registration Number -->
                             <div class="prof-field-group">
-                                <label for="business_registration_number">SSM Registration No. *</label>
+                                <label for="business_registration_number">SSM Registration No. <span class="required-marker">*</span></label>
                                 <input type="text" id="business_registration_number" name="business_registration_number" value="<?= e(old('business_registration_number', $business->business_registration_number ?: $business->registration_number)) ?>" required placeholder="e.g. 202101023456 (1425678-X)">
                             </div>
 
                             <!-- Industry Sector -->
                             <div class="prof-field-group">
-                                <label for="industry">Industry Sector *</label>
+                                <label for="industry">Industry Sector <span class="required-marker">*</span></label>
                                 <select id="industry" name="industry" required>
                                     <?php 
                                         $inds = \App\Models\User::INDUSTRY_SECTORS;
@@ -423,24 +426,24 @@ $activeNav = 'profile'; // Note: removed from sidebar as requested, but kept for
 
                         <!-- Phone Number -->
                         <div class="prof-field-group">
-                            <label for="business_phone">Corporate Contact Phone *</label>
+                            <label for="business_phone">Corporate Contact Phone <span class="required-marker">*</span></label>
                             <input type="tel" id="business_phone" name="business_phone" value="<?= e(old('business_phone', $business->business_phone ?: $business->phone)) ?>" required placeholder="e.g. +60 3-8888 1234 or +60 12-345 6789">
                         </div>
 
                         <!-- Corporate Address -->
                         <div class="prof-field-group">
-                            <label for="registered_address">Operating Facility / Registered Address *</label>
+                            <label for="registered_address">Operating Facility / Registered Address <span class="required-marker">*</span></label>
                             <input type="text" id="registered_address" name="registered_address" value="<?= e(old('registered_address', $business->registered_address ?: $business->address)) ?>" required placeholder="Lot, Street address, or Industrial Park">
                         </div>
 
                         <!-- City, State, Postcode -->
                         <div class="prof-grid-3">
                             <div class="prof-field-group">
-                                <label for="city">City *</label>
+                                <label for="city">City <span class="required-marker">*</span></label>
                                 <input type="text" id="city" name="city" value="<?= e(old('city', $business->city)) ?>" required placeholder="e.g. Shah Alam">
                             </div>
                             <div class="prof-field-group">
-                                <label for="state">State *</label>
+                                <label for="state">State <span class="required-marker">*</span></label>
                                 <select id="state" name="state" required>
                                     <?php
                                         $statesList = ['Johor', 'Kedah', 'Kelantan', 'Kuala Lumpur', 'Labuan', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Penang', 'Perak', 'Perlis', 'Putrajaya', 'Sabah', 'Sarawak', 'Selangor', 'Terengganu'];
@@ -452,7 +455,7 @@ $activeNav = 'profile'; // Note: removed from sidebar as requested, but kept for
                                 </select>
                             </div>
                             <div class="prof-field-group">
-                                <label for="postcode">Postcode *</label>
+                                <label for="postcode">Postcode <span class="required-marker">*</span></label>
                                 <input type="text" id="postcode" name="postcode" value="<?= e(old('postcode', $business->postcode)) ?>" required placeholder="e.g. 40150">
                             </div>
                         </div>
@@ -483,7 +486,7 @@ $activeNav = 'profile'; // Note: removed from sidebar as requested, but kept for
 
                             <!-- Current Password -->
                             <div class="prof-field-group">
-                                <label for="cur_pass">Current Password *</label>
+                                <label for="cur_pass">Current Password <span class="required-marker">*</span></label>
                                 <div class="password-input-wrap">
                                     <input type="password" id="cur_pass" name="current_password" required placeholder="Enter current password">
                                     <button type="button" class="btn-toggle-pwd" onclick="togglePasswordVisibility('cur_pass', this)" title="Show/Hide Password">
@@ -494,7 +497,7 @@ $activeNav = 'profile'; // Note: removed from sidebar as requested, but kept for
 
                             <!-- New Password -->
                             <div class="prof-field-group">
-                                <label for="new_pass">New Password *</label>
+                                <label for="new_pass">New Password <span class="required-marker">*</span></label>
                                 <div class="password-input-wrap">
                                     <input type="password" id="new_pass" name="password" required placeholder="At least 8 characters">
                                     <button type="button" class="btn-toggle-pwd" onclick="togglePasswordVisibility('new_pass', this)" title="Show/Hide Password">
@@ -505,7 +508,7 @@ $activeNav = 'profile'; // Note: removed from sidebar as requested, but kept for
 
                             <!-- Confirm New Password -->
                             <div class="prof-field-group" style="margin-bottom:18px;">
-                                <label for="new_pass_conf">Confirm New Password *</label>
+                                <label for="new_pass_conf">Confirm New Password <span class="required-marker">*</span></label>
                                 <div class="password-input-wrap">
                                     <input type="password" id="new_pass_conf" name="password_confirmation" required placeholder="Re-type new password">
                                     <button type="button" class="btn-toggle-pwd" onclick="togglePasswordVisibility('new_pass_conf', this)" title="Show/Hide Password">

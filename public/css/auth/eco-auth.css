@@ -1634,3 +1634,80 @@ body.signin-page.signin-login {
         margin:24px auto;
     }
 }
+
+/* Make the left artwork span the complete auth card, edge to edge. */
+@media (min-width:901px) {
+    .signin-login .signin-shell {
+        height:calc(100svh - 124px);
+        min-height:0;
+        margin:24px auto;
+        align-items:stretch;
+        grid-template-rows:minmax(0,1fr);
+    }
+    .signin-login .auth-intro-panel {
+        height:100%;
+        min-height:0;
+        align-self:stretch;
+        box-sizing:border-box;
+    }
+}
+
+/* Homepage-matched EcoCycle brand lockup for every auth header. */
+.signin-page .auth-page-brand,
+.signup-page .auth-page-brand {
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    color:#14532d;
+    font-family:'DM Sans',Arial,sans-serif;
+    font-size:25px;
+    font-weight:500;
+    letter-spacing:-.04em;
+    line-height:1;
+    text-decoration:none;
+}
+.signin-page .auth-page-brand span,
+.signup-page .auth-page-brand span {
+    display:grid;
+    place-items:center;
+    width:38px;
+    height:38px;
+    flex:0 0 38px;
+    border:1.5px solid #166534;
+    border-radius:50%;
+    background:#eff6c9;
+}
+.signin-page .auth-page-brand img,
+.signup-page .auth-page-brand img { display:block; width:23px; height:23px; object-fit:contain; }
+@media (max-width:380px) {
+    .signin-page .auth-page-brand,
+    .signup-page .auth-page-brand { font-size:21px; }
+}
+
+/* Match the supplied EcoCycle wordmark lockup on every auth page. */
+.signin-page .auth-page-brand,
+.signup-page .auth-page-brand {
+    gap:12px;
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:-.035em;
+}
+.signin-page .auth-page-brand span,
+.signup-page .auth-page-brand span {
+    width:42px;
+    height:42px;
+    flex-basis:42px;
+}
+.signin-page .auth-page-brand img,
+.signup-page .auth-page-brand img { width:26px; height:26px; }
+@media (max-width:380px) {
+    .signin-page .auth-page-brand,
+    .signup-page .auth-page-brand { font-size:20px; }
+}
+
+/* Registration upload icons use the EcoCycle forest-green accent. */
+.signup-page #avatar-preview-box > svg,
+.signup-page .btn-select-avatar > svg {
+    color:#193d2c;
+    stroke:#193d2c;
+}

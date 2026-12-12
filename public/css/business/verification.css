@@ -790,3 +790,463 @@ body.verification-page .pending-delete {
 body.verification-page .pending-delete:hover {
     background: var(--red-bg);
 }
+
+/* Pending approval page: EcoCycle landing-page palette and typography. */
+body.verification-page {
+    background:
+        radial-gradient(ellipse at 8% 0%, rgba(216,232,121,.16), transparent 32%),
+        #f4f7ef;
+    color:#193d2c;
+    font-family:'DM Sans',Arial,sans-serif;
+}
+body.verification-page .pending-header {
+    min-height:76px;
+    background:#d8e879;
+    border-bottom:1px solid #c5d661;
+    box-shadow:0 4px 14px rgba(25,61,44,.07);
+}
+body.verification-page .pending-brand {
+    gap:10px;
+    color:#14532d;
+    font-family:'DM Sans',Arial,sans-serif;
+    font-size:25px;
+    font-weight:500;
+    letter-spacing:-.04em;
+}
+body.verification-page .pending-brand img {
+    width:38px;
+    height:38px;
+    padding:6px;
+    border:1.5px solid #166534;
+    border-radius:50% !important;
+    background:#eff6c9;
+}
+body.verification-page .pending-header .pending-logout {
+    min-height:42px;
+    padding-inline:18px;
+    border:1px solid #193d2c;
+    border-radius:4px !important;
+    background:#193d2c;
+    color:#fff;
+    font:600 13px/1 'DM Sans',Arial,sans-serif;
+}
+body.verification-page .pending-header .pending-logout:hover {
+    background:#255b3c;
+}
+body.verification-page .verification-content {
+    padding-top:32px;
+    gap:22px;
+}
+body.verification-page .approval-notice-card {
+    position:relative;
+    padding:24px 28px;
+    border:1px solid #dce6d1;
+    border-inline-start:4px solid #d8e879;
+    border-radius:6px !important;
+    background:linear-gradient(110deg,#f5f8e9,#fff 74%);
+    box-shadow:0 8px 22px rgba(25,61,44,.06);
+}
+body.verification-page .approval-notice-card.rejected {
+    border-inline-start-color:#d97762;
+    background:#fff7f4;
+}
+body.verification-page .approval-notice-icon {
+    border-radius:6px !important;
+    background:#e7f0c3;
+    color:#193d2c;
+}
+body.verification-page .approval-notice-card.rejected .approval-notice-icon {
+    background:#f9e2dc;
+    color:#a0483e;
+}
+body.verification-page .approval-notice-body h2,
+body.verification-page .review-card h2 {
+    color:#193d2c;
+    font-family:'Manrope','DM Sans',Arial,sans-serif;
+}
+body.verification-page .approval-notice-body p {
+    color:#526658;
+    font-size:14px;
+    line-height:1.65;
+}
+body.verification-page .review-card {
+    padding:24px;
+    border:1px solid #dce6d1;
+    border-radius:6px !important;
+    background:#fff;
+    box-shadow:0 8px 24px rgba(25,61,44,.055);
+}
+body.verification-page .review-card h2 {
+    font-size:18px;
+    letter-spacing:-.035em;
+}
+body.verification-page .document-row {
+    border-color:#dce6d1;
+    border-radius:4px !important;
+    background:#f6f8ef;
+}
+body.verification-page .document-row em {
+    color:#176b40;
+}
+body.verification-page .timeline strong,
+body.verification-page .document-row strong {
+    color:#193d2c;
+}
+body.verification-page .pending-header .site-preferences :is(.site-theme-toggle,summary) {
+    border-color:#8fa94e;
+    border-radius:50% !important;
+    background:#eff6c9;
+    color:#193d2c;
+}
+@media (max-width:768px) {
+    body.verification-page .pending-header { background:#d8e879; }
+    body.verification-page .verification-content { padding-top:22px; }
+    body.verification-page .approval-notice-card { padding:18px; }
+    body.verification-page .review-card { padding:18px; }
+}
+
+/* Pending page refinements requested in the latest review. */
+body.verification-page .pending-brand {
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:-.035em;
+}
+body.verification-page .approval-notice-icon {
+    background:#f3e3c6;
+    color:#8a5a24;
+}
+body.verification-page .approval-notice-card.rejected .approval-notice-icon {
+    background:#f9e2dc;
+    color:#a0483e;
+}
+body.verification-page .approval-notice-body,
+body.verification-page .approval-notice-body h2,
+body.verification-page .approval-notice-body p {
+    font-family:Arial,sans-serif;
+}
+
+/* Arial typography for pending-review cards and clear green download actions. */
+body.verification-page .progress-card,
+body.verification-page .progress-card *,
+body.verification-page #submitted-documents,
+body.verification-page #submitted-documents *,
+body.verification-page #application-details,
+body.verification-page #application-details * {
+    font-family:Arial,sans-serif;
+}
+body.verification-page #submitted-documents .download-link {
+    border:1px solid #193d2c;
+    border-radius:4px !important;
+    background:#193d2c;
+    color:#fff;
+    font-family:Arial,sans-serif;
+    font-weight:600;
+}
+body.verification-page #submitted-documents .download-link:hover,
+body.verification-page #submitted-documents .download-link:focus-visible {
+    border-color:#255b3c;
+    background:#255b3c;
+    color:#fff;
+}
+
+body.verification-page .document-trust { display:none !important; }
+
+/* Main content inspired by the EcoCycle dashboard reference. */
+body.verification-page .verification-content {
+    padding:30px 0 48px;
+    gap:20px;
+}
+body.verification-page .approval-notice-card {
+    overflow:hidden;
+    padding:24px 28px;
+    border:1px solid #24533d;
+    border-inline-start:5px solid #d8e879;
+    border-radius:10px !important;
+    background:linear-gradient(115deg,#173f2e 0%,#20573e 68%,#2a6848 100%);
+    box-shadow:0 12px 28px rgba(22,58,42,.13);
+}
+body.verification-page .approval-notice-card.rejected {
+    border-color:#7c4636;
+    border-inline-start-color:#c77d55;
+    background:linear-gradient(115deg,#49352b 0%,#654336 100%);
+}
+body.verification-page .approval-notice-icon {
+    background:#f3e3c6;
+    color:#8a5a24;
+    box-shadow:0 5px 14px rgba(7,31,21,.12);
+}
+body.verification-page .approval-notice-body .status-label {
+    color:#d8e879;
+    font-weight:700;
+}
+body.verification-page .approval-notice-body h2 {
+    color:#fff;
+    font-family:Arial,sans-serif;
+    font-size:20px;
+    letter-spacing:-.025em;
+}
+body.verification-page .approval-notice-body p {
+    color:rgba(255,255,255,.82);
+    font-family:Arial,sans-serif;
+    font-size:14px;
+    line-height:1.65;
+}
+body.verification-page .approval-notice-body p strong {
+    color:#fff;
+}
+body.verification-page .review-grid {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    align-items:stretch;
+    gap:20px;
+}
+body.verification-page .review-card {
+    border:1px solid #dce6d1;
+    border-radius:10px !important;
+    box-shadow:0 10px 26px rgba(25,61,44,.075);
+}
+body.verification-page .review-card h2 {
+    margin-bottom:20px;
+    color:#193d2c;
+    font-family:Arial,sans-serif;
+    font-size:18px;
+    letter-spacing:-.025em;
+}
+body.verification-page .progress-card {
+    background:linear-gradient(145deg,#fff 0%,#fbfcf7 100%);
+}
+body.verification-page .timeline {
+    gap:20px;
+}
+body.verification-page .timeline li {
+    position:relative;
+}
+body.verification-page .timeline li > img {
+    filter:drop-shadow(0 2px 3px rgba(25,61,44,.12));
+}
+body.verification-page .timeline strong,
+body.verification-page .document-row strong {
+    font-size:13px;
+}
+body.verification-page .timeline small,
+body.verification-page .document-row small {
+    margin-top:3px;
+    line-height:1.45;
+}
+body.verification-page #submitted-documents {
+    border-color:#1c5038;
+    background:linear-gradient(150deg,#173f2e 0%,#20573e 100%);
+    color:#fff;
+}
+body.verification-page #submitted-documents h2 {
+    color:#fff;
+}
+body.verification-page #submitted-documents .document-row {
+    align-items:center;
+    padding:16px;
+    border:1px solid rgba(226,241,196,.25);
+    border-radius:7px !important;
+    background:rgba(255,255,255,.09);
+}
+body.verification-page #submitted-documents .document-row > img {
+    filter:brightness(0) saturate(100%) invert(86%) sepia(34%) saturate(650%) hue-rotate(22deg) brightness(102%);
+}
+body.verification-page #submitted-documents .document-row strong {
+    color:#fff;
+}
+body.verification-page #submitted-documents .document-row small {
+    color:rgba(255,255,255,.72);
+}
+body.verification-page #submitted-documents .document-row em {
+    color:#d8e879;
+}
+body.verification-page #submitted-documents .download-link {
+    border-color:#d8e879;
+    background:#d8e879;
+    color:#173f2e;
+}
+body.verification-page #submitted-documents .download-link:hover,
+body.verification-page #submitted-documents .download-link:focus-visible {
+    border-color:#e7f4a7;
+    background:#e7f4a7;
+    color:#173f2e;
+}
+body.verification-page #submitted-documents .document-note {
+    color:rgba(255,255,255,.76);
+    line-height:1.55;
+}
+body.verification-page #submitted-documents .inline-button {
+    border-color:rgba(255,255,255,.6);
+    background:transparent;
+    color:#fff;
+}
+body.verification-page #submitted-documents .inline-button:hover {
+    border-color:#d8e879;
+    background:rgba(216,232,121,.1);
+    color:#e6f29b;
+}
+body.verification-page .application-details-card {
+    border-top:4px solid #d8e879;
+    border-radius:10px !important;
+}
+body.verification-page .application-details-card .section-card-header h2 {
+    color:#193d2c;
+}
+@media (max-width:768px) {
+    body.verification-page .verification-content {
+        padding:20px 0 32px;
+        gap:16px;
+    }
+    body.verification-page .approval-notice-card {
+        padding:18px;
+    }
+    body.verification-page .review-grid {
+        grid-template-columns:minmax(0,1fr);
+        gap:16px;
+    }
+    body.verification-page #submitted-documents .document-row {
+        align-items:flex-start;
+        flex-wrap:wrap;
+    }
+    body.verification-page #submitted-documents .download-link {
+        margin-left:28px;
+    }
+}
+
+/* Profile-card treatment for the pending approval content. */
+body.verification-page .approval-notice-card {
+    border:1px solid #dce8c8;
+    border-inline-start:5px solid #9bbf38;
+    border-radius:16px !important;
+    background:linear-gradient(125deg,#e8f0d2 0%,#f7f9f1 65%,#fff 100%);
+    box-shadow:0 12px 30px rgba(37,75,43,.08);
+}
+body.verification-page .approval-notice-card.rejected {
+    border-color:#ead7c9;
+    border-inline-start-color:#c77d55;
+    background:linear-gradient(125deg,#fbf0e5 0%,#fff 78%);
+}
+body.verification-page .approval-notice-body .status-label {
+    color:#537b20;
+}
+body.verification-page .approval-notice-body h2 {
+    color:#173f2e;
+}
+body.verification-page .approval-notice-body p {
+    color:#52665a;
+}
+body.verification-page .approval-notice-body p strong {
+    color:#173f2e;
+}
+body.verification-page .review-card {
+    padding:24px;
+    border-radius:16px !important;
+    background:#fff;
+    box-shadow:0 10px 28px rgba(34,66,42,.075);
+}
+body.verification-page .progress-card h2,
+body.verification-page #submitted-documents h2,
+body.verification-page .application-details-card h2 {
+    margin-bottom:18px;
+    color:#183f2d;
+    font-size:19px;
+    letter-spacing:-.02em;
+}
+body.verification-page .timeline {
+    gap:10px;
+}
+body.verification-page .timeline li {
+    min-height:54px;
+    padding:11px 12px;
+    align-items:center;
+    border:1px solid #edf1e5;
+    border-radius:12px;
+    background:#f8faf4;
+}
+body.verification-page .timeline li > img {
+    width:20px;
+    height:20px;
+}
+body.verification-page .timeline strong {
+    color:#173f2e;
+}
+body.verification-page .timeline small {
+    color:#6a786d;
+}
+body.verification-page .detail-line {
+    padding-top:12px;
+    border-top:1px solid #e8eee0;
+}
+body.verification-page #submitted-documents {
+    border-color:#dce8ce;
+    background:#fff;
+    color:#193d2c;
+}
+body.verification-page #submitted-documents .document-row {
+    padding:14px;
+    border:1px solid #e1eacb;
+    border-radius:12px !important;
+    background:linear-gradient(110deg,#f1f6dc,#fbfcf7);
+}
+body.verification-page #submitted-documents .document-row > img {
+    filter:none;
+}
+body.verification-page #submitted-documents .document-row strong {
+    color:#193d2c;
+}
+body.verification-page #submitted-documents .document-row small,
+body.verification-page #submitted-documents .document-note {
+    color:#647268;
+}
+body.verification-page #submitted-documents .document-row em {
+    color:#4f7e27;
+}
+body.verification-page #submitted-documents .download-link {
+    border-color:#4c8b35;
+    border-radius:8px !important;
+    background:#4c8b35;
+    color:#fff;
+}
+body.verification-page #submitted-documents .download-link:hover,
+body.verification-page #submitted-documents .download-link:focus-visible {
+    border-color:#356b27;
+    background:#356b27;
+    color:#fff;
+}
+body.verification-page #submitted-documents .inline-button {
+    border-color:#7ca452;
+    border-radius:8px !important;
+    background:#f7faef;
+    color:#285b35;
+}
+body.verification-page #submitted-documents .inline-button:hover {
+    border-color:#4c8b35;
+    background:#edf5d8;
+    color:#193d2c;
+}
+body.verification-page .application-details-card {
+    border:1px solid #dce8ce;
+    border-top:4px solid #a9ca54;
+    border-radius:16px !important;
+    background:#fff;
+}
+body.verification-page .application-details-card .company-profile-header-banner {
+    padding:16px !important;
+    border:1px solid #e2ebcf;
+    border-radius:14px;
+    background:linear-gradient(115deg,#edf4d9,#f8faf2);
+}
+@media (max-width:768px) {
+    body.verification-page .approval-notice-card {
+        border-radius:14px !important;
+    }
+    body.verification-page .review-card {
+        padding:18px;
+        border-radius:14px !important;
+    }
+    body.verification-page .timeline li {
+        padding:10px;
+    }
+    body.verification-page #submitted-documents .document-row {
+        align-items:center;
+    }
+}

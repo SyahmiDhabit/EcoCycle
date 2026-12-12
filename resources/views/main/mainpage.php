@@ -90,7 +90,7 @@
     <section class="landing-section about-section" id="about" data-node-id="32:3007">
         <div class="landing-container">
             <div class="about-intro">
-                <img class="about-photo" src="/images/figma/about-malaysian-recycling-team.png" alt="">
+                <img class="about-photo" src="/images/figma/eco-renewable-illustration-transparent.png" alt="Illustration of renewable energy and recycling around the Earth">
                 <div class="about-intro-copy">
                     <div class="section-title"><p class="eyebrow"><img src="/images/figma/about-sprout.svg" alt=""> Purpose meets possibility</p><h2>About EcoCycle</h2></div>
                     <p class="section-lead">EcoCycle is a digital platform designed to help Small and Medium Enterprises manage their daily operations more efficiently while encouraging sustainable resource use. By bringing inventory management, waste monitoring, and material exchange together in one platform, EcoCycle helps businesses reduce unnecessary waste and discover new value in surplus materials.</p>

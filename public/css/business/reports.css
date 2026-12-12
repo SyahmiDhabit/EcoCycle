@@ -50,7 +50,7 @@ html[data-theme-scope="business-reports"] { --report-chart-text: #4e6254; --repo
         background: var(--sage-bg);
         font-size: 13px;
     }
-    html[data-theme-scope="business-reports"] .topbar {
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .topbar {
         height: auto;
         min-height: 82px;
         padding: 14px max(20px, 4vw);
@@ -274,4 +274,85 @@ html[data-theme-scope="business-reports"] { --report-chart-text: #4e6254; --repo
     .reports-workspace :is(p, dl) { orphans: 2; widows: 2; }
     .reports-workspace table thead { display: table-header-group; }
     .reports-workspace table tr { break-inside: avoid; }
+}
+
+/* Keep the reports workspace on the same homepage brand palette. */
+@media screen {
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) {
+        --brand-green:#185b37;
+        --sage-bg:#f8faf5;
+        --surface-subtle:#edf3e9;
+        --card-border:#dbe5d8;
+        --input-border:#cbd9c9;
+        --text-primary:#173d2a;
+        --text-secondary:#68796d;
+    }
+    html[data-theme-scope="business-reports"] .topbar {
+        background:#d8e879 !important;
+        color:#173d2a;
+        border-bottom:1px solid #c5d661;
+        box-shadow:0 4px 16px rgba(31,69,39,.08);
+    }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .dashboard-brand { color:#14532d; }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .dashboard-brand .brand-mark {
+        border-color:#247247;
+        background:#eff6c9;
+    }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .topbar :is(.sidebar-toggle-btn,.topbar-icon-btn,.site-theme-toggle,.site-language summary) {
+        border-color:#aac05e;
+        border-radius:50% !important;
+        background:#eff6c9;
+        color:#173d2a;
+    }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) :is(.dashboard-sidebar,.sidebar-header) { background:#143825; }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .dashboard-sidebar {
+        border-color:#24543a;
+        border-radius:0 16px 16px 0 !important;
+    }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) :is(.sidebar-brand-title,.sidebar-section-title,.sidebar-group-toggle,.sidebar-sublink,.sidebar-chevron) { color:#eaf1e6; }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .sidebar-link.active,
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) :is(.sidebar-group-toggle.has-active,.sidebar-group-toggle.expanded) {
+        border-left-color:#d8e879;
+        background:#d8e879;
+        color:#173d2a;
+    }
+    html[data-theme-scope="business-reports"] .reports-workspace :is(.report-section-card,.report-metric-box) {
+        border-color:#dbe5d8;
+        border-radius:14px;
+        box-shadow:0 8px 24px rgba(31,69,39,.055);
+    }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .reports-workspace .page-header h1 { color:#185b37 !important; }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .reports-workspace .report-action {
+        border-color:#185b37;
+        background:#185b37;
+    }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .reports-workspace .report-action:hover { background:#10482b; }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .dashboard-sidebar {
+        width:328px !important;
+        border-color:#dbe5d8;
+        border-radius:0 22px 22px 0 !important;
+        background:#f8faf5;
+        color:#173d2a;
+    }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .sidebar-header {
+        background:#143825;
+        color:#fff;
+        border-bottom-color:rgba(255,255,255,.14);
+    }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .sidebar-brand-title { color:#fff; }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .sidebar-brand-sub { color:#6b7b6c; }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .sidebar-scroll-body { background:#f8faf5; }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) :is(.sidebar-section-title,.sidebar-group-toggle,.sidebar-sublink,.sidebar-chevron) { color:#294b36; }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .sidebar-group-label > svg {
+        background:#edf3e9;
+        color:#185b37;
+    }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .sidebar-group-toggle.has-active,
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .sidebar-group-toggle.expanded {
+        border-color:#d7e57b;
+        background:#d8e879;
+        color:#173d2a;
+    }
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .sidebar-account-wrap,
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .sidebar-bottom-action { background:#fff; }
 }

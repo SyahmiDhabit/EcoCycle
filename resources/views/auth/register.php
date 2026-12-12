@@ -44,6 +44,7 @@ $industries = \App\Models\User::INDUSTRY_SECTORS;
 
     <link rel="stylesheet" href="/css/auth/page-header.css">
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
+    <link rel="stylesheet" href="/css/auth/eco-auth.css?v=<?= filemtime(public_path('css/auth/eco-auth.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
     <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
 </head>
@@ -51,7 +52,10 @@ $industries = \App\Models\User::INDUSTRY_SECTORS;
     <?php $backHref = "/"; include resource_path("views/components/auth-page-header.php"); ?>
     <main class="signup-layout">
         <aside class="signup-guidance signup-checklist" aria-labelledby="signup-checklist-heading">
-            <h1 id="signup-checklist-heading">Before you register</h1>
+            <a class="auth-intro-brand" href="/" aria-label="EcoCycle home"><span><img src="/images/figma/ecocycle-leaf.svg" alt=""></span>EcoCycle</a>
+            <p class="auth-intro-kicker">JOIN THE CIRCULAR ECONOMY</p>
+            <h1 id="signup-checklist-heading">Build a more resourceful business.</h1>
+            <p class="signup-intro-copy">Connect your business to better material management, less waste, and new reuse opportunities.</p>
             <ol class="signup-checklist-steps">
                 <li><strong>Gather your business details</strong><span>Have your SSM registration number, contact details, and company logo or photo ready.</span></li>
                 <li><strong>Prepare your SSM documents</strong><span>Upload your registration certificate and current SSM business profile.</span></li>

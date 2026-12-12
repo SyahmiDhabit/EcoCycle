@@ -22,6 +22,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'quantity',
     'unit',
     'unit_price',
+    'material_subtotal',
+    'platform_fee_rate',
+    'platform_fee_amount',
     'total_amount',
     'currency',
     'pickup_address',
@@ -40,6 +43,9 @@ class Invoice extends Model
         return [
             'quantity' => 'decimal:2',
             'unit_price' => 'decimal:2',
+            'material_subtotal' => 'decimal:2',
+            'platform_fee_rate' => 'decimal:2',
+            'platform_fee_amount' => 'decimal:2',
             'total_amount' => 'decimal:2',
             'issued_at' => 'datetime',
         ];

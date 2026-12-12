@@ -32,14 +32,15 @@ use App\Models\User;
 use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 Route::get('/', function (): View {
-    $marketplacePreview = MarketplaceListing::query()
+    $marketplacePreview = Schema::connection(config('database.default'))->hasTable('item') ? MarketplaceListing::query()
         ->visibleInMarketplace()
         ->where('quantity', '>', 0)
         ->whereHas('business', fn ($query) => $query->where('account_status', 'approved'))
-        ->latest()->orderByDesc('id')->limit(6)->get();
+        ->latest()->orderByDesc('id')->limit(6)->get() : collect();
 
     $mapStates = ['Johor', 'Kedah', 'Kelantan', 'Kuala Lumpur', 'Labuan', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Penang', 'Perak', 'Perlis', 'Putrajaya', 'Sabah', 'Sarawak', 'Selangor', 'Terengganu'];
     $stateNames = array_combine(array_map('strtolower', $mapStates), $mapStates);
@@ -52,14 +53,14 @@ Route::get('/', function (): View {
     ];
     $mapBusinesses = array_fill_keys($mapStates, []);
 
-    $registeredBusinesses = User::query()
+    $registeredBusinesses = Schema::connection(config('database.default'))->hasTable('business') ? User::query()
         ->where('account_status', 'approved')
         ->whereNotNull('business_name')
         ->where('business_name', '!=', '')
         ->whereNotNull('state')
         ->where('state', '!=', '')
         ->orderBy('business_name')
-        ->get(['business_name', 'city', 'industry', 'state']);
+        ->get(['business_name', 'city', 'industry', 'state']) : collect();
 
     foreach ($registeredBusinesses as $business) {
         $state = $stateNames[strtolower(trim($business->state))] ?? null;

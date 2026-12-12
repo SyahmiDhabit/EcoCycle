@@ -196,6 +196,7 @@
 
             <!-- KPI Metric Cards -->
             <div class="trx-kpi-grid">
+            <div class="trx-kpi-card" style="border-left:3px solid #0f766e;"><span class="trx-kpi-title" style="color:#0f766e;">Waste Facility Payments</span><span class="trx-kpi-value" style="color:#0f766e;">RM <?= number_format($totalFacilityPayments, 2) ?></span><span class="trx-kpi-sub">Recorded payments to waste facilities</span></div>
                 <?php if ($currentTab !== 'purchases'): ?>
 <div class="trx-kpi-card" style="border-left:3px solid #176b40;">
                         <span class="trx-kpi-title" style="color:#15803d;">Total Sales</span>

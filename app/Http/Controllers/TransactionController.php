@@ -8,6 +8,7 @@ use App\Models\Item;
 use App\Models\MaterialExchange;
 use App\Models\Payment;
 use App\Models\User;
+use App\Models\WasteRecord;
 use App\Services\InvoiceService;
 use App\Services\StripePaymentService;
 use Illuminate\Http\RedirectResponse;
@@ -80,6 +81,7 @@ class TransactionController extends Controller
             ->count();
 
         $completedExchangesCount = $summaryExchanges->where('status', 'completed')->count();
+        $totalFacilityPayments = (float) WasteRecord::query()->where('business_id', $business->id)->sum('facility_payment_rm');
 
         return view('business.transactions.index', [
             'business' => $business,
@@ -90,6 +92,7 @@ class TransactionController extends Controller
             'totalPurchasesRm' => $totalPurchasesRm,
             'pendingPaymentsCount' => $pendingPaymentsCount,
             'completedExchangesCount' => $completedExchangesCount,
+            'totalFacilityPayments' => $totalFacilityPayments,
         ]);
     }
 

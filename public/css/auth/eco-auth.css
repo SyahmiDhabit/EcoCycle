@@ -1,0 +1,1636 @@
+/* Shared visual language for EcoCycle sign-in, registration, and recovery pages. */
+:root {
+    --auth-ink: #1b3025;
+    --auth-forest: #193d2c;
+    --auth-accent: #b9d63f;
+    --auth-paper: #ffffff;
+    --auth-sage: #f3f7e9;
+    --auth-muted: #58665c;
+    --auth-rule: #dce6d1;
+    --auth-font: 'DM Sans', Arial, sans-serif;
+}
+
+body.signin-page,
+body.signup-page {
+    min-height: 100vh;
+    background: var(--auth-sage);
+    color: var(--auth-ink);
+    font-family: var(--auth-font);
+}
+
+.auth-page-header {
+    min-height: 78px;
+    background: #d8e879;
+    border-bottom: 1px solid #c5d661;
+    color: #173b28;
+}
+
+.auth-page-brand {
+    gap: 10px;
+    color: #14532d;
+    font-family: var(--auth-font);
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: -.04em;
+    line-height: 1;
+}
+
+.auth-page-brand span {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid #166534;
+    border-radius: 50%;
+    background: #eff6c9;
+}
+
+.auth-page-brand img {
+    width: 23px;
+    height: 23px;
+}
+
+.auth-page-back {
+    min-height: 40px;
+    border-color: #4f6a37;
+    border-radius: 999px;
+    background: transparent;
+    color: #173b28;
+    font: 600 14px/1 var(--auth-font);
+    transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+
+.auth-page-back:hover,
+.auth-page-back:active,
+.auth-page-back:focus-visible {
+    border-color: var(--auth-forest);
+    background: #edf4b6;
+    color: #173b28;
+}
+
+.auth-header-actions .site-preferences :is(.site-theme-toggle, summary) {
+    width: 40px;
+    height: 40px;
+    border-color: #8fa94e;
+    border-radius: 999px !important;
+    background: #eff6c9;
+    color: var(--auth-forest);
+}
+
+.auth-header-actions .site-preferences :is(.site-theme-toggle, summary):hover {
+    background: #edf4b6;
+}
+
+/* Login and password recovery share one compact, readable form layout. */
+.signin-login .signin-shell {
+    min-height: calc(100vh - 78px);
+    min-height: calc(100svh - 78px);
+    width: 100%;
+    margin-inline: 0;
+    grid-template-columns: minmax(0, 1.08fr) minmax(390px, .82fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 72px);
+    padding: clamp(28px, 4vw, 54px);
+    background-color: var(--auth-forest);
+    background-image:
+        radial-gradient(ellipse 46% 58% at 9% 8%, rgba(185, 214, 63, .24), transparent 72%),
+        radial-gradient(ellipse 42% 55% at 92% 88%, rgba(231, 220, 168, .25), transparent 70%),
+        linear-gradient(90deg, rgba(11, 37, 26, .22), rgba(16, 48, 34, .36)),
+        url('/images/figma/auth-ecocycle-generated.png');
+    background-position: center, center, center, center 52%;
+    background-size: cover;
+}
+
+.signin-login .signin-shell::before {
+    content: "Keep useful materials moving.\A Make everyday operations count.";
+    display: flex;
+    align-items: flex-end;
+    min-height: min(68vh, 650px);
+    padding: clamp(26px, 4vw, 52px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
+    font: 600 clamp(30px, 4vw, 54px)/1.08 var(--auth-font);
+    letter-spacing: -.045em;
+    white-space: pre-line;
+}
+
+.signin-login .signin-content {
+    width: 100%;
+    padding: clamp(26px, 4vw, 42px);
+    border: 1px solid rgba(255, 255, 255, .76);
+    border-top: 4px solid var(--auth-accent);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, .96);
+    box-shadow: 0 18px 52px rgba(7, 29, 19, .22);
+    backdrop-filter: blur(8px);
+}
+
+.signin-login .signin-brand {
+    color: var(--auth-forest);
+    font-family: var(--auth-font);
+    font-size: 21px;
+}
+
+.signin-login .signin-brand-mark {
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+.signin-login .signin-welcome h1,
+.signin-login .signin-welcome h2 {
+    color: var(--auth-forest);
+    font-family: var(--auth-font);
+    font-weight: 700;
+    letter-spacing: -.04em;
+}
+
+.signin-login .signin-eyebrow {
+    color: #527229;
+    letter-spacing: .11em;
+}
+
+.signin-login .signin-welcome > p:last-child,
+.signin-login .signin-access-note {
+    color: var(--auth-muted);
+}
+
+.signin-login .signin-field label {
+    color: var(--auth-ink);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.signin-login .signin-field input {
+    height: 48px;
+    border-color: #cbd8c5;
+    border-radius: 3px;
+    background: #fff;
+    color: var(--auth-ink);
+    font: 400 15px/1.4 var(--auth-font);
+}
+
+.signin-login .signin-field input:focus {
+    border-color: var(--auth-forest);
+    box-shadow: 0 0 0 3px rgba(25, 61, 44, .12);
+}
+
+.signin-login .signin-options,
+.signin-login .signin-register-link {
+    font-size: 13px;
+}
+
+.signin-login .signin-options > a,
+.signin-login .signin-register-link a {
+    color: var(--auth-forest);
+}
+
+.signin-login .signin-submit {
+    min-height: 48px;
+    border: 1px solid var(--auth-forest);
+    border-radius: 3px;
+    background: var(--auth-forest);
+    font: 700 14px/1 var(--auth-font);
+}
+
+.signin-login .signin-submit:hover {
+    background: #24563d;
+}
+
+.signin-login .signin-back {
+    min-height: 42px;
+    border-color: #aaba87;
+    border-radius: 3px;
+    background: #fff;
+    color: var(--auth-forest);
+}
+
+.signin-login .signin-error-summary,
+.signin-login .submission-notice,
+.signin-login [role="status"] {
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+/* Registration keeps the same existing fields and flow, with clearer grouping. */
+.signup-page {
+    background:
+        radial-gradient(ellipse at 4% 0%, rgba(185, 214, 63, .16), transparent 35%),
+        var(--auth-sage) !important;
+}
+
+.signup-page .signup-layout {
+    width: min(1180px, calc(100% - 48px));
+    margin: clamp(26px, 4vw, 52px) auto 64px;
+    grid-template-columns: minmax(240px, .72fr) minmax(0, 1.55fr);
+    gap: clamp(24px, 4vw, 48px);
+}
+
+.signup-page .signup-checklist {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    position: sticky;
+    top: 24px;
+    padding: 26px;
+    border: 1px solid var(--auth-rule);
+    border-top: 4px solid var(--auth-forest);
+    border-radius: 4px;
+    background: #fff;
+}
+
+.signup-page .signup-checklist h1 {
+    color: var(--auth-forest);
+    font-family: var(--auth-font);
+    font-size: clamp(24px, 2.2vw, 30px);
+    font-weight: 700;
+    letter-spacing: -.04em;
+}
+
+.signup-page .signup-checklist-steps {
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.signup-page .signup-checklist-steps li::marker {
+    color: #779928;
+}
+
+.signup-page .signup-checklist-steps strong {
+    color: var(--auth-forest);
+    font-size: 14px;
+}
+
+.signup-page .signup-checklist-steps span,
+.signup-page .signup-checklist-note {
+    color: var(--auth-muted);
+    font-size: 13px;
+}
+
+.signup-page .signup-checklist-note {
+    border-color: var(--auth-rule);
+}
+
+.signup-page .signup-form-panel {
+    min-width: 0;
+}
+
+.signup-page .form-heading {
+    margin-bottom: 20px;
+}
+
+.signup-page .form-heading h2 {
+    color: var(--auth-forest);
+    font-family: var(--auth-font);
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 700;
+    letter-spacing: -.045em;
+}
+
+.signup-page .form-heading p {
+    margin-top: 8px;
+    color: var(--auth-muted);
+    font-size: 14px;
+}
+
+.signup-page .required-marker {
+    color: #a5542c;
+}
+
+.signup-page .form-card {
+    margin-bottom: 16px;
+    padding: clamp(18px, 2.5vw, 28px);
+    border-color: var(--auth-rule);
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(25, 61, 44, .035);
+}
+
+.signup-page .signup-checklist::after {
+    content: "";
+    display: block;
+    min-height: clamp(150px, 18vw, 220px);
+    margin-top: 22px;
+    border-radius: 3px;
+    background-image:
+        linear-gradient(180deg, rgba(25, 61, 44, .02), rgba(25, 61, 44, .08)),
+        url('/images/figma/about-malaysian-recycling-team.png');
+    background-position: center;
+    background-size: cover;
+}
+
+.signup-page .card-heading {
+    margin-bottom: 16px;
+}
+
+.signup-page .card-heading h3 {
+    color: var(--auth-forest);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.signup-page .card-heading p,
+.signup-page .form-field label,
+.signup-page .upload-field label {
+    color: var(--auth-ink);
+    font-size: 13px;
+}
+
+.signup-page .field-grid {
+    column-gap: 16px;
+    row-gap: 14px;
+}
+
+.signup-page .form-field {
+    padding-inline: 0;
+}
+
+.signup-page .form-field input,
+.signup-page .form-field select {
+    height: 44px;
+    padding-inline: 11px;
+    border-color: #cbd8c5;
+    border-radius: 3px;
+    color: var(--auth-ink);
+    font: 400 14px/1.4 var(--auth-font);
+}
+
+.signup-page .form-field input:focus,
+.signup-page .form-field select:focus {
+    border-color: var(--auth-forest);
+    box-shadow: 0 0 0 3px rgba(25, 61, 44, .12);
+}
+
+.signup-page .field-hint,
+.signup-page .field-error,
+.signup-page .upload-field small {
+    font-size: 11px;
+}
+
+.signup-page .upload-field,
+.signup-page .profile-upload-row {
+    border-radius: 3px;
+    background: #f7f9f2;
+}
+
+.signup-page .profile-upload-row {
+    border-color: var(--auth-rule);
+}
+
+.signup-page .upload-field label,
+.signup-page .profile-upload-meta label {
+    font-size: 13px;
+}
+
+.signup-page .submit-button,
+.signup-page .registration-signin {
+    min-height: 46px;
+    border-radius: 3px;
+    font: 700 14px/1 var(--auth-font);
+}
+
+.signup-page .submit-button {
+    padding-inline: 20px;
+    border-color: var(--auth-forest);
+    background: var(--auth-forest);
+}
+
+.signup-page .submit-button:hover {
+    background: #24563d;
+}
+
+.signup-page .registration-signin {
+    border-color: #91a47b;
+    color: var(--auth-forest);
+}
+
+.signup-page .error-summary,
+.signup-page .cant-use-alert-banner,
+.signup-page .success-notice {
+    border-radius: 3px;
+}
+
+@media (max-width: 900px) {
+    .signin-login .signin-shell {
+        width: min(760px, 100%);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding: 28px 24px;
+    }
+
+    .signin-login .signin-shell::before {
+        min-height: 240px;
+        padding: 24px;
+        font-size: clamp(28px, 6vw, 40px);
+    }
+
+    .signin-login .signin-content {
+        width: min(100%, 560px);
+        margin-inline: auto;
+    }
+
+    .signup-page .signup-layout {
+        width: min(760px, calc(100% - 40px));
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .signup-page .signup-checklist {
+        position: static;
+        padding: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-page-header {
+        min-height: 68px;
+        padding-inline: 16px;
+    }
+
+    .auth-page-brand {
+        gap: 8px;
+        font-size: 20px;
+    }
+
+    .auth-page-brand span {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    .auth-page-brand img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .auth-header-actions {
+        gap: 6px;
+    }
+
+    .auth-page-back {
+        min-height: 38px;
+        padding-inline: 10px;
+        font-size: 12px;
+    }
+
+    .signin-login .signin-shell {
+        min-height: calc(100svh - 68px);
+        padding: 22px 16px;
+    }
+
+    .signin-login .signin-shell::before {
+        min-height: 190px;
+        padding: 18px;
+        font-size: 29px;
+    }
+
+    .signin-login .signin-content {
+        padding: 24px 20px;
+    }
+
+    .signup-page .signup-layout {
+        width: calc(100% - 28px);
+        margin: 20px auto 36px;
+        gap: 18px;
+    }
+
+    .signup-page .signup-checklist {
+        padding: 18px;
+    }
+
+    .signup-page .signup-checklist-steps {
+        gap: 12px;
+        margin-block: 16px;
+    }
+
+    .signup-page .field-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .signup-page .full-field {
+        grid-column: auto;
+    }
+
+    .signup-page .form-card {
+        padding: 18px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-page-back,
+    .signin-login .signin-field input,
+    .signin-login .signin-submit,
+    .signup-page .submit-button {
+        transition: none;
+    }
+}
+
+/* Restore the forest-and-forest-green authentication composition. */
+.signin-page .auth-page-header,
+.signup-page .auth-page-header {
+    position: relative;
+    inset: auto;
+    z-index: 10;
+    display: flex;
+    width: 100%;
+    min-height: 76px;
+    padding: 0 clamp(22px, 4vw, 48px);
+    justify-content: space-between;
+    border-bottom: 1px solid #c5d661;
+    background: #d8e879;
+}
+
+.signin-page .auth-page-brand,
+.signup-page .auth-page-brand {
+    display: inline-flex;
+}
+
+.signin-page,
+.signup-page {
+    display: block;
+    min-height: 100svh;
+    padding: 0;
+    background: radial-gradient(ellipse at 10% 15%, #315d3d, #153d2e 56%, #102f24 100%);
+}
+
+.signin-login .signin-shell,
+.signup-page .signup-layout {
+    width: min(1240px, calc(100% - 48px));
+    min-height: min(650px, calc(100svh - 112px));
+    margin: 28px auto 32px;
+    padding: 0;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    align-items: stretch;
+    overflow: hidden;
+    border: 1px solid rgba(216, 232, 121, .28);
+    border-radius: 22px;
+    background: #173f30;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .22);
+}
+
+.auth-intro-panel,
+.signup-page .signup-checklist {
+    position: relative;
+    z-index: 1;
+    min-height: 100%;
+    height: auto;
+    margin: 0;
+    padding: clamp(32px, 5vw, 64px);
+    overflow: hidden;
+    border: 0;
+    border-radius: 0 48% 48% 0 / 0 50% 50% 0;
+    background:
+        linear-gradient(180deg, rgba(14, 42, 29, .1) 24%, rgba(14, 42, 29, .76) 100%),
+        url('/images/figma/auth-forest-eco.jpg') center / cover no-repeat;
+    color: #fff;
+}
+
+.auth-intro-panel::before,
+.auth-intro-panel::after,
+.signup-page .signup-checklist::before,
+.signup-page .signup-checklist::after {
+    display: none !important;
+    content: none !important;
+}
+
+.auth-intro-brand,
+.signup-page .signup-checklist .auth-intro-brand { color: #fff; }
+.auth-intro-kicker,
+.signin-login .signin-eyebrow { color: #d8e879; }
+.auth-intro-panel h2,
+.signup-page .signup-checklist h1 { color: #fff; }
+.auth-intro-copy,
+.signup-page .signup-intro-copy,
+.signup-page .signup-checklist-steps span,
+.signup-page .signup-checklist-note { color: rgba(255,255,255,.88); }
+.signup-page .signup-checklist-steps strong,
+.signup-page .signup-checklist-steps li::marker { color: #d8e879; }
+.signup-page .signup-checklist-note { border-color: rgba(255,255,255,.28); }
+
+.signin-login .signin-shell::before { content: none; display: none; }
+.signin-login .signin-content {
+    z-index: 2;
+    max-width: 560px;
+    padding: clamp(34px, 5vw, 60px);
+    background: #173f30;
+    color: #fff;
+}
+.signin-login .signin-welcome h1,
+.signin-login .signin-welcome h2,
+.signin-login .signin-field label,
+.signin-login .signin-options { color: #fff; }
+.signin-login .signin-welcome > p:last-child,
+.signin-login .signin-access-note,
+.signin-login .signin-register-link { color: rgba(255,255,255,.82); }
+.signin-login .signin-options > a,
+.signin-login .signin-register-link a { color: #e0ed87; }
+.signin-login .signin-submit { border-color: #d8e879; background: #d8e879; color: #153d2e; }
+.signin-login .signin-submit:hover { border-color: #e5f28d; background: #e5f28d; }
+.signup-page .signup-form-panel { z-index: 2; padding: clamp(28px, 4vw, 48px); }
+
+@media (max-width: 900px) {
+    .signin-login .signin-shell,
+    .signup-page .signup-layout {
+        width: min(680px, calc(100% - 32px));
+        min-height: 0;
+        margin: 20px auto 28px;
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .auth-intro-panel,
+    .signup-page .signup-checklist {
+        min-height: 320px;
+        border-radius: 0 0 46% 0 / 0 0 24% 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .signin-page .auth-page-header,
+    .signup-page .auth-page-header { min-height: 64px; padding-inline: 14px; }
+    .signin-login .signin-shell,
+    .signup-page .signup-layout { width: calc(100% - 20px); margin: 12px auto 20px; border-radius: 12px; }
+    .auth-intro-panel,
+    .signup-page .signup-checklist { min-height: 270px; padding: 24px; }
+    .signin-login .signin-content,
+    .signup-page .signup-form-panel { padding: 24px 20px; }
+}
+
+/* Final alignment requested across all authentication screens */
+.signin-page,
+.signup-page { display: flex; min-height: 100svh; flex-direction: column; padding: 0; }
+.signin-page .auth-page-header,
+.signup-page .auth-page-header { position: relative; inset: auto; flex: 0 0 76px; min-height: 76px; justify-content: space-between; }
+.signin-page .auth-page-brand,
+.signup-page .auth-page-brand { display: inline-flex; gap: 10px; font-size: 25px; font-weight: 500; }
+.signin-page .auth-page-brand span,
+.signup-page .auth-page-brand span { width: 38px; height: 38px; flex-basis: 38px; }
+.signin-page .auth-page-brand img,
+.signup-page .auth-page-brand img { width: 23px; height: 23px; }
+.signin-login .signin-shell { min-height: min(600px,calc(100svh - 132px)); margin: auto; }
+.signup-page .signup-layout { margin: auto; }
+.auth-intro-brand,
+.auth-intro-kicker,
+.auth-intro-panel h2,
+.auth-intro-copy,
+.signup-page .signup-checklist > * { display: none !important; }
+.auth-intro-panel,
+.signup-page .signup-checklist { background-image: linear-gradient(rgba(21,61,46,.48),rgba(21,61,46,.48)),url('/images/figma/auth-forest-eco.jpg'); background-position: center; background-size: cover; }
+@media (max-width: 900px) {
+    .signin-login .signin-shell,
+    .signup-page .signup-layout { margin: 20px auto; }
+}
+
+/* Match the homepage header and keep the image panel quiet and text-free. */
+.signin-page,
+.signup-page {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+}
+
+.signin-page .auth-page-header,
+.signup-page .auth-page-header {
+    flex: 0 0 76px;
+}
+
+.signin-page .auth-page-brand,
+.signup-page .auth-page-brand {
+    gap: 10px;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.signin-page .auth-page-brand span,
+.signup-page .auth-page-brand span {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+}
+
+.signin-page .auth-page-brand img,
+.signup-page .auth-page-brand img {
+    width: 23px;
+    height: 23px;
+}
+
+.signin-login .signin-shell {
+    min-height: min(600px, calc(100svh - 132px));
+    margin: auto;
+}
+
+.signup-page .signup-layout {
+    margin: auto;
+}
+
+.auth-intro-brand,
+.auth-intro-kicker,
+.auth-intro-panel h2,
+.auth-intro-copy,
+.signup-page .signup-checklist > * {
+    display: none !important;
+}
+
+.auth-intro-panel,
+.signup-page .signup-checklist {
+    background-image:
+        linear-gradient(rgba(21, 61, 46, .48), rgba(21, 61, 46, .48)),
+        url('/images/figma/auth-forest-eco.jpg');
+    background-position: center;
+    background-size: cover;
+}
+
+@media (max-width: 900px) {
+    .signin-login .signin-shell { margin: 20px auto; }
+    .signup-page .signup-layout { margin: 20px auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-intro-panel::before,
+    .auth-intro-panel::after,
+    .signup-page .signup-checklist::before,
+    .signup-page .signup-checklist::after { animation: none; }
+}
+
+/* Split-panel recovery and sign-in screens inspired by the supplied reference. */
+body.signin-page.signin-login {
+    background:
+        radial-gradient(ellipse at 12% 14%, rgba(185, 214, 63, .26), transparent 34%),
+        radial-gradient(ellipse at 91% 82%, rgba(131, 173, 138, .3), transparent 36%),
+        #eef4e6;
+}
+
+.signin-login .signin-shell {
+    width: min(1320px, calc(100% - 64px));
+    min-height: max(560px, calc(100svh - 150px));
+    margin: clamp(20px, 4vh, 38px) auto;
+    padding: 0;
+    grid-template-columns: minmax(0, 1.08fr) minmax(360px, .82fr);
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid rgba(237, 245, 229, .16);
+    border-radius: 22px;
+    background-color: #2b6145;
+    background-image:
+        radial-gradient(circle at 94% 11%, rgba(216, 232, 121, .1) 0 38px, transparent 39px),
+        radial-gradient(circle at 100% 10%, rgba(238, 246, 229, .06) 0 86px, transparent 87px),
+        radial-gradient(circle at 94% 92%, rgba(131, 173, 138, .1) 0 74px, transparent 75px);
+    box-shadow: 0 20px 56px rgba(20, 58, 37, .16);
+}
+
+.signin-login .signin-shell::before {
+    content: "";
+    min-height: 560px;
+    padding: clamp(34px, 5vw, 68px);
+    border-radius: 0;
+    background-color: #f3f7e9;
+    background-image:
+        radial-gradient(ellipse 22% 24% at 100% 12%, rgba(43, 97, 69, .92), rgba(43, 97, 69, .52) 48%, transparent 100%),
+        radial-gradient(ellipse 19% 22% at 98% 37%, rgba(43, 97, 69, .9), rgba(43, 97, 69, .5) 48%, transparent 100%),
+        radial-gradient(ellipse 22% 25% at 100% 63%, rgba(43, 97, 69, .92), rgba(43, 97, 69, .52) 48%, transparent 100%),
+        radial-gradient(ellipse 18% 22% at 98% 91%, rgba(43, 97, 69, .9), rgba(43, 97, 69, .5) 48%, transparent 100%),
+        linear-gradient(90deg, transparent 67%, rgba(43, 97, 69, .55) 86%, #2b6145 100%),
+        url('/images/figma/auth-ecocycle-generated.png');
+    background-position: center, center, center, center, center, center;
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, cover;
+    background-repeat: no-repeat;
+    color: #fff;
+    font-size: clamp(30px, 3.7vw, 49px);
+}
+
+.signin-login .signin-content {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: none;
+    padding: clamp(34px, 5vw, 68px);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #f7f9f2;
+    backdrop-filter: none;
+}
+
+.signin-login .signin-welcome h1,
+.signin-login .signin-welcome h2 {
+    color: #fff;
+}
+
+.signin-login .signin-eyebrow {
+    color: #d8e879;
+}
+
+.signin-login .signin-welcome > p:last-child,
+.signin-login .signin-access-note,
+.signin-login .signin-register-link {
+    color: #d4e0d5;
+}
+
+.signin-login .signin-field label,
+.signin-login .signin-options {
+    color: #f7f9f2;
+}
+
+.signin-login .signin-field input {
+    border-color: rgba(232, 242, 224, .22);
+    background: #244b38;
+    color: #fff;
+}
+
+.signin-login .signin-field input::placeholder {
+    color: #c3d1c4;
+}
+
+.signin-login .signin-field input:focus {
+    border-color: #d8e879;
+    background: #28523d;
+    box-shadow: 0 0 0 3px rgba(216, 232, 121, .18);
+}
+
+.signin-login .signin-options > a,
+.signin-login .signin-register-link a {
+    color: #e0ec9a;
+}
+
+.signin-login .signin-submit {
+    min-height: 48px;
+    border-color: #d8e879;
+    background: #d8e879;
+    color: #193d2c;
+}
+
+.signin-login .signin-submit:hover {
+    border-color: #e7f39d;
+    background: #e7f39d;
+}
+
+.signin-login .signin-password-toggle {
+    padding-inline: 8px;
+    border: 0;
+    border-radius: 3px;
+    background: #193d2c;
+    color: #fff;
+    font-weight: 700;
+}
+
+.signin-login .signin-password-toggle:hover {
+    background: #102e20;
+}
+
+.signin-login .signin-error-summary {
+    border-radius: 3px;
+}
+
+@media (max-width: 900px) {
+    .signin-login .signin-shell {
+        width: min(720px, calc(100% - 36px));
+        min-height: auto;
+        margin: 20px auto 32px;
+        grid-template-columns: minmax(0, 1fr);
+        border-radius: 18px;
+    }
+
+    .signin-login .signin-shell::before {
+        min-height: 260px;
+        padding: 28px;
+        border-radius: 0;
+        background-image:
+            radial-gradient(ellipse 25% 35% at 14% 100%, rgba(43, 97, 69, .85), rgba(43, 97, 69, .34) 52%, transparent 100%),
+            radial-gradient(ellipse 25% 35% at 50% 100%, rgba(43, 97, 69, .9), rgba(43, 97, 69, .36) 52%, transparent 100%),
+            radial-gradient(ellipse 25% 35% at 86% 100%, rgba(43, 97, 69, .88), rgba(43, 97, 69, .34) 52%, transparent 100%),
+            linear-gradient(180deg, transparent 60%, rgba(43, 97, 69, .52) 84%, #2b6145 100%),
+            url('/images/figma/auth-ecocycle-generated.png');
+        background-position: center, center, center, center, center 43%;
+        background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, cover;
+        background-repeat: no-repeat;
+        font-size: clamp(28px, 6vw, 42px);
+    }
+
+    .signin-login .signin-content {
+        width: 100%;
+        max-width: none;
+        padding: clamp(26px, 5vw, 42px);
+    }
+}
+
+@media (max-width: 520px) {
+    .signin-login .signin-shell {
+        width: calc(100% - 24px);
+        margin: 12px auto 24px;
+        border-radius: 12px;
+    }
+
+    .signin-login .signin-shell::before {
+        min-height: 215px;
+        padding: 20px;
+        font-size: 29px;
+    }
+
+    .signin-login .signin-content {
+        padding: 26px 20px;
+    }
+}
+
+/* Updated authentication layout: EcoCycle editorial panel + focused form. */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: auth-page-out .18s ease both;
+}
+
+::view-transition-new(root) {
+    animation: auth-page-in .28s ease both;
+}
+
+@keyframes auth-page-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes auth-page-out {
+    to { opacity: 0; }
+}
+
+.signin-page .auth-page-header,
+.signup-page .auth-page-header {
+    justify-content: flex-end;
+}
+
+.signin-page .auth-page-brand,
+.signup-page .auth-page-brand {
+    display: none;
+}
+
+.signin-login .signin-shell {
+    width: min(1440px, calc(100% - 40px));
+    min-height: calc(100svh - 100px);
+    margin: 10px auto 12px;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: stretch;
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid #dce6d1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 48px rgba(25, 61, 44, .1);
+    animation: auth-page-in .38s ease both;
+}
+
+.signin-login .signin-shell::before {
+    display: none;
+    content: none;
+}
+
+.auth-intro-panel {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+    min-height: 100%;
+    padding: clamp(32px, 5vw, 64px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 7% 8%, rgba(216, 232, 121, .72), transparent 34%),
+        radial-gradient(ellipse at 92% 95%, rgba(181, 207, 170, .72), transparent 42%),
+        linear-gradient(145deg, #f3f7e9 0%, #e5efdb 58%, #edf3e5 100%);
+    color: #193d2c;
+    animation: auth-page-in .42s ease both;
+}
+
+.signup-page .signup-checklist::before,
+.signup-page .signup-checklist::after {
+    position: absolute;
+    z-index: 0;
+    display: block;
+    border: 1px solid rgba(25, 61, 44, .1);
+    border-radius: 50%;
+    min-height: 0;
+    margin: 0;
+    content: "";
+    pointer-events: none;
+}
+
+.signup-page .signup-checklist::before {
+    width: clamp(220px, 24vw, 330px);
+    aspect-ratio: 1;
+    inset: auto auto -12% -22%;
+    background: radial-gradient(circle at 62% 36%, rgba(216, 232, 121, .3), transparent 69%);
+}
+
+.signup-page .signup-checklist::after {
+    width: clamp(140px, 15vw, 200px);
+    aspect-ratio: 1;
+    inset: -9% -14% auto auto;
+    background: rgba(255, 255, 255, .28);
+}
+
+.signup-page .signup-checklist > * {
+    position: relative;
+    z-index: 1;
+}
+
+.auth-intro-panel::before,
+.auth-intro-panel::after {
+    position: absolute;
+    z-index: -1;
+    display: block;
+    border: 1px solid rgba(25, 61, 44, .12);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.auth-intro-panel::before {
+    width: clamp(240px, 27vw, 370px);
+    aspect-ratio: 1;
+    inset: auto auto -20% -18%;
+    background: radial-gradient(circle at 62% 36%, rgba(216, 232, 121, .28), rgba(255,255,255,0) 68%);
+}
+
+.auth-intro-panel::after {
+    width: clamp(140px, 16vw, 210px);
+    aspect-ratio: 1;
+    inset: -12% -8% auto auto;
+    background: rgba(255, 255, 255, .18);
+}
+
+.auth-intro-brand {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: clamp(50px, 8vh, 88px);
+    color: #14532d;
+    font: 500 25px/1 'DM Sans', Arial, sans-serif;
+    letter-spacing: -.04em;
+    text-decoration: none;
+}
+
+.auth-intro-brand span {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid #166534;
+    border-radius: 50%;
+    background: #eff6c9;
+}
+
+.auth-intro-brand img {
+    width: 23px;
+    height: 23px;
+}
+
+.auth-intro-kicker {
+    margin: 0 0 14px;
+    color: #527229;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.auth-intro-panel h2 {
+    max-width: 500px;
+    margin: 0;
+    color: #193d2c;
+    font: 600 clamp(32px, 4vw, 48px)/1.08 'DM Sans', Arial, sans-serif;
+    letter-spacing: -.05em;
+}
+
+.auth-intro-copy {
+    max-width: 450px;
+    margin: 18px 0 0;
+    color: #58665c;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.signin-login .signin-content {
+    align-self: stretch;
+    width: 100%;
+    max-width: 600px;
+    margin-inline: auto;
+    padding: clamp(34px, 5vw, 72px);
+    justify-content: center;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+    color: #1b3025;
+    animation: auth-page-in .5s .04s ease both;
+}
+
+.signin-login .signin-welcome h1,
+.signin-login .signin-welcome h2 {
+    color: #193d2c;
+    font-size: clamp(30px, 3vw, 38px);
+}
+
+.signin-login .signin-eyebrow {
+    color: #527229;
+}
+
+.signin-login .signin-welcome > p:last-child,
+.signin-login .signin-access-note {
+    color: #58665c;
+}
+
+.signin-login .signin-field label,
+.signin-login .signin-options {
+    color: #1b3025;
+}
+
+.signin-login .signin-field input {
+    min-height: 48px;
+    border-color: #cbd8c5;
+    background: #fbfcf8;
+    color: #1b3025;
+}
+
+.signin-login .signin-field input::placeholder {
+    color: #7b887d;
+}
+
+.signin-login .signin-field input:focus {
+    border-color: #527f4a;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(82, 127, 74, .14);
+}
+
+.signin-login .signin-options > a,
+.signin-login .signin-register-link a {
+    color: #27643d;
+}
+
+.signin-login .signin-submit {
+    border-color: #193d2c;
+    background: #193d2c;
+    color: #fff;
+}
+
+.signin-login .signin-submit:hover {
+    border-color: #255b3c;
+    background: #255b3c;
+}
+
+.signin-login .signin-password-toggle {
+    background: #eff6e8;
+    color: #1b5535;
+}
+
+.signin-login .signin-password-toggle:hover {
+    background: #dfeccf;
+}
+
+.signin-login .signin-register-link {
+    color: #58665c;
+}
+
+.signup-page .signup-layout {
+    width: min(1220px, calc(100% - 64px));
+    margin: clamp(22px, 4vh, 40px) auto 56px;
+    grid-template-columns: minmax(270px, .82fr) minmax(0, 1.18fr);
+    gap: 0;
+    align-items: stretch;
+    overflow: hidden;
+    border: 1px solid #dce6d1;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 18px 48px rgba(25, 61, 44, .1);
+    animation: auth-page-in .38s ease both;
+}
+
+.signup-page .signup-checklist {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    min-height: 620px;
+    border: 0;
+    border-radius: 0;
+    background:
+        radial-gradient(ellipse at 8% 4%, rgba(216, 232, 121, .34), transparent 34%),
+        linear-gradient(150deg, #e9f1dd, #f3f7e9 62%, #e4efda);
+    animation: auth-page-in .42s ease both;
+}
+
+.signup-page .signup-checklist .auth-intro-brand {
+    margin-bottom: 42px;
+}
+
+.signup-page .signup-checklist h1 {
+    max-width: 440px;
+    font-size: clamp(30px, 3vw, 40px);
+    line-height: 1.08;
+}
+
+.signup-page .signup-intro-copy {
+    margin: 14px 0 0;
+    color: #58665c;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+    .signup-page .signup-checklist::before,
+    .signup-page .signup-checklist::after {
+        opacity: .7;
+    }
+
+.signup-page .signup-form-panel {
+    padding: clamp(28px, 4vw, 52px);
+    background: #fff;
+    animation: auth-page-in .5s .04s ease both;
+}
+
+.signup-page .form-field label,
+.signup-page .upload-field label {
+    font-size: 13px;
+}
+
+.signup-page .form-field input,
+.signup-page .form-field select {
+    min-height: 42px;
+    height: auto;
+    padding: 8px 11px;
+    border-color: #cbd8c5;
+    border-radius: 3px;
+    background: #fbfcf8;
+    color: #1b3025;
+    font: 400 14px/1.4 var(--auth-font);
+}
+
+.signup-page .form-field input:focus,
+.signup-page .form-field select:focus {
+    border-color: #527f4a;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(82, 127, 74, .14);
+}
+
+.signup-page .card-heading h3 {
+    color: #193d2c;
+    font-size: 15px;
+}
+
+.signup-page .card-heading p,
+.signup-page .field-hint,
+.signup-page .selected-file {
+    font-size: 12px;
+}
+
+.signup-page .form-heading h2 {
+    font-size: clamp(28px, 3vw, 36px);
+}
+
+.signup-page .form-card {
+    box-shadow: none;
+}
+
+@media (max-width: 900px) {
+    .signin-login .signin-shell,
+    .signup-page .signup-layout {
+        width: min(900px, calc(100% - 32px));
+        min-height: 0;
+        margin: 20px auto 32px;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .auth-intro-panel {
+        min-height: 320px;
+        padding: 28px;
+    }
+
+    .auth-intro-brand {
+        margin-bottom: 34px;
+    }
+
+    .auth-intro-panel h2 {
+        max-width: 620px;
+        font-size: clamp(30px, 6vw, 42px);
+    }
+
+    .signin-login .signin-content {
+        max-width: none;
+        padding: 34px clamp(26px, 6vw, 54px);
+    }
+
+    .signup-page .signup-checklist {
+        position: relative;
+        top: auto;
+        min-height: auto;
+    }
+
+    .signup-page .signup-form-panel {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+    .signin-login .signin-shell,
+    .signup-page .signup-layout {
+        width: calc(100% - 24px);
+        margin: 12px auto 24px;
+        border-radius: 8px;
+    }
+
+    .signin-login .signin-shell {
+        min-height: 0;
+    }
+
+    .auth-intro-panel {
+        min-height: 290px;
+        padding: 22px;
+    }
+
+    .auth-intro-brand {
+        margin-bottom: 28px;
+        font-size: 22px;
+    }
+
+    .auth-intro-panel h2 {
+        font-size: 32px;
+    }
+
+    .auth-intro-copy {
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
+    .signin-login .signin-content {
+        padding: 28px 22px;
+    }
+
+    .signup-page .signup-checklist,
+    .signup-page .signup-form-panel {
+        padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root),
+    ::view-transition-old(*),
+    ::view-transition-new(*),
+    .auth-intro-panel,
+    .signin-login .signin-content,
+    .signup-page .signup-layout,
+    .signup-page .signup-checklist,
+    .signup-page .signup-form-panel {
+        animation: none;
+    }
+}
+
+/* Panel flush alignment and prominent EcoCycle circles */
+.signin-login .signin-shell,
+.signup-page .signup-layout {
+    width: min(1080px, calc(100% - 48px));
+    min-height: 570px;
+    padding: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+}
+
+.auth-intro-panel,
+.signup-page .signup-checklist {
+    align-self: stretch;
+    height: auto;
+    min-height: 100%;
+    margin: 0;
+    padding: clamp(32px, 4vw, 52px);
+    border-block: 0;
+    border-radius: 0;
+}
+
+.auth-intro-panel::before,
+.auth-intro-panel::after,
+.signup-page .signup-checklist::before,
+.signup-page .signup-checklist::after {
+    position: absolute;
+    z-index: 0;
+    display: block !important;
+    border: 0;
+    border-radius: 50%;
+    content: "" !important;
+    pointer-events: none;
+    animation: auth-circle-float 8s ease-in-out infinite alternate;
+}
+
+.auth-intro-panel::before,
+.signup-page .signup-checklist::before {
+    width: clamp(150px, 19vw, 230px);
+    aspect-ratio: 1;
+    inset: 13% -6% auto auto;
+    background: radial-gradient(circle at 32% 28%, #f2f8c7 0%, #d8e879 38%, #9dbd48 72%, #729940 100%);
+    box-shadow: 0 18px 36px rgba(23, 62, 37, .22), inset -10px -12px 24px rgba(35, 85, 46, .15);
+}
+
+.auth-intro-panel::after,
+.signup-page .signup-checklist::after {
+    width: clamp(90px, 12vw, 142px);
+    aspect-ratio: 1;
+    inset: auto 18% 11% auto;
+    background: radial-gradient(circle at 30% 26%, rgba(255,255,255,.95), #e8f1bf 38%, #b8d568 74%, #89a94e 100%);
+    box-shadow: 0 12px 28px rgba(23, 62, 37, .2), inset -8px -8px 18px rgba(35, 85, 46, .12);
+    animation-delay: -2.8s;
+}
+
+.signin-login .signin-content { padding-left: clamp(34px, 4vw, 54px); }
+.signup-page .signup-form-panel { padding-left: clamp(28px, 3.4vw, 44px); }
+
+@keyframes auth-circle-float {
+    from { transform: translate3d(0, -5px, 0) scale(.98); }
+    to { transform: translate3d(0, 8px, 0) scale(1.02); }
+}
+
+@media (max-width: 900px) {
+    .signin-login .signin-shell,
+    .signup-page .signup-layout {
+        width: min(680px, calc(100% - 32px));
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .auth-intro-panel,
+    .signup-page .signup-checklist { min-height: 280px; padding: 28px; }
+}
+
+@media (max-width: 600px) {
+    .signin-login .signin-shell,
+    .signup-page .signup-layout { width: calc(100% - 24px); }
+    .auth-intro-panel::before,
+    .signup-page .signup-checklist::before { width: 132px; right: -18px; }
+    .auth-intro-panel::after,
+    .signup-page .signup-checklist::after { width: 84px; right: 24%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-intro-panel::before,
+    .auth-intro-panel::after,
+    .signup-page .signup-checklist::before,
+    .signup-page .signup-checklist::after { animation: none; }
+}
+
+/* Final reference layout overrides */
+.signin-page .auth-page-header,
+.signup-page .auth-page-header { position: relative; inset: auto; display: flex; width: 100%; min-height: 76px; padding: 0 clamp(22px,4vw,48px); justify-content: space-between; border-bottom: 1px solid #c5d661; background: #d8e879; }
+.signin-page .auth-page-brand,
+.signup-page .auth-page-brand { display: inline-flex; }
+.signin-page,
+.signup-page { display: block; min-height: 100svh; padding: 0; background: radial-gradient(ellipse at 10% 15%,#315d3d,#153d2e 56%,#102f24 100%); }
+.signin-login .signin-shell,
+.signup-page .signup-layout { width: min(1240px,calc(100% - 48px)); min-height: min(650px,calc(100svh - 112px)); margin: 28px auto 32px; padding: 0; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); align-items: stretch; overflow: hidden; border: 1px solid rgba(216,232,121,.28); border-radius: 22px; background: #173f30; box-shadow: 0 24px 60px rgba(0,0,0,.22); }
+.auth-intro-panel,
+.signup-page .signup-checklist { position: relative; z-index: 1; min-height: 100%; height: auto; margin: 0; padding: clamp(32px,5vw,64px); overflow: hidden; border: 0; border-radius: 0 48% 48% 0 / 0 50% 50% 0; background: linear-gradient(180deg,rgba(14,42,29,.1) 24%,rgba(14,42,29,.76) 100%),url('/images/figma/auth-forest-eco.jpg') center/cover no-repeat; color: #fff; }
+.auth-intro-panel::before,
+.auth-intro-panel::after,
+.signup-page .signup-checklist::before,
+.signup-page .signup-checklist::after { display: none !important; content: none !important; }
+.auth-intro-brand,
+.signup-page .signup-checklist .auth-intro-brand,
+.auth-intro-panel h2,
+.signup-page .signup-checklist h1 { color: #fff; }
+.auth-intro-kicker,
+.signin-login .signin-eyebrow { color: #d8e879; }
+.auth-intro-copy,
+.signup-page .signup-intro-copy,
+.signup-page .signup-checklist-steps span,
+.signup-page .signup-checklist-note { color: rgba(255,255,255,.88); }
+.signup-page .signup-checklist-steps strong,
+.signup-page .signup-checklist-steps li::marker { color: #d8e879; }
+.signup-page .signup-checklist-note { border-color: rgba(255,255,255,.28); }
+.signin-login .signin-shell::before { display: none; content: none; }
+.signin-login .signin-content { z-index: 2; max-width: 560px; padding: clamp(34px,5vw,60px); background: #173f30; color: #fff; }
+.signin-login .signin-welcome h1,
+.signin-login .signin-welcome h2,
+.signin-login .signin-field label,
+.signin-login .signin-options { color: #fff; }
+.signin-login .signin-welcome > p:last-child,
+.signin-login .signin-access-note,
+.signin-login .signin-register-link { color: rgba(255,255,255,.82); }
+.signin-login .signin-options > a,
+.signin-login .signin-register-link a { color: #e0ed87; }
+.signin-login .signin-submit { border-color: #d8e879; background: #d8e879; color: #153d2e; }
+.signin-login .signin-submit:hover { border-color: #e5f28d; background: #e5f28d; }
+.signup-page .signup-form-panel { z-index: 2; padding: clamp(28px,4vw,48px); }
+@media (max-width: 900px) {
+    .signin-login .signin-shell,
+    .signup-page .signup-layout { width: min(680px,calc(100% - 32px)); min-height: 0; margin: 20px auto 28px; grid-template-columns: minmax(0,1fr); }
+    .auth-intro-panel,
+    .signup-page .signup-checklist { min-height: 320px; border-radius: 0 0 46% 0 / 0 0 24% 0; }
+}
+@media (max-width: 600px) {
+    .signin-page .auth-page-header,
+    .signup-page .auth-page-header { min-height: 64px; padding-inline: 14px; }
+    .signin-login .signin-shell,
+    .signup-page .signup-layout { width: calc(100% - 20px); margin: 12px auto 20px; border-radius: 12px; }
+    .auth-intro-panel,
+    .signup-page .signup-checklist { min-height: 270px; padding: 24px; }
+    .signin-login .signin-content,
+    .signup-page .signup-form-panel { padding: 24px 20px; }
+}
+
+/* Final auth spacing and copy adjustments */
+.signin-page,
+.signup-page { display:flex; min-height:100svh; flex-direction:column; padding:0; }
+.signin-page .auth-page-header,
+.signup-page .auth-page-header { position:relative; inset:auto; flex:0 0 76px; min-height:76px; justify-content:space-between; }
+.signin-page .auth-page-brand,
+.signup-page .auth-page-brand { display:inline-flex; gap:10px; font-size:25px; font-weight:500; }
+.signin-page .auth-page-brand span,
+.signup-page .auth-page-brand span { width:38px; height:38px; flex-basis:38px; }
+.signin-page .auth-page-brand img,
+.signup-page .auth-page-brand img { width:23px; height:23px; }
+.signin-login .signin-shell { min-height:min(600px,calc(100svh - 132px)); margin:auto; }
+.signup-page .signup-layout { margin:auto; }
+.auth-intro-brand,
+.auth-intro-kicker,
+.auth-intro-panel h2,
+.auth-intro-copy,
+.signup-page .signup-checklist > * { display:none !important; }
+.auth-intro-panel,
+.signup-page .signup-checklist { background-image:linear-gradient(rgba(21,61,46,.48),rgba(21,61,46,.48)),url('/images/figma/auth-forest-eco.jpg'); background-position:center; background-size:cover; }
+@media (max-width:900px) {
+ .signin-login .signin-shell,
+ .signup-page .signup-layout { margin:20px auto; }
+}
+
+/* Center the sign-in card within the space below the header. */
+.signin-page { min-height:100svh; }
+.signin-page .auth-page-header { flex:0 0 76px; }
+.signin-login .signin-shell {
+    min-height:min(600px,calc(100svh - 124px));
+    margin:24px auto;
+}
+
+/* Registration uses the EcoCycle gradient without the photo. */
+.signup-page .signup-checklist {
+    background-image:
+        radial-gradient(ellipse at 18% 18%, rgba(216,232,121,.24), transparent 42%),
+        linear-gradient(145deg,#123d2c 0%,#1e553b 55%,#2a6847 100%);
+}
+
+/* Registration only: remove the empty decorative column and restore a focused form. */
+.signup-page .signup-checklist { display:none !important; }
+.signup-page .signup-layout {
+    display:block;
+    width:min(980px,calc(100% - 48px));
+    min-height:0;
+    margin:28px auto 40px;
+    padding:0;
+    overflow:visible;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+}
+.signup-page .signup-form-panel {
+    width:100%;
+    max-width:980px;
+    margin:0 auto;
+    padding:clamp(28px,4vw,44px);
+    border:1px solid #dce6d1;
+    border-radius:8px;
+    background:#fff;
+    box-shadow:0 16px 40px rgba(25,61,44,.1);
+}
+@media (max-width:600px) {
+    .signup-page .signup-layout { width:calc(100% - 24px); margin:18px auto 28px; }
+    .signup-page .signup-form-panel { padding:22px 16px; }
+}
+
+/* Balance auth card height against the viewport below the homepage-style header. */
+.signin-page {
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    padding:0;
+}
+.signin-page .auth-page-header {
+    flex:0 0 76px;
+    min-height:76px;
+}
+.signin-login .signin-shell {
+    min-height:min(620px,calc(100svh - 124px));
+    margin:24px auto;
+}
+@media (max-width:900px) {
+    .signin-login .signin-shell {
+        min-height:0;
+        margin:20px auto;
+    }
+}
+@media (max-height:720px) and (min-width:901px) {
+    .signin-login .signin-shell {
+        min-height:calc(100svh - 124px);
+        margin:24px auto;
+    }
+}

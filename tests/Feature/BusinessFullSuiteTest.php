@@ -408,6 +408,16 @@ class BusinessFullSuiteTest extends TestCase
     {
         $business = $this->createApprovedBusiness('Trading Business');
         $partner = $this->createApprovedBusiness('Trading Partner');
+        WasteRecord::create([
+            'business_id' => $business->id,
+            'material_name' => 'Recycled process waste',
+            'waste_type' => 'Mixed waste',
+            'quantity' => 1,
+            'unit' => 'kg',
+            'status' => 'recycled',
+            'facility_payment_rm' => 32.00,
+            'recorded_at' => now()->toDateString(),
+        ]);
 
         foreach ([
             [$business, $partner, 'Sold Offcuts', 125, 'completed', 'paid'],

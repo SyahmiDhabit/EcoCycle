@@ -16,12 +16,19 @@ $emailError = $errors->first('email');
     <link rel="stylesheet" href="/css/auth/login.css">
     <link rel="stylesheet" href="/css/auth/page-header.css">
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
+    <link rel="stylesheet" href="/css/auth/eco-auth.css?v=<?= filemtime(public_path('css/auth/eco-auth.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
     <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
 </head>
 <body class="signin-page signin-login">
     <?php $backHref = "/login"; include resource_path("views/components/auth-page-header.php"); ?>
     <main class="signin-shell">
+        <aside class="auth-intro-panel" aria-label="About EcoCycle">
+            <a class="auth-intro-brand" href="/" aria-label="EcoCycle home"><span><img src="/images/figma/ecocycle-leaf.svg" alt=""></span>EcoCycle</a>
+            <p class="auth-intro-kicker">ACCOUNT RECOVERY</p>
+            <h2>We’ll help you get back to what matters.</h2>
+            <p class="auth-intro-copy">Recover access to your EcoCycle workspace and keep useful business materials moving.</p>
+        </aside>
         <section class="signin-content" aria-labelledby="signin-heading">
             <header class="signin-welcome">
                 <p class="signin-eyebrow">ACCOUNT RECOVERY</p>

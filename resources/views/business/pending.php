@@ -187,6 +187,7 @@ $hasFormErrors = $errors->any();
                 <?php } ?>
             </div>
             <div class="approval-notice-body">
+                    <p class="status-label"><?= e($statusLabel) ?></p>
                 <h2>
                     <?php if ($isRejected) { ?>
                         Action Required: Changes Requested by Administrator

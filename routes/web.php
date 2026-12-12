@@ -181,6 +181,7 @@ Route::patch('/admin/settings/profile', [AdminSettingsController::class, 'update
 Route::post('/admin/settings/administrators', [AdminSettingsController::class, 'store'])->middleware(['auth:admin', 'throttle:10,1'])->name('admin.settings.administrators');
 Route::get('/admin/reports', [AdminReportController::class, 'index'])->middleware('auth:admin')->name('admin.reports');
 Route::get('/admin/subscriptions', [AdminSubscriptionController::class, 'index'])->middleware('auth:admin')->name('admin.subscriptions');
+Route::patch('/admin/subscriptions/plans/{plan}/fee', [AdminSubscriptionController::class, 'updateFee'])->middleware('auth:admin')->name('admin.subscriptions.fee.update');
 Route::get('/admin/subscriptions/payments/{payment}/receipt', [AdminSubscriptionController::class, 'receipt'])->middleware('auth:admin')->name('admin.subscriptions.receipt');
 Route::post('/admin/notifications/{notification}/read', [AdminDashboardController::class, 'markNotificationRead'])->whereNumber('notification')->middleware('auth:admin')->name('admin.notifications.read');
 Route::post('/admin/notifications/mark-read', [AdminDashboardController::class, 'markAllNotificationsRead'])->middleware('auth:admin')->name('admin.notifications.mark-read');

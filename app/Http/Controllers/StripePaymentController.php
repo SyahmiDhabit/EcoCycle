@@ -6,6 +6,7 @@ use App\Models\MaterialExchange;
 use App\Models\Payment;
 use App\Models\User;
 use App\Services\InvoiceService;
+use App\Services\PlatformTransactionFeeService;
 use App\Services\StripePaymentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,6 +19,7 @@ class StripePaymentController extends Controller
     public function __construct(
         private readonly StripePaymentService $stripeService,
         private readonly InvoiceService $invoiceService,
+        private readonly PlatformTransactionFeeService $fees,
     ) {}
 
     private function checkApproved(): void
@@ -48,12 +50,23 @@ class StripePaymentController extends Controller
             : (float) ($exchange->item?->price ?? 0);
 
         $totals = $this->invoiceService->calculateTotals((float) $exchange->quantity, $unitPrice);
+        $feeQuote = $this->fees->quote($exchange, $unitPrice);
+        $pendingPayment = $exchange->payments->first(fn (Payment $payment): bool => $payment->status === 'pending' && $payment->stripe_checkout_session_id !== null && $payment->platform_fee_rate !== null);
+        if ($pendingPayment) {
+            $feeQuote = [
+                'subtotal' => (float) $pendingPayment->material_subtotal,
+                'rate' => (float) $pendingPayment->platform_fee_rate,
+                'fee' => (float) $pendingPayment->platform_fee_amount,
+                'total' => (float) $pendingPayment->amount,
+            ];
+        }
         $sellerAddress = $this->invoiceService->resolveSellerAddress($exchange);
 
         return view('business.invoices.checkout', [
             'business' => $business,
             'exchange' => $exchange,
             'totals' => $totals,
+            'feeQuote' => $feeQuote,
             'unitPrice' => $unitPrice,
             'sellerAddress' => $sellerAddress,
             'stripePublishableKey' => (string) config('services.stripe.key', ''),

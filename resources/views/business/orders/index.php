@@ -212,7 +212,7 @@ $pageDescription = match ($currentTab) {
                                         <span><?= e($qtyFormatted) ?></span>
                                     </td>
                                     <td style="font-weight:700;color:#143825;white-space:nowrap;">
-                                        RM <?= number_format($isNoPay ? 0.00 : (float) $order->total_price, 2) ?>
+                                        RM <?= number_format($isNoPay ? 0.00 : ((! $isSeller && $order->payment) ? (float) $order->payment->amount : (float) $order->total_price), 2) ?>
                                     </td>
                                     <td>
                                         <span class="ord-badge <?= $order->normalizedPaymentStatus() === 'paid' ? 'ord-status-done' : ($order->normalizedPaymentStatus() === 'free' ? 'ord-status-progress' : 'ord-status-pending') ?>">

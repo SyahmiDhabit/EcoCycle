@@ -16,7 +16,7 @@ $buyerName = $exchange->buyer_business_name ?: ($exchange->requester?->business_
 $qtyFormatted = rtrim(rtrim(number_format((float) $exchange->quantity, 2, '.', ''), '0'), '.').' '.$exchange->unit;
 $isNoPay = in_array($exchange->resolvedListingType(), ['free', 'lend'], true);
 $unitPriceDisplay = $isNoPay ? 'RM 0.00' : ('RM '.number_format((float) $exchange->unit_price, 2).' / '.$exchange->unit);
-$totalDisplay = 'RM '.number_format($isNoPay ? 0.00 : (float) $exchange->total_price, 2);
+$totalDisplay = 'RM '.number_format($isNoPay ? 0.00 : (($isBuyer && $exchange->payment) ? (float) $exchange->payment->amount : (float) $exchange->total_price), 2);
 $itemPhoto = $exchange->item?->getPrimaryImage();
 ?>
 <!DOCTYPE html>

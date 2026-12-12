@@ -155,6 +155,8 @@ class InvoicePdfGenerator
             ['Item Name', (string) $invoice->item_name],
             ['Quantity and Unit', $qtyFormatted],
             ['Price per Unit (RM)', $unitPriceFormatted],
+            ['Material Subtotal (RM)', number_format((float) ($invoice->payment?->material_subtotal ?? ((float) $invoice->quantity * (float) $invoice->unit_price)), 2)],
+            ['Platform fee ('.number_format((float) ($invoice->payment?->platform_fee_rate ?? 0), 2).'%)', number_format((float) ($invoice->payment?->platform_fee_amount ?? 0), 2)],
             ['Total Amount (RM)', $totalFormatted],
             ['Payment Status', $statusLabel],
         ];

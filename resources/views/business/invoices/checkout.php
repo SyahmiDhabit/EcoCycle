@@ -21,7 +21,7 @@ $statusClass = match ($rawStatus) {
     'refunded' => 'status-refunded',
     default => 'status-pending',
 };
-$totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $totals['total'], 2);
+$totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'], 2);
 ?>
 <!DOCTYPE html>
 <html lang="<?= e(app()->getLocale()) ?>">
@@ -254,6 +254,14 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $totals['total'], 2
                             <tr>
                                 <th>Price per Unit (RM)</th>
                                 <td><?= e($unitPriceDisplay) ?></td>
+                            </tr>
+                            <tr>
+                                <th>Material Subtotal (RM)</th>
+                                <td>RM <?= number_format((float) $feeQuote['subtotal'], 2) ?></td>
+                            </tr>
+                            <tr>
+                                <th>Platform transaction fee (<?= number_format((float) $feeQuote['rate'], 2) ?>%)</th>
+                                <td>RM <?= number_format((float) $feeQuote['fee'], 2) ?></td>
                             </tr>
                             <tr>
                                 <th>Total Amount (RM)</th>

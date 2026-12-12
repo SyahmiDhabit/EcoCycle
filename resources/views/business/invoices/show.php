@@ -317,6 +317,14 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
                                 <td><?= e($unitPriceFormatted) ?></td>
                             </tr>
                             <tr class="receipt-total-row">
+                                <th>Material Subtotal (RM)</th>
+                                <td>RM <?= number_format((float) ($invoice->payment?->material_subtotal ?? ((float) $invoice->quantity * (float) $invoice->unit_price)), 2) ?></td>
+                            </tr>
+                            <tr>
+                                <th>Platform transaction fee (<?= number_format((float) ($invoice->payment?->platform_fee_rate ?? 0), 2) ?>%)</th>
+                                <td>RM <?= number_format((float) ($invoice->payment?->platform_fee_amount ?? 0), 2) ?></td>
+                            </tr>
+                            <tr>
                                 <th>Total Amount (RM)</th>
                                 <td><?= e($totalFormatted) ?></td>
                             </tr>

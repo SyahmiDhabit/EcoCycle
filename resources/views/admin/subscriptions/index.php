@@ -16,10 +16,26 @@
 <main class="admin-content admin-workspace admin-subscriptions">
     <header class="admin-title admin-page-heading"><div><h1>Subscriptions</h1><p class="admin-muted">Verified subscription revenue, plans and payment history.</p></div></header>
     <div class="subscription-stat-grid">
+        <section class="reports-panel subscription-stat"><span>Platform transaction fee revenue</span><strong>RM <?= number_format($platformFeeRevenue, 2) ?></strong></section>
+        <section class="reports-panel subscription-stat"><span>Platform fees this month</span><strong>RM <?= number_format($monthlyPlatformFeeRevenue, 2) ?></strong></section>
         <?php foreach (['Total subscription revenue' => 'RM '.number_format($totalRevenue, 2), 'This month' => 'RM '.number_format($monthlyRevenue, 2), 'Active paid subscriptions' => number_format($activePaid), 'Expired paid periods' => number_format($expiredPaidPeriods), 'Free businesses' => number_format($planCounts['free'] ?? 0), 'Plus businesses' => number_format($planCounts['plus'] ?? 0), 'Premium businesses' => number_format($planCounts['premium'] ?? 0)] as $label => $value): ?>
             <section class="reports-panel subscription-stat"><span><?= e($label) ?></span><strong><?= e($value) ?></strong></section>
         <?php endforeach; ?>
     </div>
+    <section class="reports-panel subscription-block">
+        <h2>Transaction fee rates</h2>
+        <p class="admin-muted">Rates apply to new checkout sessions. Existing payments retain their recorded rate and amount.</p>
+        <?php if (session('status')): ?><p role="status"><?= e(session('status')) ?></p><?php endif; ?>
+        <div class="subscription-filters">
+            <?php foreach ($feePlans as $plan): ?>
+                <form method="post" action="<?= e(route('admin.subscriptions.fee.update', $plan)) ?>" class="subscription-filters">
+                    <?= csrf_field() ?><?= method_field('PATCH') ?>
+                    <label><?= e($plan->name) ?> fee (%) <input type="number" name="transaction_fee_rate" min="0" max="100" step="0.01" required value="<?= e($plan->transaction_fee_rate) ?>"></label>
+                    <button type="submit">Save</button>
+                </form>
+            <?php endforeach; ?>
+        </div>
+    </section>
     <section class="reports-panel subscription-block">
         <h2>Business subscriptions</h2>
         <div class="subscription-table-wrap"><table class="subscription-table"><thead><tr><th>Business</th><th>Plan</th><th>Status</th><th>Start</th><th>Expiry</th></tr></thead><tbody>

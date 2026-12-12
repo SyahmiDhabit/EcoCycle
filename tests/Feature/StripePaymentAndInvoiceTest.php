@@ -114,7 +114,7 @@ class StripePaymentAndInvoiceTest extends TestCase
             ->assertSee('Pending')
             ->assertSee('Proceed to Stripe Checkout');
 
-        // 3. Buyer clicks Pay Now -> creates Stripe Checkout Session with MYR 15000 sen & reuses single payment row
+        // 3. Buyer pays the RM 150.00 subtotal plus the Free seller's RM 4.50 platform fee.
         $this->actingAs($buyer)
             ->post(route('business.payments.stripe.checkout', $exchange))
             ->assertRedirect('https://checkout.stripe.com/c/pay/cs_test_a1b2c3d4e5');
@@ -124,7 +124,7 @@ class StripePaymentAndInvoiceTest extends TestCase
         Http::assertSent(function ($request): bool {
             return $request->url() === 'https://api.stripe.com/v1/checkout/sessions'
                 && $request['line_items[0][price_data][currency]'] === 'myr'
-                && $request['line_items[0][price_data][unit_amount]'] === '15000'
+                && $request['line_items[0][price_data][unit_amount]'] === '15450'
                 && ! empty($request->header('Idempotency-Key'));
         });
 
@@ -151,7 +151,7 @@ class StripePaymentAndInvoiceTest extends TestCase
                     'payment_status' => 'paid',
                     'payment_intent' => 'pi_test_99887766',
                     'currency' => 'myr',
-                    'amount_total' => 15000,
+                    'amount_total' => 15450,
                     'client_reference_id' => (string) $exchange->id,
                     'metadata' => [
                         'exchange_id' => (string) $exchange->id,
@@ -190,18 +190,21 @@ class StripePaymentAndInvoiceTest extends TestCase
         $this->assertSame('confirmed', $exchange->status);
         $this->assertSame('confirmed', $exchange->delivery_status);
         $this->assertSame('paid', $payment->status);
+        $this->assertEquals(3.0, (float) $payment->platform_fee_rate);
+        $this->assertEquals(4.50, (float) $payment->platform_fee_amount);
         $this->assertNotNull($payment->paid_at);
         $this->assertEquals(15.00, (float) $item->quantity);
 
         $receipt = Invoice::where('material_exchange_id', $exchange->id)->firstOrFail();
         $this->assertMatchesRegularExpression('/^ECO-\d{4}-00001$/', $receipt->invoice_number);
-        $this->assertEquals(150.00, (float) $receipt->total_amount);
+        $this->assertEquals(154.50, (float) $receipt->total_amount);
         $this->assertSame('paid', $receipt->payment_status);
         $this->assertSame('Klang Packaging Bhd', $receipt->buyer_business_name);
         $this->assertSame('GreenMetal Sdn Bhd', $receipt->seller_business_name);
         $this->assertSame($pickupAddress, $receipt->pickup_address);
         $this->assertDatabaseCount('payment', 1);
         $this->assertDatabaseCount('invoice', 1);
+        $this->assertEquals(4.50, (float) $payment->fresh()->platform_fee_amount);
 
         // 7. Duplicate webhook is idempotent (stock NOT deducted again, no duplicate payment/receipt)
         $this->call(
@@ -237,7 +240,7 @@ class StripePaymentAndInvoiceTest extends TestCase
             ->assertSee('Industrial HDPE Pallets')
             ->assertSee('5 pcs')
             ->assertSee('RM 30.00')
-            ->assertSee('RM 150.00')
+            ->assertSee('RM 154.50')
             ->assertSee($pickupAddress)
             ->assertSee('Paid');
 
@@ -257,7 +260,7 @@ class StripePaymentAndInvoiceTest extends TestCase
         $this->assertStringContainsString('Klang Packaging Bhd', $pdfBody);
         $this->assertStringContainsString('GreenMetal Sdn Bhd', $pdfBody);
         $this->assertStringContainsString('5 pcs', $pdfBody);
-        $this->assertStringContainsString('RM 150.00', $pdfBody);
+        $this->assertStringContainsString('RM 154.50', $pdfBody);
         $this->assertStringContainsString('Lot 42, Kawasan Perindustrian Bukit Raja', $pdfBody);
 
         // Seller can also view and download the receipt
@@ -285,7 +288,7 @@ class StripePaymentAndInvoiceTest extends TestCase
         $receipt->refresh();
         $this->assertSame('Industrial HDPE Pallets', $receipt->item_name);
         $this->assertEquals(5.00, (float) $receipt->quantity);
-        $this->assertEquals(150.00, (float) $receipt->total_amount);
+        $this->assertEquals(154.50, (float) $receipt->total_amount);
         $this->assertSame($pickupAddress, $receipt->pickup_address);
     }
 
@@ -379,7 +382,7 @@ class StripePaymentAndInvoiceTest extends TestCase
                     'payment_status' => 'paid',
                     'payment_intent' => 'pi_test_attempt_002',
                     'currency' => 'myr',
-                    'amount_total' => 6000,
+                    'amount_total' => 6180,
                     'metadata' => [
                         'exchange_id' => (string) $exchange->id,
                         'payment_id' => (string) $payment->id,

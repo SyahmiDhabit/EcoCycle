@@ -19,6 +19,7 @@ class StripePaymentService
 {
     public function __construct(
         private readonly InvoiceService $invoiceService,
+        private readonly PlatformTransactionFeeService $fees,
     ) {}
 
     /**
@@ -76,6 +77,7 @@ class StripePaymentService
             : (float) $item->price;
 
         $totals = $this->invoiceService->calculateTotals((float) $exchange->quantity, $unitPrice);
+        $feeQuote = $this->fees->quote($exchange, $unitPrice);
 
         if ($totals['amount_sen'] < 200) {
             throw new RuntimeException('Stripe MYR payments require a minimum total amount of RM 2.00.');
@@ -89,7 +91,7 @@ class StripePaymentService
         $currency = 'myr';
 
         // Persist backend-calculated total and upsert the single payment record for this order
-        $payment = DB::transaction(function () use ($exchange, $buyer, $unitPrice, $totals, $currency): Payment {
+        $payment = DB::transaction(function () use ($exchange, $buyer, $unitPrice, $totals, $feeQuote, $currency): Payment {
             $lockedExchange = MaterialExchange::query()
                 ->where('id', $exchange->id)
                 ->lockForUpdate()
@@ -117,8 +119,16 @@ class StripePaymentService
                     throw new RuntimeException('This order has already been paid.');
                 }
 
+                if ($existingPayment->status === 'pending' && $existingPayment->stripe_checkout_session_id !== null
+                    && $existingPayment->platform_fee_rate !== null) {
+                    return $existingPayment;
+                }
+
                 $existingPayment->update([
-                    'amount' => $totals['total'],
+                    'amount' => $feeQuote['total'],
+                    'material_subtotal' => $feeQuote['subtotal'],
+                    'platform_fee_rate' => $feeQuote['rate'],
+                    'platform_fee_amount' => $feeQuote['fee'],
                     'currency' => $currency,
                     'status' => 'pending',
                 ]);
@@ -131,12 +141,24 @@ class StripePaymentService
                 'buyer_business_id' => $buyer->id,
                 'seller_business_id' => $lockedExchange->provider_business_id,
                 'currency' => $currency,
-                'amount' => $totals['total'],
+                'amount' => $feeQuote['total'],
+                'material_subtotal' => $feeQuote['subtotal'],
+                'platform_fee_rate' => $feeQuote['rate'],
+                'platform_fee_amount' => $feeQuote['fee'],
                 'status' => 'pending',
             ]);
         });
 
         $exchange->refresh();
+        if ($payment->platform_fee_rate !== null) {
+            $feeQuote = [
+                'subtotal' => (float) $payment->material_subtotal,
+                'rate' => (float) $payment->platform_fee_rate,
+                'fee' => (float) $payment->platform_fee_amount,
+                'total' => (float) $payment->amount,
+                'total_sen' => $payment->amountInSen(),
+            ];
+        }
 
         $idempotencyKey = 'ecocycle_order_'.$exchange->id.'_'.Str::uuid()->toString();
         $qtyLabel = rtrim(rtrim(number_format((float) $exchange->quantity, 2, '.', ''), '0'), '.');
@@ -155,7 +177,7 @@ class StripePaymentService
             'metadata[buyer_business_id]' => (string) $buyer->id,
             'metadata[seller_business_id]' => (string) $exchange->provider_business_id,
             'line_items[0][price_data][currency]' => $currency,
-            'line_items[0][price_data][unit_amount]' => (string) $totals['amount_sen'],
+            'line_items[0][price_data][unit_amount]' => (string) $feeQuote['total_sen'],
             'line_items[0][price_data][product_data][name]' => Str::limit($productName, 120, ''),
             'line_items[0][price_data][product_data][description]' => Str::limit("Order {$exchange->resolvedOrderReference()} from {$sellerName}", 250, ''),
             'line_items[0][quantity]' => '1',

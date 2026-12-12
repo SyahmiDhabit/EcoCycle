@@ -17,6 +17,9 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
     'stripe_event_id',
     'currency',
     'amount',
+    'material_subtotal',
+    'platform_fee_rate',
+    'platform_fee_amount',
     'status',
     'paid_at',
 ])]
@@ -44,6 +47,9 @@ class Payment extends Model
     {
         return [
             'amount' => 'decimal:2',
+            'material_subtotal' => 'decimal:2',
+            'platform_fee_rate' => 'decimal:2',
+            'platform_fee_amount' => 'decimal:2',
             'paid_at' => 'datetime',
         ];
     }

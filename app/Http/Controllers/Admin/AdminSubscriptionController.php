@@ -5,11 +5,14 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\AdminNotification;
 use App\Models\BusinessSubscription;
+use App\Models\Payment;
 use App\Models\SubscriptionPayment;
+use App\Models\SubscriptionPlan;
 use App\Services\InvoicePdfGenerator;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -53,6 +56,9 @@ class AdminSubscriptionController extends Controller
             'payments' => $payments->latest()->paginate(20)->withQueryString(),
             'totalRevenue' => (float) (clone $paid)->sum('amount'),
             'monthlyRevenue' => (float) (clone $paid)->where('paid_at', '>=', $monthStart)->where('paid_at', '<', $monthEnd)->sum('amount'),
+            'platformFeeRevenue' => (float) Payment::query()->where('status', 'paid')->sum('platform_fee_amount'),
+            'monthlyPlatformFeeRevenue' => (float) Payment::query()->where('status', 'paid')->where('paid_at', '>=', $monthStart)->where('paid_at', '<', $monthEnd)->sum('platform_fee_amount'),
+            'feePlans' => SubscriptionPlan::query()->orderBy('monthly_price')->get(),
             'activePaid' => BusinessSubscription::query()->where('plan_code', '!=', 'free')->where('expires_at', '>', $now)->count(),
             'expiredPaidPeriods' => SubscriptionPayment::query()->where('status', 'paid')->where('billing_ends_at', '<=', $now)->count(),
             'planCounts' => [
@@ -78,5 +84,16 @@ class AdminSubscriptionController extends Controller
             'Content-Type' => 'application/pdf',
             'Content-Disposition' => $disposition.'; filename="'.$payment->receiptNumber().'.pdf"',
         ]);
+    }
+
+    public function updateFee(Request $request, SubscriptionPlan $plan): RedirectResponse
+    {
+        $validated = $request->validate([
+            'transaction_fee_rate' => ['required', 'numeric', 'between:0,100', 'decimal:0,2'],
+        ]);
+
+        $plan->update(['transaction_fee_rate' => $validated['transaction_fee_rate']]);
+
+        return back()->with('status', "{$plan->name} transaction fee updated. New checkout sessions will use this rate.");
     }
 }

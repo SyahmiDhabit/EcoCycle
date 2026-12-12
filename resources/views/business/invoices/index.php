@@ -195,7 +195,7 @@ $errors = $errors ?? session('errors', new \Illuminate\Support\ViewErrorBag());
                                             'refunded' => 'status-refunded',
                                             default => 'status-pending',
                                         };
-                                        $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $order->total_price, 2);
+                                        $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (($isBuyer && $order->payment) ? (float) $order->payment->amount : (float) $order->total_price), 2);
                                         $dateDisplay = $order->created_at ? $order->created_at->format('d M Y') : '';
                                     ?>
                                         <tr>

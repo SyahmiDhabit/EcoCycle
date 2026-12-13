@@ -68,7 +68,7 @@
                                 <div class="admin-notif-body">
                                     <div class="admin-notif-title"><?= e($notif->title) ?></div>
                                     <div class="admin-notif-msg"><?= e($notif->message) ?></div>
-                                    <div class="admin-notif-time"><?= $notif->created_at ? e($notif->created_at->diffForHumans()) : 'Just now' ?></div>
+                                    <div class="admin-notif-time"><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($notif->created_at)) ?></div>
                                 </div>
                             </a>
                         <?php } ?>

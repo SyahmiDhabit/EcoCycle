@@ -305,7 +305,7 @@
                                     "<?= e($rev->comment) ?>"
                                 </p>
                                 <div style="font-size:11.5px;color:var(--text-muted);">
-                                    Item: <strong><?= e($rev->listing?->title ?: 'Material') ?></strong> &middot; <?= $rev->created_at ? $rev->created_at->format('d M Y') : '' ?>
+                                    Item: <strong><?= e($rev->listing?->title ?: 'Material') ?></strong> &middot; <?= $rev->created_at ? e(\App\Services\MalaysiaTimeFormatter::date($rev->created_at)) : '' ?>
                                 </div>
                             </div>
                         <?php endforeach; ?>

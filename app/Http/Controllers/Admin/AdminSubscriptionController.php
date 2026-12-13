@@ -9,6 +9,7 @@ use App\Models\Payment;
 use App\Models\SubscriptionPayment;
 use App\Models\SubscriptionPlan;
 use App\Services\InvoicePdfGenerator;
+use App\Services\MalaysiaTimeFormatter;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -40,16 +41,16 @@ class AdminSubscriptionController extends Controller
             $payments->where('status', $filters['status']);
         }
         if (! empty($filters['from'])) {
-            $payments->where('paid_at', '>=', CarbonImmutable::parse($filters['from'], 'Asia/Kuala_Lumpur')->startOfDay()->utc());
+            $payments->where('paid_at', '>=', CarbonImmutable::parse($filters['from'], MalaysiaTimeFormatter::TIMEZONE)->startOfDay());
         }
         if (! empty($filters['to'])) {
-            $payments->where('paid_at', '<', CarbonImmutable::parse($filters['to'], 'Asia/Kuala_Lumpur')->addDay()->startOfDay()->utc());
+            $payments->where('paid_at', '<', CarbonImmutable::parse($filters['to'], MalaysiaTimeFormatter::TIMEZONE)->addDay()->startOfDay());
         }
 
-        $monthStart = CarbonImmutable::now('Asia/Kuala_Lumpur')->startOfMonth()->utc();
-        $monthEnd = CarbonImmutable::now('Asia/Kuala_Lumpur')->startOfMonth()->addMonth()->utc();
+        $monthStart = CarbonImmutable::now(MalaysiaTimeFormatter::TIMEZONE)->startOfMonth();
+        $monthEnd = $monthStart->addMonth();
         $paid = SubscriptionPayment::query()->where('status', 'paid');
-        $now = now('UTC');
+        $now = now();
 
         return view('admin.subscriptions.index', [
             'filters' => $filters,

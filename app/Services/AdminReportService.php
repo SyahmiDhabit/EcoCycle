@@ -20,14 +20,17 @@ class AdminReportService
      */
     public function dateRange(array $filters): array
     {
-        $today = CarbonImmutable::today();
+        $today = CarbonImmutable::today(MalaysiaTimeFormatter::TIMEZONE);
 
         return match ($filters['period']) {
             'day' => [$today, $today],
             'week' => [$today->startOfWeek(), $today],
             'quarter' => [$today->subMonthsNoOverflow(3), $today],
             'year' => [$today->startOfYear(), $today],
-            'custom' => [CarbonImmutable::parse($filters['from']), CarbonImmutable::parse($filters['to'])],
+            'custom' => [
+                CarbonImmutable::parse($filters['from'], MalaysiaTimeFormatter::TIMEZONE),
+                CarbonImmutable::parse($filters['to'], MalaysiaTimeFormatter::TIMEZONE),
+            ],
             default => [$today->startOfMonth(), $today],
         };
     }
@@ -45,7 +48,7 @@ class AdminReportService
         $items = Item::query()->when($businessId, fn (Builder $query): Builder => $query->where('business_id', $businessId))
             ->where('created_at', '>=', $start)->where('created_at', '<', $until);
         $waste = WasteRecord::query()->when($businessId, fn (Builder $query): Builder => $query->where('business_id', $businessId))
-            ->where('recorded_at', '>=', $start)->where('recorded_at', '<', $until);
+            ->where('recorded_at', '>=', $start->toDateString())->where('recorded_at', '<', $until->toDateString());
 
         $orders = $this->scopeOrders(MaterialExchange::query(), $filters);
         $periodOrders = (clone $orders)->where('created_at', '>=', $start)->where('created_at', '<', $until);
@@ -57,9 +60,9 @@ class AdminReportService
 
         $days = $start->diffInDays($end);
         [$interval, $format] = match (true) {
-            $filters['period'] === 'day' => ['hour', 'H:i'],
-            $days <= 45 => ['day', 'j M Y'],
-            $days <= 120 => ['week', 'j M Y'],
+            $filters['period'] === 'day' => ['hour', 'h:i:s A'],
+            $days <= 45 => ['day', 'd/m/Y'],
+            $days <= 120 => ['week', 'd/m/Y'],
             $days <= 730 => ['month', 'M Y'],
             default => ['year', 'Y'],
         };
@@ -176,7 +179,7 @@ class AdminReportService
      */
     public function marketplaceSummary(): array
     {
-        $now = CarbonImmutable::now();
+        $now = CarbonImmutable::now(MalaysiaTimeFormatter::TIMEZONE);
         $months = [];
         for ($month = $now->startOfMonth()->subMonths(5); $month <= $now; $month = $month->addMonth()) {
             $months[$month->format('M Y')] = ['amount' => 0, 'orders' => 0];

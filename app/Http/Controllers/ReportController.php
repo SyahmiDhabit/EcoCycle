@@ -7,6 +7,7 @@ use App\Models\MarketplaceReview;
 use App\Models\MaterialExchange;
 use App\Models\User;
 use App\Models\WasteRecord;
+use App\Services\MalaysiaTimeFormatter;
 use App\Services\ReportPayments;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
@@ -34,20 +35,24 @@ class ReportController extends Controller
         ]);
         $validator->after(function ($validator) use ($request): void {
             if ($request->query('period') === 'custom' && $validator->errors()->isEmpty()
-                && CarbonImmutable::parse($request->query('from'))->diffInDays(CarbonImmutable::parse($request->query('to'))) > 3660) {
+                && CarbonImmutable::parse($request->query('from'), MalaysiaTimeFormatter::TIMEZONE)
+                    ->diffInDays(CarbonImmutable::parse($request->query('to'), MalaysiaTimeFormatter::TIMEZONE)) > 3660) {
                 $validator->errors()->add('to', 'Choose a date range of at most 10 years.');
             }
         });
         $filters = $validator->fails() ? [] : $validator->validated();
         $period = $filters['period'] ?? 'week';
         $role = $filters['role'] ?? 'all';
-        $today = CarbonImmutable::today();
+        $today = CarbonImmutable::today(MalaysiaTimeFormatter::TIMEZONE);
         [$start, $end] = match ($period) {
             'day' => [$today, $today],
             'month' => [$today->startOfMonth(), $today],
             'quarter' => [$today->subMonthsNoOverflow(3), $today],
             'year' => [$today->startOfYear(), $today],
-            'custom' => [CarbonImmutable::parse($filters['from']), CarbonImmutable::parse($filters['to'])],
+            'custom' => [
+                CarbonImmutable::parse($filters['from'], MalaysiaTimeFormatter::TIMEZONE),
+                CarbonImmutable::parse($filters['to'], MalaysiaTimeFormatter::TIMEZONE),
+            ],
             default => [$today->startOfWeek(), $today],
         };
         $until = $end->addDay();
@@ -63,9 +68,9 @@ class ReportController extends Controller
         $paidPurchases = $paidOrders->where('requester_business_id', $business->id);
         $days = $start->diffInDays($end);
         [$trendInterval, $trendFormat] = match (true) {
-            $period === 'day' => ['hour', 'H:i'],
-            $days <= 45 => ['day', 'j M Y'],
-            $days <= 120 => ['week', 'j M Y'],
+            $period === 'day' => ['hour', 'h:i:s A'],
+            $days <= 45 => ['day', 'd/m/Y'],
+            $days <= 120 => ['week', 'd/m/Y'],
             $days <= 730 => ['month', 'M Y'],
             default => ['year', 'Y'],
         };
@@ -104,8 +109,8 @@ class ReportController extends Controller
             $ledger->where('requester_business_id', $business->id);
         }
         $recentTransactions = $ledger->with(['listing', 'provider', 'requester', 'payment'])->latest()->orderByDesc('id')->get();
-        $wasteRecords = WasteRecord::where('business_id', $business->id)->where('recorded_at', '>=', $start)
-            ->where('recorded_at', '<', $until)->latest('recorded_at')->orderByDesc('id')->get();
+        $wasteRecords = WasteRecord::where('business_id', $business->id)->where('recorded_at', '>=', $start->toDateString())
+            ->where('recorded_at', '<', $until->toDateString())->latest('recorded_at')->orderByDesc('id')->get();
         $facilityPayments = $wasteRecords->sum(fn (WasteRecord $record): int => ReportPayments::minorUnits((string) ($record->facility_payment_rm ?? '0')));
 
         return view('business.reports.index', [

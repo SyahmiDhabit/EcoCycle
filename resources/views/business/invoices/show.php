@@ -31,7 +31,10 @@ if ($pickupAddress === '') {
 
 $statusLabel = $invoice->statusLabel();
 $qtyFormatted = $invoice->formattedQuantity();
-$dateFormatted = $invoice->issued_at ? $invoice->issued_at->format('d M Y, h:i A') : date('d M Y');
+$purchaseDate = $invoice->payment?->paid_at ?? $invoice->issued_at;
+$dateFormatted = $purchaseDate
+    ? \App\Services\MalaysiaTimeFormatter::dateTime($purchaseDate)
+    : \App\Services\MalaysiaTimeFormatter::date(now(\App\Services\MalaysiaTimeFormatter::TIMEZONE));
 $unitPriceFormatted = $invoice->formattedUnitPrice();
 $totalFormatted = $invoice->formattedTotal();
 $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?->referenceDisplay() ?: ($invoice->exchange?->payment_reference ?: 'N/A'))));

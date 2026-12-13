@@ -10,6 +10,7 @@ use App\Models\MarketplacePublication;
 use App\Models\SubscriptionPlan;
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use DateTimeInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -25,13 +26,13 @@ class SubscriptionService
         DB::table('business_subscriptions')->insertOrIgnore([
             'business_id' => $business->id,
             'plan_code' => 'free',
-            'started_at' => now('UTC'),
+            'started_at' => now(),
             'expires_at' => null,
             'cycle_starts_at' => $start,
             'cycle_ends_at' => $end,
             'used_postings' => 0,
-            'created_at' => now('UTC'),
-            'updated_at' => now('UTC'),
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
     }
 
@@ -84,22 +85,23 @@ class SubscriptionService
                 'business_id' => $business->id,
                 'item_id' => $item->id,
                 'original_item_id' => $item->id,
-                'published_at' => now('UTC'),
+                'published_at' => now(),
                 'grandfathered' => false,
             ]);
             $subscription->increment('used_postings');
         });
     }
 
-    public function activatePaidPlan(User $business, SubscriptionPlan $plan): BusinessSubscription
+    public function activatePaidPlan(User $business, SubscriptionPlan $plan, ?DateTimeInterface $activatedAt = null): BusinessSubscription
     {
         if ($plan->code === 'free' || $business->account_status !== 'approved') {
             throw new \InvalidArgumentException('Only approved businesses can activate a paid plan.');
         }
 
-        return DB::transaction(function () use ($business, $plan): BusinessSubscription {
+        return DB::transaction(function () use ($business, $plan, $activatedAt): BusinessSubscription {
             $subscription = $this->lockedCurrent($business);
-            $now = CarbonImmutable::now('UTC');
+            $now = CarbonImmutable::instance($activatedAt ?? CarbonImmutable::now(MalaysiaTimeFormatter::TIMEZONE))
+                ->setTimezone(MalaysiaTimeFormatter::TIMEZONE);
 
             if ($subscription->plan_code === $plan->code && $subscription->expires_at?->isFuture()) {
                 $subscription->expires_at = CarbonImmutable::instance($subscription->expires_at)->addMonthNoOverflow();
@@ -121,7 +123,7 @@ class SubscriptionService
     {
         $this->ensureFreePlan($business);
         $subscription = BusinessSubscription::query()->with('plan')->where('business_id', $business->id)->lockForUpdate()->firstOrFail();
-        $now = CarbonImmutable::now('UTC');
+        $now = CarbonImmutable::now(MalaysiaTimeFormatter::TIMEZONE);
 
         if ($subscription->plan_code !== 'free' && $subscription->expires_at !== null && $subscription->expires_at->lte($now)) {
             [$start, $end] = $this->freeCycle();
@@ -163,9 +165,9 @@ class SubscriptionService
     /** @return array{CarbonImmutable, CarbonImmutable} */
     private function freeCycle(): array
     {
-        $start = CarbonImmutable::now('Asia/Kuala_Lumpur')->startOfMonth();
+        $start = CarbonImmutable::now(MalaysiaTimeFormatter::TIMEZONE)->startOfMonth();
 
-        return [$start->utc(), $start->addMonth()->utc()];
+        return [$start, $start->addMonth()];
     }
 
     private function countPublications(int $businessId, CarbonImmutable $start, CarbonImmutable $end): int

@@ -6,7 +6,7 @@
 $activeNav = 'subscription';
 $limit = $subscription->plan->monthly_post_limit;
 $remaining = $limit === null ? null : max(0, $limit - $subscription->used_postings);
-$inMalaysia = static fn ($date): string => $date?->setTimezone('Asia/Kuala_Lumpur')->format('d M Y, g:i A') ?? '—';
+$inMalaysia = static fn ($date): string => \App\Services\MalaysiaTimeFormatter::dateTime($date);
 ?>
 <!doctype html>
 <html lang="<?= e(app()->getLocale()) ?>">

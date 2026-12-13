@@ -80,7 +80,7 @@
                     </div>
                     <strong><span class="admin-review-star" aria-hidden="true">★</span> <?= (int) $review->rating ?> / 5</strong>
                 </header>
-                <p class="admin-muted"><?= e($review->item?->name ?? $review->exchange?->item_name ?? '') ?> · <?= e($review->created_at?->format('j M Y')) ?></p>
+                <p class="admin-muted"><?= e($review->item?->name ?? $review->exchange?->item_name ?? '') ?> · <?= e(\App\Services\MalaysiaTimeFormatter::date($review->created_at)) ?></p>
                 <?php if (trim((string) $review->comment) !== '') { ?>
                     <p class="admin-review-feedback"><?= e($review->comment) ?></p>
                     <?php $feedbackErrors = $errors->getBag('feedback_'.$review->id); ?>

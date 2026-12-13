@@ -160,7 +160,7 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                                         <tr><th>Delivery Status</th><td><strong><?= e($exchange->deliveryStatusLabel()) ?></strong></td></tr>
                                         <tr><th>Fulfillment Method</th><td><?= e(ucfirst($exchange->fulfillment_method ?: 'collection')) ?></td></tr>
                                         <tr><th>Collection / Delivery Address</th><td><?= e($pickupAddress) ?></td></tr>
-                                        <tr><th>Order Date</th><td><?= $exchange->created_at ? $exchange->created_at->format('d M Y, h:i A') : 'N/A' ?></td></tr>
+                                        <tr><th>Order Date</th><td><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($exchange->created_at)) ?></td></tr>
                                     </tbody>
                                 </table>
                             </div>
@@ -277,7 +277,7 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                                             <?= e($exchange->review->comment) ?>
                                         </p>
                                         <div style="margin-top:8px;font-size:11.5px;color:#64748b;">
-                                            Submitted on <?= $exchange->review->created_at?->format('d M Y') ?>
+                                            Submitted on <?= e(\App\Services\MalaysiaTimeFormatter::date($exchange->review->created_at)) ?>
                                         </div>
                                     <?php else: ?>
                                         <form method="POST" action="<?= route('business.orders.review', $exchange) ?>">
@@ -326,7 +326,7 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                                                     </div>
                                                 <?php endif; ?>
                                                 <div style="font-size:11px;color:#64748b;margin-top:3px;">
-                                                    <?= $event->created_at ? $event->created_at->format('d M Y, h:i A') : '' ?>
+                                                    <?= e(\App\Services\MalaysiaTimeFormatter::dateTime($event->created_at)) ?>
                                                     <?php if ($event->updatedBy): ?>
                                                         &middot; Updated by <?= e($event->updatedBy->business_name ?: $event->updatedBy->name) ?>
                                                     <?php endif; ?>

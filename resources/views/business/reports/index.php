@@ -230,7 +230,7 @@
                     <div class="report-print-heading">EcoCycle · <?= e($business->business_name ?: $business->name) ?></div>
                     <h1>Business Analytics</h1>
                     <p>Inventory, marketplace performance, and waste recovery for your business.</p>
-                    <p class="report-period-range">Reporting period: <?= e($start->format('d M Y')) ?> – <?= e($end->format('d M Y')) ?></p>
+                    <p class="report-period-range">Reporting period: <?= e(\App\Services\MalaysiaTimeFormatter::date($start)) ?> – <?= e(\App\Services\MalaysiaTimeFormatter::date($end)) ?></p>
                 </div>
                 <button type="button" class="btn-search btn-print-report" onclick="window.print()">Print / Save as PDF</button>
             </header>
@@ -238,7 +238,7 @@
             <section class="report-section-card report-filters-panel" aria-labelledby="business-report-filters">
                 <div class="report-section-heading">
                     <h2 id="business-report-filters">Report filters</h2>
-                    <span class="report-filter-range"><?= e($start->format('j M Y')) ?> - <?= e($end->format('j M Y')) ?></span>
+                    <span class="report-filter-range"><?= e(\App\Services\MalaysiaTimeFormatter::date($start)) ?> - <?= e(\App\Services\MalaysiaTimeFormatter::date($end)) ?></span>
                 </div>
             <form class="report-filters" method="get">
                 <label>Period
@@ -436,14 +436,14 @@
                                 $partnerName = $counterparty?->business_name ?: ($isSeller ? $tx->buyer_business_name : $tx->seller_business_name);
                             ?>
                             <tr data-order-id="<?= (int) $tx->id ?>">
-                                <th scope="row"><?= e($tx->resolvedOrderReference()) ?><small><?= e($tx->created_at?->format('j M Y H:i')) ?></small></th>
+                                <th scope="row"><?= e($tx->resolvedOrderReference()) ?><small><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($tx->created_at)) ?></small></th>
                                 <td><?= e($tx->item_name ?: $tx->listing?->name ?: 'Unavailable material') ?><small><?= e($tx->quantity) ?> <?= e($tx->unit) ?></small></td>
                                 <td><?= $isBoth ? 'Buyer &amp; seller' : ($isSeller ? 'Seller' : 'Buyer') ?></td>
                                 <td><?= e($partnerName ?: $counterparty?->name ?: 'Unavailable company') ?></td>
                                 <td><?= e($currency ?: 'Currency not recorded') ?> <?= e($tx->total_price) ?><small>Order value, not a payment total</small></td>
                                 <td><?php if ($payment): ?><?= e(strtoupper(trim((string) $payment->currency))) ?> <?= e($payment->amount) ?><?php else: ?><span class="report-not-paid">No verified paid amount</span><?php endif; ?></td>
                                 <td><span class="report-status"><?= e($tx->paymentStatusLabel()) ?></span><?php if ($tx->payment): ?><small>Payment record: <?= e($tx->payment->statusLabel()) ?></small><?php endif; ?></td>
-                                <td><?= e($payment?->paid_at?->format('j M Y H:i') ?: 'Not recorded') ?></td>
+                                <td><?= e($payment?->paid_at ? \App\Services\MalaysiaTimeFormatter::dateTime($payment->paid_at) : 'Not recorded') ?></td>
                             </tr>
                         <?php endforeach; ?></tbody>
                     </table>

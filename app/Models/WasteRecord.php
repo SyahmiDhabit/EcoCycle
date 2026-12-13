@@ -76,7 +76,7 @@ class WasteRecord extends Model
             $history[] = [
                 'status' => $record->status,
                 'payment' => $record->facility_payment_rm,
-                'at' => now()->toDateTimeString(),
+                'at' => now(\App\Services\MalaysiaTimeFormatter::TIMEZONE)->toIso8601String(),
             ];
             $record->tracking_history = $history;
         });

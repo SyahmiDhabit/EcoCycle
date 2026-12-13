@@ -8,6 +8,7 @@ use App\Models\MaterialExchange;
 use App\Models\Payment;
 use App\Models\User;
 use App\Services\AdminReportService;
+use App\Services\MalaysiaTimeFormatter;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -32,8 +33,8 @@ class AdminReportController extends Controller
                 return;
             }
 
-            $from = CarbonImmutable::parse($request->query('from'));
-            $to = CarbonImmutable::parse($request->query('to'));
+            $from = CarbonImmutable::parse($request->query('from'), MalaysiaTimeFormatter::TIMEZONE);
+            $to = CarbonImmutable::parse($request->query('to'), MalaysiaTimeFormatter::TIMEZONE);
             if ($from->diffInDays($to) > 3660) {
                 $validator->errors()->add('to', 'Choose a date range of at most 10 years.');
             }

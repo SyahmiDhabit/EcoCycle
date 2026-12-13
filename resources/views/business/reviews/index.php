@@ -193,7 +193,7 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
                                 <div>
                                     <strong style="font-size:15px;color:#143825;display:block;"><?= e($itemTitle) ?></strong>
                                     <span style="font-size:12.5px;color:#475569;">
-                                        Seller: <strong><?= e($sellerName) ?></strong> &middot; Quantity: <?= e($qtyFormatted) ?> &middot; Purchase Date: <?= $order->created_at?->format('d M Y') ?>
+                                        Seller: <strong><?= e($sellerName) ?></strong> &middot; Quantity: <?= e($qtyFormatted) ?> &middot; Purchase Date: <?= e(\App\Services\MalaysiaTimeFormatter::date($order->created_at)) ?>
                                     </span>
                                 </div>
                                 <span style="padding:3px 9px;background:#dcfce7;border:1px solid #86efac;color:#15803d;font-size:11px;font-weight:700;">
@@ -240,7 +240,7 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
                         $itemTitle = $rev->exchange?->item_name ?: ($rev->listing?->name ?: 'Material');
                         $sellerName = $rev->exchange?->seller_business_name ?: ($rev->seller?->business_name ?: 'Seller Business');
                         $buyerName = $business->business_name ?: $business->name;
-                        $purchaseDate = $rev->exchange?->created_at?->format('d M Y') ?: 'N/A';
+                        $purchaseDate = $rev->exchange?->created_at ? \App\Services\MalaysiaTimeFormatter::date($rev->exchange->created_at) : 'N/A';
                         $stars = str_repeat('★', (int) $rev->rating).str_repeat('☆', max(0, 5 - (int) $rev->rating));
                     ?>
                         <div class="rev-card">
@@ -253,7 +253,7 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
                                 </div>
                                 <div style="text-align:right;">
                                     <span class="rev-stars"><?= $stars ?></span>
-                                    <span style="display:block;font-size:11.5px;color:#64748b;"><?= (int) $rev->rating ?>/5 &middot; Reviewed <?= $rev->created_at?->format('d M Y') ?></span>
+                                    <span style="display:block;font-size:11.5px;color:#64748b;"><?= (int) $rev->rating ?>/5 &middot; Reviewed <?= e(\App\Services\MalaysiaTimeFormatter::date($rev->created_at)) ?></span>
                                 </div>
                             </div>
                             <p style="margin:0;font-size:13px;color:#0f172a;line-height:1.55;"><?= e($rev->comment) ?></p>
@@ -273,7 +273,7 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
                         $buyerName = $rev->exchange?->buyer_business_name ?: ($rev->reviewer?->business_name ?: 'Buyer Business');
                         $buyerImage = $rev->reviewer?->profile_image_url;
                         $sellerName = $business->business_name ?: $business->name;
-                        $purchaseDate = $rev->exchange?->created_at?->format('d M Y') ?: 'N/A';
+                        $purchaseDate = $rev->exchange?->created_at ? \App\Services\MalaysiaTimeFormatter::date($rev->exchange->created_at) : 'N/A';
                         $stars = str_repeat('★', (int) $rev->rating).str_repeat('☆', max(0, 5 - (int) $rev->rating));
                     ?>
                         <div class="rev-card">
@@ -295,7 +295,7 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
                                 </div>
                                 <div style="text-align:right;">
                                     <span class="rev-stars"><?= $stars ?></span>
-                                    <span style="display:block;font-size:11.5px;color:#64748b;"><?= (int) $rev->rating ?>/5 &middot; Reviewed <?= $rev->created_at?->format('d M Y') ?></span>
+                                    <span style="display:block;font-size:11.5px;color:#64748b;"><?= (int) $rev->rating ?>/5 &middot; Reviewed <?= e(\App\Services\MalaysiaTimeFormatter::date($rev->created_at)) ?></span>
                                 </div>
                             </div>
                             <p style="margin:0;font-size:13px;color:#0f172a;line-height:1.55;"><?= e($rev->comment) ?></p>

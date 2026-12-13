@@ -204,7 +204,7 @@ class WastageMonitoringController extends Controller
                     'unit' => $lockedItem->unit,
                     'status' => 'in_storage',
                     'is_diverted' => false,
-                    'recorded_at' => now()->toDateString(),
+                    'recorded_at' => now(\App\Services\MalaysiaTimeFormatter::TIMEZONE)->toDateString(),
                 ]);
             });
 
@@ -227,7 +227,7 @@ class WastageMonitoringController extends Controller
             'facility_location' => $facilityLocation,
             'is_diverted' => true,
             'notes' => 'Imported from internal inventory scrap tracker.',
-            'recorded_at' => now()->toDateString(),
+            'recorded_at' => now(\App\Services\MalaysiaTimeFormatter::TIMEZONE)->toDateString(),
         ]);
 
         BusinessNotification::send(

@@ -8,6 +8,7 @@ use App\Models\MaterialExchange;
 use App\Models\Payment;
 use App\Models\User;
 use App\Services\StripePaymentService;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -145,6 +146,7 @@ class StripePaymentAndInvoiceTest extends TestCase
         $webhookPayload = json_encode([
             'id' => 'evt_test_paid_001',
             'type' => 'checkout.session.completed',
+            'created' => CarbonImmutable::parse('2026-12-31T16:05:06Z')->timestamp,
             'data' => [
                 'object' => [
                     'id' => 'cs_test_a1b2c3d4e5',
@@ -190,6 +192,9 @@ class StripePaymentAndInvoiceTest extends TestCase
         $this->assertSame('confirmed', $exchange->status);
         $this->assertSame('confirmed', $exchange->delivery_status);
         $this->assertSame('paid', $payment->status);
+        $expectedPaidAt = CarbonImmutable::parse('2027-01-01 00:05:06', 'Asia/Kuala_Lumpur');
+        $this->assertTrue($payment->paid_at->equalTo($expectedPaidAt));
+        $this->assertTrue($exchange->paid_at->equalTo($expectedPaidAt));
         $this->assertEquals(3.0, (float) $payment->platform_fee_rate);
         $this->assertEquals(4.50, (float) $payment->platform_fee_amount);
         $this->assertNotNull($payment->paid_at);

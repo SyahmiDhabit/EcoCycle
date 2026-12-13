@@ -263,6 +263,7 @@ class BusinessSubscriptionTest extends TestCase
 
         $event = [
             'id' => 'evt_subscription_1', 'type' => 'checkout.session.completed',
+            'created' => CarbonImmutable::parse('2026-12-31T16:05:06Z')->timestamp,
             'data' => ['object' => [
                 'id' => 'cs_test_subscription_1', 'payment_status' => 'paid', 'currency' => 'myr',
                 'amount_total' => 2900, 'payment_intent' => 'pi_subscription_1',
@@ -282,6 +283,9 @@ class BusinessSubscriptionTest extends TestCase
         $this->assertSame('plus', app(SubscriptionService::class)->current($business)->plan_code);
         $this->assertSame(1, app(SubscriptionService::class)->current($business)->used_postings);
         $this->assertSame('paid', $payment->fresh()->status);
+        $expectedPaidAt = CarbonImmutable::createFromTimestampUTC($event['created'])->setTimezone('Asia/Kuala_Lumpur');
+        $this->assertTrue($payment->fresh()->paid_at->equalTo($expectedPaidAt));
+        $this->assertTrue(app(SubscriptionService::class)->current($business)->started_at->equalTo($expectedPaidAt));
         $firstExpiry = $payment->fresh()->billing_ends_at;
         $this->postJson(route('webhooks.stripe'), $event, ['Stripe-Signature' => $signature])->assertOk();
         $this->assertSame(1, SubscriptionPayment::where('status', 'paid')->count());

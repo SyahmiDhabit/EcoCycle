@@ -350,8 +350,8 @@ class BusinessFullSuiteTest extends TestCase
         $this->actingAs($business)->get('/business/reports')
             ->assertOk()
             ->assertViewHas('totalSalesRevenue', 125.0)
-            ->assertViewHas('salesTrend', fn (array $trend): bool => $trend['25 Nov 2026'] === 125.0 && $trend['24 Nov 2026'] === 0.0)
-            ->assertViewHas('purchaseTrend', fn (array $trend): bool => $trend['25 Nov 2026'] === 0.0 && $trend['24 Nov 2026'] === 0.0)
+            ->assertViewHas('salesTrend', fn (array $trend): bool => $trend['25/11/2026'] === 125.0 && $trend['24/11/2026'] === 0.0)
+            ->assertViewHas('purchaseTrend', fn (array $trend): bool => $trend['25/11/2026'] === 0.0 && $trend['24/11/2026'] === 0.0)
             ->assertSee('Sales and purchases over time')
             ->assertSee('Total Purchases')
             ->assertSee('Waste Facility Payments')
@@ -381,7 +381,7 @@ class BusinessFullSuiteTest extends TestCase
         $this->get('/business/reports?period=day')
             ->assertOk()
             ->assertViewHas('trendInterval', 'hour')
-            ->assertViewHas('salesTrend', fn (array $trend): bool => $trend['00:00'] === 125.0 && count($trend) === 24);
+            ->assertViewHas('salesTrend', fn (array $trend): bool => $trend['12:00:00 AM'] === 125.0 && count($trend) === 24);
 
         foreach (['month' => '2026-11-01', 'quarter' => '2026-08-25', 'year' => '2026-01-01'] as $period => $start) {
             $this->get(route('business.reports', ['period' => $period]))->assertOk()

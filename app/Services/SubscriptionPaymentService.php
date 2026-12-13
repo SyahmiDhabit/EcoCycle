@@ -102,7 +102,8 @@ class SubscriptionPaymentService
         $payment->update([
             'stripe_checkout_session_id' => $sessionId,
             'checkout_url' => $checkoutUrl,
-            'checkout_expires_at' => CarbonImmutable::createFromTimestampUTC((int) $response->json('expires_at', time() + 1800)),
+            'checkout_expires_at' => CarbonImmutable::createFromTimestampUTC((int) $response->json('expires_at', time() + 1800))
+                ->setTimezone(MalaysiaTimeFormatter::TIMEZONE),
         ]);
 
         return ['payment' => $payment, 'checkout_url' => $checkoutUrl];
@@ -150,7 +151,9 @@ class SubscriptionPaymentService
         $eventId = trim((string) ($event['id'] ?? '')) ?: null;
 
         if (in_array($type, ['checkout.session.completed', 'checkout.session.async_payment_succeeded'], true)) {
-            return $this->completePaidSession($session, $eventId) ? 'subscription_paid' : 'subscription_awaiting_payment';
+            $eventCreatedAt = isset($event['created']) && is_numeric($event['created']) ? (int) $event['created'] : null;
+
+            return $this->completePaidSession($session, $eventId, $eventCreatedAt) ? 'subscription_paid' : 'subscription_awaiting_payment';
         }
 
         if (in_array($type, ['checkout.session.async_payment_failed', 'checkout.session.expired'], true)) {
@@ -164,7 +167,7 @@ class SubscriptionPaymentService
     }
 
     /** @param array<string, mixed> $session */
-    private function completePaidSession(array $session, ?string $eventId): bool
+    private function completePaidSession(array $session, ?string $eventId, ?int $eventCreatedAt = null): bool
     {
         if (($session['payment_status'] ?? null) !== 'paid' || strtolower((string) ($session['currency'] ?? '')) !== 'myr') {
             return false;
@@ -174,7 +177,11 @@ class SubscriptionPaymentService
         $metadata = (array) ($session['metadata'] ?? []);
         $paymentId = (int) ($metadata['subscription_payment_id'] ?? 0);
 
-        return DB::transaction(function () use ($session, $sessionId, $paymentId, $eventId): bool {
+        $paidAt = $eventCreatedAt === null
+            ? now()
+            : CarbonImmutable::createFromTimestampUTC($eventCreatedAt)->setTimezone(MalaysiaTimeFormatter::TIMEZONE);
+
+        return DB::transaction(function () use ($session, $sessionId, $paymentId, $eventId, $paidAt): bool {
             $payment = SubscriptionPayment::query()->whereKey($paymentId)->lockForUpdate()->first();
             if (! $payment || $payment->stripe_checkout_session_id !== $sessionId
                 || (int) ($session['amount_total'] ?? -1) !== (int) round((float) $payment->amount * 100)
@@ -210,11 +217,11 @@ class SubscriptionPaymentService
             }
             $previousExpiry = $before->expires_at;
             $isRenewal = $before->plan_code === $plan->code && $previousExpiry?->isFuture();
-            $active = $this->subscriptions->activatePaidPlan($business, $plan);
+            $active = $this->subscriptions->activatePaidPlan($business, $plan, $paidAt);
             $payment->update([
                 'status' => 'paid',
-                'paid_at' => now('UTC'),
-                'receipt_number' => sprintf('ECS-%s-%06d', now('UTC')->format('Y'), $payment->id),
+                'paid_at' => $paidAt,
+                'receipt_number' => sprintf('ECS-%s-%06d', $paidAt->format('Y'), $payment->id),
                 'billing_starts_at' => $isRenewal ? $previousExpiry : $active->started_at,
                 'billing_ends_at' => $active->expires_at,
                 'stripe_payment_intent_id' => is_string($session['payment_intent'] ?? null) ? $session['payment_intent'] : null,

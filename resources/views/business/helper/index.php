@@ -679,6 +679,316 @@ $hasSelected = $selectedItem !== null && is_array($initialAnalysis);
             line-height: 1.5;
         }
         #helper-generate-waste-report:disabled { opacity: .55; cursor: not-allowed; }
+
+        body.business-dashboard-page .helper-workspace {
+            padding-top: 30px;
+            padding-bottom: 48px;
+        }
+        body.business-dashboard-page .helper-workspace .page-header {
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #dbe5d8;
+        }
+        body.business-dashboard-page .helper-workspace .page-header h1 {
+            margin-bottom: 6px;
+            color: #18583C;
+            font-size: clamp(28px, 3vw, 38px);
+            letter-spacing: -.04em;
+        }
+        body.business-dashboard-page .helper-workspace .page-header p {
+            max-width: 900px;
+            margin: 0;
+            color: #756b60;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+        body.business-dashboard-page .helper-workspace > [role="status"] {
+            margin-bottom: 18px !important;
+            padding: 13px 17px !important;
+            border: 1px solid #cbdccf !important;
+            border-left: 4px solid #18583C !important;
+            border-radius: 12px !important;
+            background: #edf5ef !important;
+            color: #18583C !important;
+            box-shadow: 0 6px 18px rgba(31, 69, 39, .045);
+            line-height: 1.5;
+        }
+        body.business-dashboard-page .helper-workspace .helper-grid {
+            gap: 20px;
+            align-items: start;
+        }
+        body.business-dashboard-page .helper-workspace .helper-card {
+            border: 1px solid #dbe5d8;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 8px 22px rgba(31, 69, 39, .055);
+        }
+        body.business-dashboard-page .helper-workspace .helper-card-header {
+            min-height: 58px;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e4ebe1;
+            background: #f3f7f1;
+        }
+        body.business-dashboard-page .helper-workspace .helper-card-title {
+            color: #18583C;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -.015em;
+        }
+        body.business-dashboard-page .helper-workspace .item-select-bar {
+            padding: 14px 18px;
+            border-bottom: 1px solid #e4ebe1;
+            background: #fff;
+        }
+        body.business-dashboard-page .helper-workspace .item-select-bar label {
+            color: #382B23 !important;
+        }
+        body.business-dashboard-page .helper-workspace .item-select-bar select {
+            min-height: 42px;
+            border: 1px solid #d4dfd2;
+            border-radius: 9px !important;
+            background: #fff;
+            color: #382B23;
+        }
+        body.business-dashboard-page .helper-workspace .item-select-bar select:focus {
+            border-color: #C5A66B;
+            outline: 0;
+            box-shadow: 0 0 0 3px rgba(197, 166, 107, .18);
+        }
+        body.business-dashboard-page .helper-workspace .helper-welcome-box {
+            padding: 44px 24px;
+            background: #fff;
+        }
+        body.business-dashboard-page .helper-workspace .helper-welcome-box h3 {
+            color: #18583C;
+            font-size: 18px;
+        }
+        body.business-dashboard-page .helper-workspace .helper-welcome-box p {
+            color: #756b60;
+        }
+        body.business-dashboard-page .helper-workspace .selected-item-strip {
+            align-items: flex-start;
+            padding: 18px;
+            border-bottom: 1px solid #e4ebe1;
+            background: #fff;
+        }
+        body.business-dashboard-page .helper-workspace .selected-item-thumb {
+            border: 1px solid #dbe5d8;
+            border-radius: 11px !important;
+            background: #f4f7f1;
+        }
+        body.business-dashboard-page .helper-workspace .selected-item-details {
+            color: #756b60;
+        }
+        body.business-dashboard-page .helper-workspace .guidance-body {
+            gap: 12px;
+            padding: 18px;
+            background: #fff;
+        }
+        body.business-dashboard-page .helper-workspace .guidance-section {
+            padding: 15px 16px;
+            border: 1px solid #e3e9e0;
+            border-radius: 12px;
+            background: #fafbf8;
+        }
+        body.business-dashboard-page .helper-workspace .guidance-section-title {
+            color: #18583C;
+        }
+        body.business-dashboard-page .helper-workspace .guidance-list {
+            color: #51483f;
+        }
+        body.business-dashboard-page .helper-workspace .impact-card {
+            border: 0 !important;
+            border-radius: 10px !important;
+        }
+        body.business-dashboard-page .helper-workspace .impact-card.green {
+            background: #edf5ef;
+            color: #18583C;
+        }
+        body.business-dashboard-page .helper-workspace .impact-card.blue {
+            background: #f5f2e9;
+            color: #382B23;
+        }
+        body.business-dashboard-page .helper-workspace .risk-warning-card {
+            border-color: #e6d9b9;
+            border-left-color: #C5A66B;
+            border-radius: 11px;
+            background: #faf6eb;
+            color: #51483f;
+        }
+        body.business-dashboard-page .helper-workspace :is(.btn-directions, .btn-location-ref) {
+            min-height: 40px;
+            padding: 0 16px;
+            border: 1px solid #18583C;
+            border-radius: 999px !important;
+            background: #18583C;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        body.business-dashboard-page .helper-workspace :is(.btn-directions, .btn-location-ref):hover {
+            border-color: #382B23;
+            background: #382B23;
+            color: #fff;
+        }
+        body.business-dashboard-page .helper-workspace :is(.btn-directions, .btn-location-ref):disabled {
+            border-color: #9ba99d;
+            background: #9ba99d;
+            color: #fff;
+            cursor: not-allowed;
+        }
+        body.business-dashboard-page .helper-workspace .gps-controls {
+            padding: 16px;
+            gap: 12px;
+            border-bottom: 1px solid #e4ebe1;
+            background: #fff;
+        }
+        body.business-dashboard-page .helper-workspace .reference-address-box {
+            padding: 14px;
+            border: 1px solid #dbe5d8;
+            border-radius: 11px !important;
+            background: #f7f9f5;
+        }
+        body.business-dashboard-page .helper-workspace .reference-address-icon {
+            color: #18583C;
+        }
+        body.business-dashboard-page .helper-workspace .reference-address-text {
+            color: #756b60;
+        }
+        body.business-dashboard-page .helper-workspace .map-mode-group {
+            gap: 4px;
+            padding: 4px;
+            border: 0;
+            border-radius: 999px;
+            background: #edf3e9;
+        }
+        body.business-dashboard-page .helper-workspace .map-mode-group .map-mode-btn {
+            min-height: 34px;
+            padding: 0 13px;
+            border-radius: 999px;
+            color: #51483f;
+        }
+        body.business-dashboard-page .helper-workspace .map-mode-group .map-mode-btn.active {
+            background: #18583C;
+            color: #fff;
+            box-shadow: none;
+        }
+        body.business-dashboard-page .helper-workspace .locator-notice {
+            padding: 10px 13px;
+            border-left: 3px solid #C5A66B;
+            border-radius: 10px;
+            background: #faf6eb;
+            color: #51483f;
+            line-height: 1.55;
+        }
+        body.business-dashboard-page .helper-workspace #ecocycle-gps-map {
+            border-bottom: 1px solid #e4ebe1;
+        }
+        body.business-dashboard-page .helper-workspace .facility-list {
+            gap: 10px;
+            padding: 14px;
+            background: #f7f9f5;
+        }
+        body.business-dashboard-page .helper-workspace .facility-card {
+            padding: 15px;
+            border: 1px solid #dfe7dc;
+            border-radius: 12px !important;
+            background: #fff;
+        }
+        body.business-dashboard-page .helper-workspace .facility-card:hover {
+            border-color: #C5A66B;
+            background: #fff;
+        }
+        body.business-dashboard-page .helper-workspace .facility-card.highlighted {
+            border-color: #18583C;
+            background: #f2f7f2;
+            box-shadow: inset 3px 0 0 #18583C;
+        }
+        body.business-dashboard-page .helper-workspace .facility-name {
+            color: #18583C;
+        }
+        body.business-dashboard-page .helper-workspace .distance-pill,
+        body.business-dashboard-page .helper-workspace .suitability-pill {
+            border-radius: 999px;
+        }
+        body.business-dashboard-page .helper-workspace .distance-pill {
+            border-color: #e2d7c0;
+            background: #f7f2e7;
+            color: #382B23;
+        }
+        body.business-dashboard-page .helper-workspace .suitability-pill.most-suitable,
+        body.business-dashboard-page .helper-workspace .suitability-pill.highly-suitable {
+            border: 1px solid #bfd8c6;
+            background: #e9f3eb;
+            color: #18583C;
+        }
+        body.business-dashboard-page .helper-workspace .suitability-pill.alternative {
+            border-color: #e2d7c0;
+            background: #f7f2e7;
+            color: #382B23;
+        }
+        body.business-dashboard-page .helper-workspace .suitability-reason-text {
+            border-left: 3px solid #C5A66B;
+            border-radius: 9px;
+            background: #faf6eb;
+            color: #51483f;
+        }
+        body.business-dashboard-page .helper-workspace .waste-report-preview {
+            overflow: hidden;
+            border: 1px solid #e2d7c0;
+            border-left: 4px solid #C5A66B;
+            border-radius: 12px;
+            background: #fff;
+        }
+        body.business-dashboard-page .helper-workspace .waste-report-preview-header {
+            background: #f7f2e7;
+        }
+        body.business-dashboard-page .helper-workspace .waste-report-preview-header h3 {
+            color: #18583C;
+        }
+        body.business-dashboard-page .helper-workspace .waste-report-preview-fields div {
+            border: 0;
+            border-radius: 8px;
+            background: #f3f6f0;
+        }
+        body.business-dashboard-page .helper-workspace .waste-report-preview-fields dt,
+        body.business-dashboard-page .helper-workspace .waste-report-facility-form label {
+            color: #18583C;
+        }
+        body.business-dashboard-page .helper-workspace .waste-report-facility-form select {
+            border: 1px solid #d4dfd2;
+            border-radius: 9px;
+        }
+        body.business-dashboard-page .helper-workspace :is(select, button, a):focus-visible,
+        body.business-dashboard-page .helper-workspace .waste-report-facility-form select:focus-visible {
+            outline: 2px solid #C5A66B;
+            outline-offset: 3px;
+        }
+        @media (max-width: 1080px) {
+            body.business-dashboard-page .helper-workspace .helper-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            body.business-dashboard-page .helper-workspace {
+                padding-top: 22px;
+            }
+            body.business-dashboard-page .helper-workspace .helper-card-header,
+            body.business-dashboard-page .helper-workspace .item-select-bar,
+            body.business-dashboard-page .helper-workspace .selected-item-strip,
+            body.business-dashboard-page .helper-workspace .guidance-body,
+            body.business-dashboard-page .helper-workspace .gps-controls {
+                padding-right: 14px;
+                padding-left: 14px;
+            }
+            body.business-dashboard-page .helper-workspace .item-select-bar select {
+                flex-basis: 100%;
+                min-width: 0;
+            }
+            body.business-dashboard-page .helper-workspace #ecocycle-gps-map {
+                height: 280px;
+            }
+        }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>

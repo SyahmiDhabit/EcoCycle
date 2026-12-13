@@ -179,7 +179,7 @@ class MarketplaceController extends Controller
                 'reviewer' => $review->reviewer?->business_name ?: 'EcoCycle business',
                 'rating' => $review->rating,
                 'comment' => $review->comment,
-                'date' => $review->created_at?->format('j M Y'),
+                'date' => $review->created_at ? \App\Services\MalaysiaTimeFormatter::date($review->created_at) : null,
             ]);
 
         return response()->json([

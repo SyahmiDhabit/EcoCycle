@@ -1,4 +1,4 @@
-<?php $formatDate = static fn ($date): string => $date?->setTimezone('Asia/Kuala_Lumpur')->format('d M Y, g:i A') ?? '—'; ?>
+<?php $formatDate = static fn ($date): string => \App\Services\MalaysiaTimeFormatter::dateTime($date); ?>
 <!doctype html>
 <html lang="<?= e(app()->getLocale()) ?>" data-theme-scope="admin">
 <head>

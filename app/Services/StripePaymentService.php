@@ -9,6 +9,7 @@ use App\Models\Item;
 use App\Models\MaterialExchange;
 use App\Models\Payment;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -305,14 +306,15 @@ class StripePaymentService
         $eventId = (string) ($event['id'] ?? '');
         $eventType = (string) ($event['type'] ?? '');
         $object = (array) ($event['data']['object'] ?? []);
+        $eventCreatedAt = isset($event['created']) && is_numeric($event['created']) ? (int) $event['created'] : null;
 
         if ($eventId !== '' && Payment::query()->where('stripe_event_id', $eventId)->exists()) {
             return ['handled' => true, 'status' => 'duplicate_event_ignored'];
         }
 
         return match ($eventType) {
-            'checkout.session.completed' => $this->handleCheckoutSessionCompleted($eventId, $object),
-            'checkout.session.async_payment_succeeded' => $this->handleCheckoutSessionPaid($eventId, $object),
+            'checkout.session.completed' => $this->handleCheckoutSessionCompleted($eventId, $object, $eventCreatedAt),
+            'checkout.session.async_payment_succeeded' => $this->handleCheckoutSessionPaid($eventId, $object, $eventCreatedAt),
             'checkout.session.async_payment_failed' => $this->handlePaymentFailure($eventId, $object),
             'checkout.session.expired' => $this->handleCheckoutSessionExpired($eventId, $object),
             'payment_intent.payment_failed' => $this->handlePaymentFailure($eventId, $object),
@@ -419,7 +421,7 @@ class StripePaymentService
      * @param  array<string, mixed>  $session
      * @return array{handled: bool, status: string, invoice_id?: int|null}
      */
-    private function handleCheckoutSessionCompleted(string $eventId, array $session): array
+    private function handleCheckoutSessionCompleted(string $eventId, array $session, ?int $eventCreatedAt = null): array
     {
         $stripePaymentStatus = strtolower((string) ($session['payment_status'] ?? ''));
 
@@ -427,14 +429,14 @@ class StripePaymentService
             return ['handled' => true, 'status' => 'awaiting_async_payment'];
         }
 
-        return $this->handleCheckoutSessionPaid($eventId, $session);
+        return $this->handleCheckoutSessionPaid($eventId, $session, $eventCreatedAt);
     }
 
     /**
      * @param  array<string, mixed>  $session
      * @return array{handled: bool, status: string, invoice_id?: int|null}
      */
-    private function handleCheckoutSessionPaid(string $eventId, array $session): array
+    private function handleCheckoutSessionPaid(string $eventId, array $session, ?int $eventCreatedAt = null): array
     {
         $sessionId = (string) ($session['id'] ?? '');
         $paymentIntentId = is_string($session['payment_intent'] ?? null) ? $session['payment_intent'] : null;
@@ -452,7 +454,8 @@ class StripePaymentService
             $exchangeId,
             $paymentId,
             $currency,
-            $amountTotalSen
+            $amountTotalSen,
+            $eventCreatedAt
         ): array {
             $payment = $this->resolvePaymentForUpdate($paymentId, $sessionId, $paymentIntentId, $exchangeId);
             $exchange = $this->resolveExchangeForUpdate($exchangeId, $payment?->material_exchange_id);
@@ -499,7 +502,9 @@ class StripePaymentService
                 return ['handled' => false, 'status' => 'amount_mismatch'];
             }
 
-            $paidAt = now();
+            $paidAt = $eventCreatedAt === null
+                ? now()
+                : CarbonImmutable::createFromTimestampUTC($eventCreatedAt)->setTimezone(MalaysiaTimeFormatter::TIMEZONE);
 
             if (! $payment) {
                 $payment = Payment::create([

@@ -24,9 +24,9 @@ class InvoicePdfGenerator
             ['Receipt number', $payment->receiptNumber()],
             ['Business', $payment->business?->business_name ?: 'Business'],
             ['Subscription plan', $payment->plan?->name ?: ucfirst($payment->plan_code)],
-            ['Payment date / time', $payment->paid_at?->setTimezone('Asia/Kuala_Lumpur')->format('d M Y, h:i A') ?? 'Not recorded'],
-            ['Subscription starts', $payment->billing_starts_at?->setTimezone('Asia/Kuala_Lumpur')->format('d M Y, h:i A') ?? 'Not recorded'],
-            ['Subscription expires', $payment->billing_ends_at?->setTimezone('Asia/Kuala_Lumpur')->format('d M Y, h:i A') ?? 'Not recorded'],
+            ['Payment date / time', $payment->paid_at ? MalaysiaTimeFormatter::dateTime($payment->paid_at) : 'Not recorded'],
+            ['Subscription starts', $payment->billing_starts_at ? MalaysiaTimeFormatter::dateTime($payment->billing_starts_at) : 'Not recorded'],
+            ['Subscription expires', $payment->billing_ends_at ? MalaysiaTimeFormatter::dateTime($payment->billing_ends_at) : 'Not recorded'],
             ['Amount paid', 'RM '.number_format((float) $payment->amount, 2)],
             ['Payment method', $payment->payment_method ?: 'Stripe Checkout (method not recorded)'],
             ['Stripe transaction', $payment->stripe_payment_intent_id ?: ($payment->stripe_checkout_session_id ?: 'Not recorded')],
@@ -92,7 +92,10 @@ class InvoicePdfGenerator
 
         $statusLabel = $invoice->statusLabel();
         $qtyFormatted = $invoice->formattedQuantity();
-        $dateFormatted = $invoice->issued_at ? $invoice->issued_at->format('d M Y, h:i A') : date('d M Y');
+        $purchaseDate = $invoice->payment?->paid_at ?? $invoice->issued_at;
+        $dateFormatted = $purchaseDate
+            ? MalaysiaTimeFormatter::dateTime($purchaseDate)
+            : MalaysiaTimeFormatter::date(now(MalaysiaTimeFormatter::TIMEZONE));
         $unitPriceFormatted = $invoice->formattedUnitPrice();
         $totalFormatted = $invoice->formattedTotal();
         $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?->referenceDisplay() ?: ($invoice->exchange?->payment_reference ?: 'N/A'))));

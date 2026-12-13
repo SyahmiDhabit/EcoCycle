@@ -156,14 +156,14 @@ $activeNav = 'overview';
                                     <?php } ?>
                                 </div>
                                 <div class="card-body">
-                                    <div class="card-badges">
-                                        <span class="verified-pill">
-                                            <span>Verified EcoCycle SME</span>
-                                        </span>
-                                        <span class="category-tag"><?= e($biz['industry']) ?></span>
-                                    </div>
                                     <h3 class="card-title"><?= e($biz['business_name']) ?></h3>
-                                    <div class="card-location"><?= e($biz['location']) ?></div>
+                                    <div class="card-location">
+                                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                            <path d="M16 8.2c0 4.1-6 9.1-6 9.1S4 12.3 4 8.2a6 6 0 1 1 12 0Z" stroke="currentColor" stroke-width="1.6"></path>
+                                            <circle cx="10" cy="8" r="2" stroke="currentColor" stroke-width="1.6"></circle>
+                                        </svg>
+                                        <span><?= e($biz['location']) ?></span>
+                                    </div>
                                     <p class="card-description"><?= e($biz['description']) ?></p>
                                     <div class="card-materials"><?= e($biz['materials']) ?></div>
                                     <div class="card-footer">
@@ -171,7 +171,7 @@ $activeNav = 'overview';
                                         <button type="button"
                                                 class="btn-view-profile"
                                                 onclick='openProfileModal(<?= json_encode($biz, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)'>
-                                            View profile
+                                            View business
                                         </button>
                                     </div>
                                 </div>

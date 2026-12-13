@@ -858,6 +858,327 @@ $activeNav = 'inventory';
         #nr_locations_list a:hover {
             background: #e5efe1 !important;
         }
+
+        body.business-dashboard-page main.inventory-workspace,
+        body.business-dashboard-page main.inventory-workspace :not(svg):not(svg *) {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body.business-dashboard-page main.inventory-workspace .page-header {
+            margin-bottom: 18px;
+            padding-bottom: 0;
+        }
+        body.business-dashboard-page main.inventory-workspace .page-header h1 { color: #18583C; }
+        body.business-dashboard-page main.inventory-workspace .page-header p { color: #756b60; }
+        body.business-dashboard-page main.inventory-workspace > .panel {
+            margin-top: 14px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-toolbar {
+            margin-bottom: 16px;
+            padding: 16px;
+            border: 0;
+            border-bottom: 0;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(56, 43, 35, .07);
+        }
+        body.business-dashboard-page main.inventory-workspace .filter-form { gap: 10px; }
+        body.business-dashboard-page main.inventory-workspace :is(.filter-input, .filter-select) {
+            min-height: 40px;
+            border: 1px solid #d9ded4;
+            border-radius: 10px !important;
+            background: #fff;
+            color: #382B23;
+            font: 400 13px Arial, Helvetica, sans-serif;
+        }
+        body.business-dashboard-page main.inventory-workspace :is(.filter-input, .filter-select):focus {
+            border-color: #C5A66B;
+            outline: 0;
+            box-shadow: 0 0 0 3px rgba(197, 166, 107, .2);
+        }
+        body.business-dashboard-page main.inventory-workspace :is(.btn-filter, .btn-add-primary) {
+            min-height: 40px;
+            border-radius: 999px !important;
+            font: 600 13px Arial, Helvetica, sans-serif;
+            transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+        }
+        body.business-dashboard-page main.inventory-workspace .btn-filter,
+        body.business-dashboard-page main.inventory-workspace .btn-add-primary {
+            border-color: #18583C;
+            background: #18583C;
+            color: #fff;
+        }
+        body.business-dashboard-page main.inventory-workspace :is(.btn-filter, .btn-add-primary):hover {
+            border-color: #382B23;
+            background: #382B23;
+            color: #fff;
+            box-shadow: 0 4px 11px rgba(56, 43, 35, .15);
+        }
+        body.business-dashboard-page main.inventory-workspace .view-switcher-wrap {
+            padding: 4px;
+            border: 0;
+            border-radius: 999px;
+            background: #edf3e9;
+        }
+        body.business-dashboard-page main.inventory-workspace .view-toggle-btn {
+            border: 0;
+            border-radius: 999px !important;
+            background: transparent;
+            color: #52685a;
+        }
+        body.business-dashboard-page main.inventory-workspace .view-toggle-btn.active {
+            background: #fff;
+            color: #18583C;
+            box-shadow: 0 2px 7px rgba(56, 43, 35, .1);
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-toolbar :is(input, select, a, button):focus-visible,
+        body.business-dashboard-page main.inventory-workspace :is(a, button):focus-visible {
+            outline: 2px solid #C5A66B;
+            outline-offset: 2px;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-empty {
+            padding: clamp(38px, 6vw, 62px) 20px;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            text-align: center;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-empty-mark {
+            width: 48px;
+            height: 48px;
+            border: 0;
+            border-radius: 50%;
+            background: #e8f0e4;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-empty h3 {
+            color: #18583C;
+            font: 700 18px/1.35 Arial, Helvetica, sans-serif;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-empty p { color: #756b60; }
+        body.business-dashboard-page main.inventory-workspace #inventory-table-container th {
+            background: #f1f4ec;
+            color: #385844;
+        }
+        body.business-dashboard-page main.inventory-workspace #inventory-table-container td {
+            border-bottom-color: #ecebe4;
+        }
+        body.business-dashboard-page main.inventory-workspace .catalog-card {
+            border: 1px solid #e4e6dd;
+            border-radius: 15px !important;
+            background: #fff;
+            box-shadow: 0 7px 20px rgba(56, 43, 35, .06);
+        }
+        body.business-dashboard-page main.inventory-workspace .catalog-card-header {
+            border-bottom: 1px solid #eeeee8;
+            border-radius: 15px 15px 0 0;
+        }
+        body.business-dashboard-page main.inventory-workspace .catalog-card-actions :is(a, button, .btn-owner-only),
+        body.business-dashboard-page main.inventory-workspace #inventory-table-container .action-group :is(a, button, .btn-owner-only) {
+            border-radius: 999px !important;
+        }
+        body.business-dashboard-page main.inventory-workspace :is(.btn-market-live, .btn-publish-market) {
+            border-color: #18583C;
+            background: #18583C;
+            color: #fff;
+        }
+        body.business-dashboard-page main.inventory-workspace :is(.btn-market-live, .btn-publish-market):hover {
+            border-color: #382B23;
+            background: #382B23;
+            color: #fff;
+        }
+        @media (max-width: 700px) {
+            body.business-dashboard-page main.inventory-workspace .inventory-toolbar { padding: 12px; }
+            body.business-dashboard-page main.inventory-workspace .toolbar-right-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-toolbar {
+            display: block;
+            padding: 18px;
+            border: 1px solid #dbe5d8;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 10px 26px rgba(31, 69, 39, .06);
+        }
+        body.business-dashboard-page main.inventory-workspace .filter-form {
+            display: block;
+            width: 100%;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-filter-fields {
+            display: grid;
+            grid-template-columns: minmax(220px, 1.7fr) repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-filter-field {
+            display: flex;
+            min-width: 0;
+            flex-direction: column;
+            gap: 6px;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-filter-field label {
+            color: #243f30;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-filter-field .filter-input,
+        body.business-dashboard-page main.inventory-workspace .inventory-filter-field .filter-select {
+            width: 100%;
+            min-width: 0;
+            height: 40px;
+            min-height: 40px;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-filter-field .filter-input {
+            flex: 0 0 auto;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-filter-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e7ece4;
+        }
+        body.business-dashboard-page main.inventory-workspace .toolbar-right-controls {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-filter-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-reset-link {
+            display: inline-flex;
+            min-height: 40px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 16px;
+            border: 1px solid #382B23;
+            border-radius: 999px;
+            background: #fff;
+            color: #382B23;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+        }
+        body.business-dashboard-page main.inventory-workspace .inventory-reset-link:hover {
+            border-color: #C5A66B;
+            background: #f7f2e7;
+            color: #382B23;
+        }
+        body.business-dashboard-page main.inventory-workspace .btn-filter {
+            padding-right: 20px;
+            padding-left: 20px;
+        }
+        @media (max-width: 900px) {
+            body.business-dashboard-page main.inventory-workspace .inventory-filter-fields {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 600px) {
+            body.business-dashboard-page main.inventory-workspace .inventory-toolbar { padding: 14px; }
+            body.business-dashboard-page main.inventory-workspace .inventory-filter-fields {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            body.business-dashboard-page main.inventory-workspace .inventory-filter-footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+            body.business-dashboard-page main.inventory-workspace .toolbar-right-controls,
+            body.business-dashboard-page main.inventory-workspace .inventory-filter-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+        #add-modal .modal-dialog {
+            overflow: hidden !important;
+            border: 1px solid rgba(197, 166, 107, .72) !important;
+            border-radius: 18px !important;
+            box-shadow: 0 24px 64px rgba(24, 42, 31, .24) !important;
+        }
+        #add-modal .modal-header {
+            padding: 18px 28px !important;
+            border-bottom: 1px solid rgba(197, 166, 107, .8) !important;
+            border-radius: 17px 17px 0 0 !important;
+            background: #18583C !important;
+            color: #fff !important;
+        }
+        #add-modal .modal-header h3 {
+            color: #fff !important;
+            font-size: 19px !important;
+            letter-spacing: -.02em;
+        }
+        #add-modal .modal-close-btn {
+            width: 38px !important;
+            height: 38px !important;
+            border: 1px solid rgba(197, 166, 107, .8) !important;
+            border-radius: 50% !important;
+            background: #C5A66B !important;
+            color: #382B23 !important;
+        }
+        #add-modal .modal-close-btn:hover {
+            border-color: #d9bf8b !important;
+            background: #d9bf8b !important;
+            color: #382B23 !important;
+        }
+        #add-modal .modal-footer {
+            padding: 16px 28px !important;
+            border-top: 1px solid #e2d7c0 !important;
+            border-radius: 0 0 17px 17px !important;
+            background: #f1f5ed !important;
+        }
+        #add-modal #add_modal_footer button {
+            min-height: 42px;
+            border-radius: 999px !important;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        #add-modal #add_modal_footer .add-btn-secondary {
+            padding: 0 20px;
+            border: 1px solid #382B23 !important;
+            background: #fff !important;
+            color: #382B23 !important;
+        }
+        #add-modal #add_modal_footer .add-btn-secondary:hover {
+            border-color: #C5A66B !important;
+            background: #f7f0e1 !important;
+            color: #382B23 !important;
+        }
+        #add-modal #add_modal_footer .add-btn-primary {
+            min-width: 118px;
+            padding: 0 22px;
+            border: 1px solid #18583C !important;
+            background: #18583C !important;
+            color: #fff !important;
+        }
+        #add-modal #add_modal_footer .add-btn-primary:hover {
+            border-color: #382B23 !important;
+            background: #382B23 !important;
+            box-shadow: 0 4px 12px rgba(56, 43, 35, .16);
+        }
+        #add-modal #add_modal_footer button:focus-visible,
+        #add-modal .modal-close-btn:focus-visible {
+            outline: 2px solid #C5A66B !important;
+            outline-offset: 3px;
+        }
+        @media (max-width: 768px) {
+            #add-modal .modal-header,
+            #add-modal .modal-footer {
+                padding-right: 18px !important;
+                padding-left: 18px !important;
+            }
+        }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
@@ -897,56 +1218,70 @@ $activeNav = 'inventory';
                 <div class="inventory-toolbar">
                     <form class="filter-form" method="GET" action="<?= route('business.inventory') ?>">
                         <input type="hidden" name="view" id="filter_view_input" value="<?= e($viewMode) ?>">
-                        <input class="filter-input" type="search" name="search" value="<?= e($search) ?>" placeholder="Search by item name...">
-                        
-                        <select class="filter-select" name="category">
-                            <option value="">All Categories</option>
-                            <?php
-                                $allCatOptions = collect(\App\Models\Item::ALLOWED_CATEGORIES)
-                                    ->merge($categories ?? collect())
-                                    ->unique()
-                                    ->filter()
-                                    ->values();
-                            ?>
-                            <?php foreach ($allCatOptions as $cat): ?>
-                                <option value="<?= e($cat) ?>" <?= $selectedCategory === $cat ? 'selected' : '' ?>><?= e($cat) ?></option>
-                            <?php endforeach; ?>
-                        </select>
-
-                        <select class="filter-select" name="reusability">
-                            <option value="">All Reusability</option>
-                            <option value="reusable" <?= $selectedReusability === 'reusable' ? 'selected' : '' ?>>Reusable</option>
-                            <option value="not_reusable" <?= $selectedReusability === 'not_reusable' ? 'selected' : '' ?>>Non-Reusable</option>
-                        </select>
-
-                        <select class="filter-select" name="status">
-                            <option value="">All Statuses</option>
-                            <option value="in_stock" <?= $selectedStatus === 'in_stock' ? 'selected' : '' ?>>In stock</option>
-                            <option value="out_of_stock" <?= $selectedStatus === 'out_of_stock' ? 'selected' : '' ?>>Out of stock</option>
-                        </select>
-
-                        <button type="submit" class="btn-filter">Filter</button>
-                        <?php if ($search || $selectedCategory || $selectedStatus || $selectedReusability): ?>
-                            <a href="<?= route('business.inventory', ['view' => $viewMode]) ?>" style="font-size:12px;color:#6f7b72;text-decoration:underline;">Reset</a>
-                        <?php endif; ?>
-                    </form>
-
-                    <div class="toolbar-right-controls">
-                        <div class="view-switcher-wrap" role="group" aria-label="Inventory View Layout">
-                            <button type="button" class="view-toggle-btn <?= $viewMode !== 'catalog' ? 'active' : '' ?>" id="viewBtnTable" onclick="switchInventoryView('table')" title="Switch to Table View">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-                                <span>Table</span>
-                            </button>
-                            <button type="button" class="view-toggle-btn <?= $viewMode === 'catalog' ? 'active' : '' ?>" id="viewBtnCatalog" onclick="switchInventoryView('catalog')" title="Switch to Catalog Grid View">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                                <span>Catalog Grid</span>
-                            </button>
+                        <div class="inventory-filter-fields">
+                            <div class="inventory-filter-field">
+                                <label for="inventory-search">Search inventory</label>
+                                <input class="filter-input" id="inventory-search" type="search" name="search" value="<?= e($search) ?>" placeholder="Search by item name...">
+                            </div>
+                            <div class="inventory-filter-field">
+                                <label for="inventory-category">Category</label>
+                                <select class="filter-select" id="inventory-category" name="category">
+                                    <option value="">All Categories</option>
+                                    <?php
+                                        $allCatOptions = collect(\App\Models\Item::ALLOWED_CATEGORIES)
+                                            ->merge($categories ?? collect())
+                                            ->unique()
+                                            ->filter()
+                                            ->values();
+                                    ?>
+                                    <?php foreach ($allCatOptions as $cat): ?>
+                                        <option value="<?= e($cat) ?>" <?= $selectedCategory === $cat ? 'selected' : '' ?>><?= e($cat) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="inventory-filter-field">
+                                <label for="inventory-reusability">Reusability</label>
+                                <select class="filter-select" id="inventory-reusability" name="reusability">
+                                    <option value="">All Reusability</option>
+                                    <option value="reusable" <?= $selectedReusability === 'reusable' ? 'selected' : '' ?>>Reusable</option>
+                                    <option value="not_reusable" <?= $selectedReusability === 'not_reusable' ? 'selected' : '' ?>>Non-Reusable</option>
+                                </select>
+                            </div>
+                            <div class="inventory-filter-field">
+                                <label for="inventory-status">Status</label>
+                                <select class="filter-select" id="inventory-status" name="status">
+                                    <option value="">All Statuses</option>
+                                    <option value="in_stock" <?= $selectedStatus === 'in_stock' ? 'selected' : '' ?>>In stock</option>
+                                    <option value="out_of_stock" <?= $selectedStatus === 'out_of_stock' ? 'selected' : '' ?>>Out of stock</option>
+                                </select>
+                            </div>
                         </div>
 
-                        <button type="button" class="btn-add-primary" onclick="openAddModal()">
-                            <span>Add New Item</span>
-                        </button>
-                    </div>
+                        <div class="inventory-filter-footer">
+                            <div class="toolbar-right-controls">
+                                <div class="view-switcher-wrap" role="group" aria-label="Inventory View Layout">
+                                    <button type="button" class="view-toggle-btn <?= $viewMode !== 'catalog' ? 'active' : '' ?>" id="viewBtnTable" onclick="switchInventoryView('table')" title="Switch to Table View">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                                        <span>Table</span>
+                                    </button>
+                                    <button type="button" class="view-toggle-btn <?= $viewMode === 'catalog' ? 'active' : '' ?>" id="viewBtnCatalog" onclick="switchInventoryView('catalog')" title="Switch to Catalog Grid View">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                                        <span>Catalog Grid</span>
+                                    </button>
+                                </div>
+
+                                <button type="button" class="btn-add-primary" onclick="openAddModal()">
+                                    <span>Add New Item</span>
+                                </button>
+                            </div>
+                            <div class="inventory-filter-actions">
+                                <?php if ($search || $selectedCategory || $selectedStatus || $selectedReusability): ?>
+                                    <a class="inventory-reset-link" href="<?= route('business.inventory', ['view' => $viewMode]) ?>">Reset filters</a>
+                                <?php endif; ?>
+                                <button type="submit" class="btn-filter">Filter</button>
+                            </div>
+                        </div>
+                    </form>
                 </div>
 
                 <?php if ($items->isNotEmpty()): ?>

@@ -196,7 +196,7 @@ $errors = $errors ?? session('errors', new \Illuminate\Support\ViewErrorBag());
                                             default => 'status-pending',
                                         };
                                         $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (($isBuyer && $order->payment) ? (float) $order->payment->amount : (float) $order->total_price), 2);
-                                        $dateDisplay = $order->created_at ? $order->created_at->format('d M Y') : '';
+                                        $dateDisplay = $order->created_at ? \App\Services\MalaysiaTimeFormatter::date($order->created_at) : '';
                                     ?>
                                         <tr>
                                             <td>

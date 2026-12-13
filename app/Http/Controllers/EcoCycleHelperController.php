@@ -219,7 +219,7 @@ class EcoCycleHelperController extends Controller
                 'Material' => $item->name,
                 'Category' => mb_substr((string) $item->category, 0, 60),
                 'Quantity' => $item->quantity.' '.$item->unit,
-                'Recorded date' => now()->format('d M Y'),
+                'Recorded date' => \App\Services\MalaysiaTimeFormatter::date(now(\App\Services\MalaysiaTimeFormatter::TIMEZONE)),
                 'Status' => WasteRecord::statusLabel('in_storage'),
                 'Recorded as diverted' => 'No',
                 'Current destination' => 'Not recorded',
@@ -271,7 +271,7 @@ class EcoCycleHelperController extends Controller
                 'unit' => $lockedItem->unit,
                 'status' => 'in_storage',
                 'is_diverted' => false,
-                'recorded_at' => now()->toDateString(),
+                'recorded_at' => now(\App\Services\MalaysiaTimeFormatter::TIMEZONE)->toDateString(),
             ]);
 
             $record->fill([

@@ -26,16 +26,35 @@ $activeNav = 'overview';
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/business/dashboard.css?v=<?= filemtime(public_path('css/business/dashboard.css')) ?>">
     <style>
+        body.business-dashboard-page main.dashboard-main,
+        body.business-dashboard-page main.dashboard-main :not(svg):not(svg *) {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body.business-dashboard-page main.dashboard-main .page-header {
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom-color: #e2d8c6;
+        }
+        body.business-dashboard-page main.dashboard-main .page-header h1,
+        .listings-section-header h2 {
+            color: #18583C;
+        }
+        body.business-dashboard-page main.dashboard-main .page-header p,
+        .listings-section-header p {
+            color: #756b60 !important;
+        }
         .company-profile-hero {
-            background: #ffffff;
-            border: 1px solid var(--card-border);
-            border-radius: 0;
-            padding: 28px 32px;
+            background: linear-gradient(145deg, #fffdf8 0%, #f5f4ec 100%);
+            border: 1px solid #604638;
+            border-left: 5px solid #C5A66B;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(56, 43, 35, .08);
+            padding: 24px 26px;
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 18px;
             margin-bottom: 24px;
         }
         .company-profile-main {
@@ -44,12 +63,12 @@ $activeNav = 'overview';
             gap: 20px;
         }
         .company-profile-avatar {
-            width: 72px;
-            height: 72px;
+            width: 80px;
+            height: 80px;
             border-radius: 0;
-            background: #eef6ec;
-            border: 1px solid #b7deb0;
-            color: #176b40;
+            background: #f3ead6;
+            border: 2px solid #C5A66B;
+            color: #382B23;
             font-size: 24px;
             font-weight: 700;
             display: grid;
@@ -60,7 +79,7 @@ $activeNav = 'overview';
             margin: 0 0 6px;
             font-size: 24px;
             font-weight: 700;
-            color: #123321;
+            color: #18583C;
         }
         .company-meta-row {
             display: flex;
@@ -68,34 +87,35 @@ $activeNav = 'overview';
             gap: 12px;
             flex-wrap: wrap;
             font-size: 12px;
-            color: var(--text-muted);
+            color: #6f6b62;
         }
         .info-cards-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
+            gap: 12px;
             margin-bottom: 28px;
         }
         .info-spec-card {
-            background: #ffffff;
-            border: 1px solid var(--card-border);
-            border-radius: 0;
-            padding: 16px;
+            background: #fffdf8;
+            border: 1px solid #e3dbc8;
+            border-radius: 11px;
+            padding: 13px 14px;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 5px;
+            box-shadow: 0 3px 10px rgba(56, 43, 35, .04);
         }
         .info-spec-card small {
             font-size: 10px;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: var(--text-muted);
+            color: #766b5d;
         }
         .info-spec-card span {
             font-size: 13px;
             font-weight: 600;
-            color: #143324;
+            color: #382B23;
             word-break: break-word;
         }
         .listings-section-header {
@@ -108,12 +128,65 @@ $activeNav = 'overview';
             margin: 0 0 4px;
             font-size: 18px;
             font-weight: 700;
-            color: #123321;
+            color: #18583C;
         }
         .listings-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
+            gap: 18px;
+        }
+        .listings-grid .business-card {
+            border: 1px solid #604638;
+            border-radius: 50% 50% 0 0 / 170px 170px 0 0 !important;
+            overflow: hidden;
+            background: #fffdf8;
+            box-shadow: 0 9px 24px rgba(56, 43, 35, .08);
+        }
+        .listings-grid .card-image-wrap {
+            height: 170px;
+            flex: 0 0 170px;
+            border: 0;
+            background: #f3f4ee;
+        }
+        .listings-grid .card-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .listings-grid .card-body {
+            border-top: 3px solid #C5A66B;
+            background: linear-gradient(180deg, #f8f3e8 0%, #f7f8f2 100%);
+        }
+        .listings-grid .card-title { color: #18583C; }
+        .listings-grid .verified-pill {
+            border-color: #C5A66B;
+            background: #f3ead6;
+            color: #382B23;
+        }
+        .listings-grid .category-tag {
+            border-radius: 999px;
+            background: #f3ead6;
+            color: #604638;
+        }
+        .company-empty-listings {
+            padding: 40px 24px;
+            border: 1px solid #604638;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #fffdf8 0%, #f3f3eb 100%);
+            text-align: center;
+            box-shadow: 0 10px 26px rgba(56, 43, 35, .06);
+        }
+        .company-empty-listings h3 {
+            margin: 0 0 6px;
+            color: #18583C;
+            font-size: 16px;
+        }
+        .company-empty-mark { margin: 0 auto 12px; }
+        .company-empty-listings p {
+            max-width: 440px;
+            margin: 0 auto 16px;
+            color: #756b60;
+            font-size: 12px;
         }
         @media(max-width: 900px) {
             .info-cards-grid {
@@ -132,14 +205,23 @@ $activeNav = 'overview';
             grid-template-columns: repeat(4, minmax(0, 1fr));
             margin-bottom: 0;
             padding-top: 18px;
-            border-top: 1px solid var(--card-border);
+            border-top: 1px solid #e3dbc8;
         }
 
         .company-profile-hero .info-spec-card {
             min-width: 0;
-            padding: 0;
-            border: 0;
-            background: transparent;
+            padding: 13px 14px;
+            border: 1px solid #e3dbc8;
+            border-radius: 11px;
+            background: #fffdf8;
+            box-shadow: 0 3px 10px rgba(56, 43, 35, .04);
+        }
+
+        .company-meta-row .verified-pill {
+            border-color: #C5A66B;
+            border-radius: 999px;
+            background: #C5A66B;
+            color: #382B23;
         }
 
         .company-address {
@@ -150,34 +232,51 @@ $activeNav = 'overview';
             min-height: 40px;
             align-items: center;
             justify-content: center;
-            border-radius: 6px !important;
+            border-radius: 999px !important;
             text-decoration: none;
+            transition: color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
         }
 
         .company-back {
             min-width: 120px;
+            border-color: #382B23;
+            background: #fff;
+            color: #382B23;
         }
 
-        .company-marketplace-button {
-            width: 100%;
-        }
-
-        :is(.company-back, .company-contact-secondary, .company-marketplace-button) {
-            border-color: #9abb9f;
-            color: #14532d;
-        }
-
-        :is(.company-back, .company-contact-secondary, .company-marketplace-button):hover {
-            background: #e5efe1;
+        .company-back:hover {
+            border-color: #C5A66B;
+            background: #C5A66B;
+            color: #382B23;
         }
 
         .company-contact {
-            background: #176b40;
-            border-color: #176b40;
+            border-color: #18583C;
+            background: #18583C;
+            color: #fff;
         }
 
         .company-contact:hover {
-            background: #10472c;
+            border-color: #382B23;
+            background: #382B23;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(56, 43, 35, .16);
+        }
+
+        .company-contact-secondary,
+        .company-marketplace-button {
+            width: 100%;
+            border-color: #C5A66B;
+            background: #C5A66B;
+            color: #382B23;
+        }
+
+        .company-contact-secondary:hover,
+        .company-marketplace-button:hover {
+            border-color: #382B23;
+            background: #382B23;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(56, 43, 35, .16);
         }
 
         @media (max-width: 900px) {
@@ -190,6 +289,12 @@ $activeNav = 'overview';
             .company-profile-hero .info-cards-grid {
                 grid-template-columns: minmax(0, 1fr);
             }
+            .company-profile-hero { padding: 18px; }
+            .company-profile-main { align-items: flex-start; gap: 12px; }
+            .company-profile-avatar { width: 64px; height: 64px; }
+            .company-profile-info h1 { font-size: 20px; }
+            .company-contact { width: 100%; }
+            .company-profile-hero > div:nth-child(2) { width: 100%; }
         }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
@@ -286,10 +391,10 @@ $activeNav = 'overview';
                 </div>
 
                 <?php if ($listings->isEmpty()) { ?>
-                    <div style="background:#ffffff;border:1px solid var(--card-border);border-radius:0;padding:48px 24px;text-align:center;">
-                        <span class="signin-brand-mark" style="margin:0 auto 12px;"><img src="/images/figma/ecocycle-leaf.svg" alt=""></span>
-                        <h3 style="margin:0 0 6px;font-size:15px;color:#123321;">No active listings at this time</h3>
-                        <p style="margin:0 0 16px;font-size:12px;color:var(--text-muted);max-width:440px;margin-inline:auto;">
+                    <div class="company-empty-listings">
+                        <span class="signin-brand-mark company-empty-mark"><img src="/images/figma/ecocycle-leaf.svg" alt=""></span>
+                        <h3>No active listings at this time</h3>
+                        <p>
                             <?= e($companyName) ?> has not published surplus materials to the marketplace yet. You can still reach out via email to discuss material needs.
                         </p>
                         <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=<?= e(rawurlencode($company->email)) ?>&amp;su=EcoCycle%20Circular%20Material%20Inquiry" class="btn-reset company-contact-secondary" target="_blank" rel="noopener noreferrer">

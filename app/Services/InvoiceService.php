@@ -101,7 +101,7 @@ class InvoiceService
      */
     public function generateNextReceiptNumber(): string
     {
-        $year = date('Y');
+        $year = now(MalaysiaTimeFormatter::TIMEZONE)->format('Y');
         $prefix = "ECO-{$year}-";
 
         $latest = Invoice::query()

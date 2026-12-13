@@ -39,7 +39,7 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
     <section class="reports-panel reports-filters-panel" aria-labelledby="report-filter-title">
         <div class="reports-section-heading">
             <h2 id="report-filter-title">Report filters</h2>
-            <span class="reports-range"><?= e($start->format('j M Y')) ?> – <?= e($end->format('j M Y')) ?></span>
+            <span class="reports-range"><?= e(\App\Services\MalaysiaTimeFormatter::date($start)) ?> – <?= e(\App\Services\MalaysiaTimeFormatter::date($end)) ?></span>
         </div>
         <?php if ($filterErrors->isNotEmpty()) { ?>
             <div class="admin-alert" role="alert">
@@ -180,13 +180,13 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
             <thead><tr><th scope="col">Order / created</th><th scope="col">Material</th><th scope="col">Seller / buyer</th><th scope="col">Quantity</th><th scope="col">Order total</th><th scope="col">Order status</th><th scope="col">Payment</th></tr></thead>
             <tbody><?php foreach ($orders as $order) { ?>
                 <tr>
-                    <th scope="row"><?= e($order->resolvedOrderReference()) ?><small><?= e($order->created_at?->format('j M Y H:i')) ?></small></th>
+                    <th scope="row"><?= e($order->resolvedOrderReference()) ?><small><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($order->created_at)) ?></small></th>
                     <td><?= e($order->item_name ?: $order->item?->name ?: 'Unavailable material') ?><small><?= e($order->listingTypeLabel()) ?></small></td>
                     <td><?= e($order->seller_business_name ?: $order->provider?->business_name ?: 'Unavailable seller') ?><small>Buyer: <?= e($order->buyer_business_name ?: $order->requester?->business_name ?: 'Unavailable buyer') ?></small></td>
                     <td class="reports-nowrap"><?= e($order->quantity) ?> <?= e($order->unit) ?></td>
                     <td class="reports-nowrap"><?= e(strtoupper((string) ($order->payment?->currency ?: ''))) ?> <?= e($order->total_price) ?><?php if (! $order->payment?->currency && (float) $order->total_price > 0) { ?><small>Currency not recorded</small><?php } ?></td>
                     <td><span class="reports-status"><?= e($order->deliveryStatusLabel()) ?></span></td>
-                    <td><?= e($order->paymentStatusLabel()) ?><small><?= e($order->payment?->paid_at?->format('j M Y H:i')) ?></small></td>
+                    <td><?= e($order->paymentStatusLabel()) ?><small><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($order->payment?->paid_at)) ?></small></td>
                 </tr>
             <?php } ?>
             <?php if ($orders->isEmpty()) { ?><tr><td colspan="7" class="reports-empty">No orders match these filters. Try another period or company.</td></tr><?php } ?></tbody>

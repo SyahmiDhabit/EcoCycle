@@ -97,6 +97,7 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            'timezone' => env('DB_TIMEZONE', env('APP_TIMEZONE', 'Asia/Kuala_Lumpur')),
         ],
 
         'supabase' => [
@@ -112,6 +113,7 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('SUPABASE_DB_SSLMODE', 'require'),
+            'timezone' => env('DB_TIMEZONE', env('APP_TIMEZONE', 'Asia/Kuala_Lumpur')),
         ],
 
         'sqlsrv' => [

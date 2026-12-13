@@ -301,7 +301,7 @@
                                         <span style="display:inline-block;padding:3px 8px;border:1px solid #cbd5e1;background:#ffffff;color:#1e293b;font-size:11px;font-weight:600;"><?= e($deliveryLabel) ?></span>
                                     </td>
                                     <td style="font-size:12px;color:#334155;white-space:nowrap;">
-                                        <?= $exchange->created_at ? $exchange->created_at->format('d M Y, h:i A') : 'N/A' ?>
+                                        <?= e(\App\Services\MalaysiaTimeFormatter::dateTime($exchange->created_at)) ?>
                                     </td>
                                     <td style="text-align:right;">
                                         <div class="trx-row-actions">

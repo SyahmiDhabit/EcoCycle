@@ -109,13 +109,13 @@ class BusinessReportTest extends TestCase
         $xpath = new \DOMXPath($document);
         $rows = $xpath->query('//table[contains(@class, "report-trend-data")]/tbody/tr');
         $this->assertCount(2, $rows);
-        $this->assertStringContainsString('5 Nov 2026', $rows->item(0)->textContent);
-        $this->assertStringContainsString('6 Nov 2026', $rows->item(1)->textContent);
+        $this->assertStringContainsString('05/11/2026', $rows->item(0)->textContent);
+        $this->assertStringContainsString('06/11/2026', $rows->item(1)->textContent);
         $this->assertStringContainsString('MYR 0.00', $rows->item(0)->textContent);
         $canvas = $xpath->query('//canvas[@data-currency="MYR"]')->item(0);
         $series = json_decode($canvas->getAttribute('data-series'), true, flags: JSON_THROW_ON_ERROR);
         $this->assertCount(29, $series['Sales revenue']);
-        $this->assertSame(0, $series['Sales revenue']['4 Nov 2026']);
+        $this->assertSame(0, $series['Sales revenue']['04/11/2026']);
         $this->assertEquals(1.25, array_sum($series['Sales revenue']));
         $this->assertEquals(2.5, array_sum($series['Purchase spending']));
         $this->assertSame(['MYR' => 125], $response['paidSalesByCurrency']);

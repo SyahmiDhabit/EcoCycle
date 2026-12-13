@@ -236,7 +236,7 @@ $hasFormErrors = $errors->any();
                         <img src="/images/figma/verification/circle-check.svg" alt="">
                         <span>
                             <strong>Account registered</strong>
-                            <small><?= $submittedAt?->format('j M Y · g:i A') ?? 'Submitted' ?></small>
+                            <small><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($submittedAt)) ?></small>
                         </span>
                     </li>
                     <li class="timeline-done">

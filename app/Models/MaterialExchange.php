@@ -97,7 +97,7 @@ class MaterialExchange extends Model
     public function resolvedOrderReference(): string
     {
         return $this->order_reference
-            ?: ($this->invoice_number ?: 'ECO-ORD-'.date('Y').'-'.str_pad((string) $this->id, 5, '0', STR_PAD_LEFT));
+            ?: ($this->invoice_number ?: 'ECO-ORD-'.now(\App\Services\MalaysiaTimeFormatter::TIMEZONE)->format('Y').'-'.str_pad((string) $this->id, 5, '0', STR_PAD_LEFT));
     }
 
     public function resolvedListingType(): string

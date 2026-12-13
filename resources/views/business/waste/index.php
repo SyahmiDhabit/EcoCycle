@@ -257,7 +257,7 @@
                                         <?php endif; ?>
                                     </td>
                                     <td style="color:var(--text-muted);font-size:12px;">
-                                        <?= $record->recorded_at ? $record->recorded_at->format('d M Y') : 'N/A' ?>
+                                        <?= e(\App\Services\MalaysiaTimeFormatter::date($record->recorded_at)) ?>
                                     </td>
                                     <td style="text-align:right;">
                                         <div class="waste-row-actions">
@@ -392,7 +392,7 @@
 
                     <div class="form-group">
                         <label for="w_date">Date Recorded *</label>
-                        <input type="date" id="w_date" name="recorded_at" value="<?= date('Y-m-d') ?>" required>
+                        <input type="date" id="w_date" name="recorded_at" value="<?= e(now(\App\Services\MalaysiaTimeFormatter::TIMEZONE)->toDateString()) ?>" required>
                     </div>
 
                     <div class="form-group">

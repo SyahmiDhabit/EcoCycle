@@ -83,7 +83,7 @@ $activeNav = $activeNav ?? 'overview';
                                 <div class="notif-content">
                                     <p class="notif-title"><?= e($notif->title) ?></p>
                                     <small class="notif-desc"><?= e($notif->message) ?></small>
-                                    <span class="notif-time"><?= $notif->created_at?->diffForHumans() ?: 'Recently' ?></span>
+                                    <span class="notif-time"><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($notif->created_at)) ?></span>
                                 </div>
                             </a>
                         <?php endforeach; ?>

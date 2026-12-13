@@ -218,8 +218,8 @@ class AdminReportTest extends TestCase
         $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
         $rows = (new \DOMXPath($document))->query('//table[@id="report-activity-data"]/tbody/tr');
         $this->assertCount(2, $rows);
-        $this->assertSame('5 Nov 2026', $rows->item(0)->firstChild->textContent);
-        $this->assertSame('6 Nov 2026', $rows->item(1)->firstChild->textContent);
+        $this->assertSame('05/11/2026', $rows->item(0)->firstChild->textContent);
+        $this->assertSame('06/11/2026', $rows->item(1)->firstChild->textContent);
         $this->assertSame('1', $rows->item(0)->childNodes->item(1)->textContent);
         $this->assertSame('0', $rows->item(0)->childNodes->item(2)->textContent);
         $this->assertSame('0', $rows->item(1)->childNodes->item(1)->textContent);

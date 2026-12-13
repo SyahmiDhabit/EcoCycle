@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Services\MalaysiaTimeFormatter;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,7 +13,12 @@ class SubscriptionPayment extends Model
 {
     public function receiptNumber(): string
     {
-        return $this->receipt_number ?: sprintf('ECS-%s-%06d', $this->paid_at?->format('Y') ?? $this->created_at->format('Y'), $this->id);
+        $receiptDate = $this->paid_at ?? $this->created_at;
+        $year = $receiptDate === null
+            ? now(MalaysiaTimeFormatter::TIMEZONE)->format('Y')
+            : CarbonImmutable::instance($receiptDate)->setTimezone(MalaysiaTimeFormatter::TIMEZONE)->format('Y');
+
+        return $this->receipt_number ?: sprintf('ECS-%s-%06d', $year, $this->id);
     }
 
     protected function casts(): array

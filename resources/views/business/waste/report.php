@@ -114,7 +114,7 @@
                         'Facility' => $record->facility_name,
                         'Facility location' => $record->facility_location,
                         'Recorded as diverted' => $record->is_diverted ? 'Yes' : 'No',
-                        'Recorded date' => $record->recorded_at?->format('d M Y'),
+                        'Recorded date' => \App\Services\MalaysiaTimeFormatter::date($record->recorded_at),
                         'Facility payment' => $record->facility_payment_rm === null ? null : 'RM '.number_format((float) $record->facility_payment_rm, 2),
                         'Notes' => $record->notes,
                     ] as $label => $value): ?>
@@ -129,7 +129,7 @@
                         <li class="waste-tracking-item" data-status="<?= e($event['status']) ?>">
                             <span class="waste-tracking-dot" aria-hidden="true"></span>
                             <strong><?= e(\App\Models\WasteRecord::statusLabel($event['status'])) ?></strong>
-                            <div class="waste-tracking-meta"><span><?= e($event['at'] ? \Illuminate\Support\Carbon::parse($event['at'])->format('d M Y, g:i A') : 'Previous status · date unavailable') ?></span>
+                            <div class="waste-tracking-meta"><span><?= e($event['at'] ? \App\Services\MalaysiaTimeFormatter::dateTime($event['at']) : 'Previous status · date unavailable') ?></span>
                             <?php if ($event['status'] === 'sent_to_facility' && ($event['payment'] ?? null) !== null): ?>
                                 <span>· Facility payment RM <?= e(number_format((float) $event['payment'], 2)) ?></span>
                             <?php endif; ?>

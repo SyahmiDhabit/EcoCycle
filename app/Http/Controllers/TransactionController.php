@@ -138,7 +138,7 @@ class TransactionController extends Controller
         $totals = $this->invoiceService->calculateTotals($orderQty, $unitPrice);
         $totalPrice = $isNoPayment ? 0.00 : $totals['total'];
 
-        $orderRef = 'ECO-ORD-'.date('Y').'-'.strtoupper(Str::random(6));
+        $orderRef = 'ECO-ORD-'.now(\App\Services\MalaysiaTimeFormatter::TIMEZONE)->format('Y').'-'.strtoupper(Str::random(6));
         $initialPaymentStatus = $isNoPayment ? 'free' : 'pending';
         $fulfillmentMethod = (string) ($validated['fulfillment_method'] ?? 'collection');
 
@@ -340,7 +340,7 @@ class TransactionController extends Controller
         abort_unless($exchange->provider_business_id === $business->id, 403, 'Only the material seller/provider can request payment.');
 
         if (empty($exchange->invoice_number)) {
-            $exchange->invoice_number = 'INV-'.date('Y').'-'.str_pad((string) $exchange->id, 5, '0', STR_PAD_LEFT);
+            $exchange->invoice_number = 'INV-'.now(\App\Services\MalaysiaTimeFormatter::TIMEZONE)->format('Y').'-'.str_pad((string) $exchange->id, 5, '0', STR_PAD_LEFT);
         }
 
         $exchange->payment_status = 'requested';

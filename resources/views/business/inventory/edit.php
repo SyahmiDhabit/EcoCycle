@@ -330,6 +330,267 @@ $canPublishNow = ! $isPermanentlySoldOut
             outline: 2px solid #176b40;
             outline-offset: 2px;
         }
+        .dashboard-main .edit-page-wrap {
+            width: 100%;
+            max-width: 1180px;
+            color: #382B23;
+        }
+        .dashboard-main .edit-page-wrap .edit-topbar-row {
+            align-items: flex-start;
+            margin-bottom: 22px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #dbe5d8;
+        }
+        .dashboard-main .edit-page-wrap .edit-topbar-row h1 {
+            margin: 12px 0 6px;
+            color: #18583C;
+            font: 700 clamp(28px, 3vw, 38px)/1.2 var(--font-display);
+            letter-spacing: -.04em;
+        }
+        .dashboard-main .edit-page-wrap .edit-topbar-row p {
+            max-width: 780px;
+            color: #756b60 !important;
+            font-size: 14px !important;
+            line-height: 1.55;
+        }
+        .dashboard-main .edit-page-wrap .edit-back-link {
+            min-height: 40px;
+            margin-bottom: 0;
+            padding: 0 17px;
+            border-color: #382B23;
+            border-radius: 999px !important;
+            background: #fff;
+            color: #382B23;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .dashboard-main .edit-page-wrap .edit-topbar-row > div:last-child > span {
+            display: inline-flex !important;
+            min-height: 34px;
+            align-items: center;
+            padding: 0 14px !important;
+            border: 1px solid #e2d7c0 !important;
+            border-radius: 999px !important;
+            background: #f7f2e7 !important;
+            color: #382B23 !important;
+            font-size: 10.5px !important;
+            letter-spacing: .04em;
+        }
+        .dashboard-main .edit-page-wrap .edit-topbar-row > div:last-child > span[style*="#143825"] {
+            border-color: #bfd8c6 !important;
+            background: #e9f3eb !important;
+            color: #18583C !important;
+        }
+        .dashboard-main .edit-page-wrap .edit-topbar-row > div:last-child > span[style*="#991b1b"] {
+            border-color: #efc7c6 !important;
+            background: #fff1f0 !important;
+            color: #a52832 !important;
+        }
+        .dashboard-main .edit-page-wrap .edit-card {
+            margin-bottom: 18px;
+            overflow: hidden;
+            border: 1px solid #dbe5d8;
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 8px 22px rgba(31, 69, 39, .055);
+        }
+        .dashboard-main .edit-page-wrap .edit-card-header {
+            min-height: 54px;
+            padding: 14px 20px;
+            border-bottom: 1px solid #e5ebe2;
+            background: #f4f7f1 !important;
+        }
+        .dashboard-main .edit-page-wrap .edit-card-header h3 {
+            color: #18583C;
+            font: 700 15px/1.4 var(--font-display);
+        }
+        .dashboard-main .edit-page-wrap .edit-card-body {
+            padding: 22px;
+            color: #382B23;
+        }
+        .dashboard-main .edit-page-wrap .edit-field label {
+            color: #243f30;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .dashboard-main .edit-page-wrap .edit-input {
+            min-height: 42px;
+            padding: 10px 12px;
+            border: 1px solid #d4dfd2;
+            border-radius: 9px !important;
+            background: #fff;
+            color: #382B23;
+            font: 400 13px var(--font-main);
+        }
+        .dashboard-main .edit-page-wrap textarea.edit-input {
+            min-height: 88px;
+            line-height: 1.55;
+        }
+        .dashboard-main .edit-page-wrap .edit-input:focus {
+            border-color: #C5A66B;
+            box-shadow: 0 0 0 3px rgba(197, 166, 107, .18);
+            outline: 0;
+        }
+        .dashboard-main .edit-page-wrap .edit-hint {
+            color: #756b60;
+            line-height: 1.5;
+        }
+        .dashboard-main .edit-page-wrap .edit-choice-card {
+            min-height: 72px;
+            align-items: center;
+            padding: 15px 16px;
+            border: 1px solid #dbe5d8;
+            border-radius: 12px !important;
+            background: #fff;
+        }
+        .dashboard-main .edit-page-wrap .edit-choice-card.selected {
+            border: 1px solid #18583C !important;
+            background: #eef5ec !important;
+            box-shadow: inset 3px 0 0 #18583C;
+        }
+        .dashboard-main .edit-page-wrap .edit-choice-card input[type="radio"] {
+            accent-color: #18583C;
+        }
+        .dashboard-main .edit-page-wrap .inv-slot-wrapper {
+            overflow: hidden;
+            border: 1px solid #dbe5d8;
+            border-radius: 12px !important;
+            background: #fff;
+        }
+        .dashboard-main .edit-page-wrap .inv-slot-header {
+            padding: 9px 12px;
+            border-bottom: 1px solid #e2e9df;
+            background: #f1f5ed;
+            color: #385844;
+        }
+        .dashboard-main .edit-page-wrap .inv-slot-preview-area {
+            min-height: 136px;
+            background: #fafbf8;
+            color: #756b60;
+        }
+        .dashboard-main .edit-page-wrap .inv-slot-actions {
+            border-top: 1px solid #e2e9df;
+            background: #fff;
+        }
+        .dashboard-main .edit-page-wrap .inv-slot-action-btn {
+            min-height: 36px;
+            background: #fff;
+            color: #18583C;
+        }
+        .dashboard-main .edit-page-wrap .inv-slot-action-btn:hover {
+            background: #f4f7f1;
+        }
+        .dashboard-main .edit-page-wrap .inv-slot-action-btn.btn-slot-remove {
+            border-left-color: #e2e9df;
+            color: #a52832;
+        }
+        .dashboard-main .edit-page-wrap .publish-summary-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .dashboard-main .edit-page-wrap .publish-summary-cell {
+            border: 0;
+            border-radius: 10px;
+            background: #f4f7f1;
+        }
+        .dashboard-main .edit-page-wrap .publish-summary-cell small {
+            color: #756b60;
+        }
+        .dashboard-main .edit-page-wrap .publish-summary-cell strong {
+            color: #243f30;
+        }
+        .dashboard-main .edit-page-wrap .edit-btn-primary,
+        .dashboard-main .edit-page-wrap .edit-btn-secondary {
+            min-height: 42px;
+            padding: 0 20px;
+            border-radius: 999px !important;
+            font: 600 13px var(--font-main);
+        }
+        .dashboard-main .edit-page-wrap .edit-btn-primary:not(:disabled) {
+            border-color: #18583C !important;
+            background: #18583C !important;
+            color: #fff !important;
+        }
+        .dashboard-main .edit-page-wrap .edit-btn-primary:not(:disabled):hover {
+            border-color: #382B23 !important;
+            background: #382B23 !important;
+        }
+        .dashboard-main .edit-page-wrap .edit-btn-primary:disabled {
+            border-radius: 999px !important;
+        }
+        .dashboard-main .edit-page-wrap .edit-btn-secondary {
+            border-color: #382B23 !important;
+            background: #fff !important;
+            color: #382B23 !important;
+        }
+        .dashboard-main .edit-page-wrap .edit-btn-secondary:hover {
+            border-color: #C5A66B !important;
+            background: #f7f2e7 !important;
+        }
+        .dashboard-main .edit-page-wrap .edit-btn-utility {
+            padding: 7px 12px;
+            border-color: #cbd9c9;
+            border-radius: 999px !important;
+            background: #f4f7f1;
+            color: #18583C;
+        }
+        .dashboard-main .edit-page-wrap .edit-form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding: 14px 16px;
+            border: 1px solid #dbe5d8;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 6px 18px rgba(31, 69, 39, .045);
+        }
+        .dashboard-main .edit-page-wrap [role="alert"],
+        .dashboard-main .edit-page-wrap [role="status"] {
+            border-radius: 12px !important;
+            box-shadow: 0 5px 16px rgba(31, 69, 39, .04);
+        }
+        .dashboard-main .edit-page-wrap #reusable_marketplace_panel,
+        .dashboard-main .edit-page-wrap #non_reusable_panel,
+        .dashboard-main .edit-page-wrap #page_free_price_notice {
+            border-radius: 11px !important;
+        }
+        .dashboard-main .edit-page-wrap :is(a, button, .edit-input):focus-visible {
+            outline: 2px solid #C5A66B;
+            outline-offset: 3px;
+        }
+        body.business-dashboard-page .dashboard-main .edit-page-wrap .edit-input {
+            border-radius: 9px !important;
+        }
+        body.business-dashboard-page .dashboard-main .edit-page-wrap :is(.edit-btn-primary, .edit-btn-secondary, .edit-btn-utility) {
+            border-radius: 999px !important;
+        }
+        @media (max-width: 900px) {
+            .dashboard-main .edit-page-wrap .edit-grid-3,
+            .dashboard-main .edit-page-wrap .publish-summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 620px) {
+            .dashboard-main .edit-page-wrap .edit-topbar-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .dashboard-main .edit-page-wrap .edit-grid-2,
+            .dashboard-main .edit-page-wrap .edit-grid-3,
+            .dashboard-main .edit-page-wrap .inv-slots-grid-3,
+            .dashboard-main .edit-page-wrap .publish-summary-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .dashboard-main .edit-page-wrap .edit-card-header,
+            .dashboard-main .edit-page-wrap .edit-card-body {
+                padding-right: 16px;
+                padding-left: 16px;
+            }
+            .dashboard-main .edit-page-wrap .edit-form-actions {
+                flex-wrap: wrap;
+            }
+        }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
@@ -611,7 +872,7 @@ $canPublishNow = ! $isPermanentlySoldOut
                 <?php if ($isPermanentlySoldOut): ?>
                     </fieldset>
                 <?php else: ?>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;">
+                    <div class="edit-form-actions">
                         <a href="<?= route('business.inventory') ?>" class="edit-btn-secondary">Cancel</a>
                         <button type="submit" class="edit-btn-primary">Save Item</button>
                     </div>

@@ -110,7 +110,7 @@ $unreadNotificationsCount = $unreadNotificationsCount ?? 0;
                         <li>
                             <div>
                                 <strong><?= e($pendingBusiness->business_name ?: $pendingBusiness->name) ?></strong>
-                                <span><?= e($pendingBusiness->created_at?->timezone('Asia/Kuala_Lumpur')->format('j M Y, g:i A')) ?> MYT</span>
+                                <span><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($pendingBusiness->created_at)) ?></span>
                             </div>
                             <a class="admin-outline" href="#business-card-<?= $pendingBusiness->id ?>">Review application</a>
                         </li>
@@ -150,7 +150,7 @@ $unreadNotificationsCount = $unreadNotificationsCount ?? 0;
                                 <th scope="row"><?= e($business->business_name ?: $business->name) ?></th>
                                 <td><?= e($business->business_registration_number) ?></td>
                                 <td><?= e($business->industry) ?></td>
-                                <td><?= e($business->created_at?->timezone('Asia/Kuala_Lumpur')->format('j M Y')) ?></td>
+                                <td><?= e(\App\Services\MalaysiaTimeFormatter::date($business->created_at)) ?></td>
                                 <td><span class="application-status status-<?= e($business->account_status) ?>"><?= e(ucfirst($business->account_status)) ?></span></td>
                             </tr>
                         <?php } ?>
@@ -202,7 +202,7 @@ $unreadNotificationsCount = $unreadNotificationsCount ?? 0;
                                     'inventory_count' => $business->inventory_items_count ?? 0,
                                     'listings_count' => $business->marketplace_listings_count ?? 0,
                                     'review_note' => $business->review_note,
-                                    'submitted_at' => $business->created_at?->timezone('Asia/Kuala_Lumpur')->format('j M Y, g:i A').' MYT',
+                                    'submitted_at' => \App\Services\MalaysiaTimeFormatter::dateTime($business->created_at),
                                     'approve_url' => $business->account_status !== 'approved' ? route('admin.business.approve', $business) : null,
                                     'request_changes_url' => route('admin.business.request-changes', $business),
                                     'reject_url' => route('admin.business.reject', $business),

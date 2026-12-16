@@ -35,62 +35,197 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/business/dashboard.css?v=<?= filemtime(public_path('css/business/dashboard.css')) ?>">
     <style>
-        .pay-card {
-            max-width: 720px;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 0;
+        .checkout-workspace {
+            padding-block: clamp(24px, 3vw, 38px) 52px;
+        }
+        .checkout-workspace > :is(.page-header, .pay-notice, .pay-card) {
+            width: 100%;
+            max-width: 1080px;
+            margin-inline: auto;
+        }
+        .checkout-workspace .page-header {
+            margin-bottom: 20px;
+            padding: 0 0 18px;
+            border-bottom: 1px solid #dbe5d8;
+        }
+        .checkout-workspace .page-header h1 {
+            color: #18583C;
+            font-size: clamp(27px, 3vw, 38px);
+            letter-spacing: -.035em;
+        }
+        .checkout-workspace .page-header p {
+            margin: 7px 0 0;
+            color: #68796d;
+        }
+        .checkout-workspace .pay-notice {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 18px;
+            padding: 13px 16px;
+            border: 1px solid #c8dccb;
+            border-inline-start: 4px solid #18583C;
+            border-radius: 12px !important;
+            background: #edf3e9;
+            color: #173d2a;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        .pay-notice-error {
+            border-color: #e8c7c4;
+            border-inline-start-color: #a52832;
+            background: #fff5f2;
+            color: #8e2930;
+        }
+        .checkout-workspace .pay-card {
+            overflow: hidden;
+            border: 1px solid #dbe5d8;
+            border-radius: 18px !important;
+            background: #fff;
+            box-shadow: 0 12px 30px rgba(31, 69, 39, .08);
         }
         .pay-card-header {
-            padding: 16px 24px;
-            background: #143825;
-            color: #ffffff;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            padding: 16px clamp(16px, 3vw, 26px);
+            border-bottom: 1px solid #c9d8c8;
+            background: #143825;
+            color: #fff;
+        }
+        .pay-card-title {
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .checkout-order-reference {
+            color: #d8e6d6;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .03em;
         }
         .pay-card-body {
-            padding: clamp(14px, 3vw, 24px);
+            padding: clamp(16px, 3vw, 28px);
+            background: #fffdf8;
         }
-        .pay-table {
+        .checkout-workspace .checkout-seller-card {
+            margin-bottom: 16px;
+            padding: 15px 17px;
+            border: 1px solid #e3dbc8;
+            border-inline-start: 4px solid #C5A66B;
+            border-radius: 12px !important;
+            background: #f8f5ed;
+        }
+        .checkout-seller-label {
+            margin-bottom: 5px;
+            color: #766b5d;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+        .checkout-seller-name {
+            margin-bottom: 3px;
+            color: #18583C;
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .checkout-seller-address {
+            color: #68796d;
+            font-size: 12.5px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+        .checkout-workspace .checkout-item-preview {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+            padding: 13px 15px;
+            border: 1px solid #dbe5d8;
+            border-radius: 12px !important;
+            background: #fff;
+        }
+        .checkout-workspace .checkout-item-photo {
+            width: 82px;
+            height: 82px;
+            flex: 0 0 82px;
+            border: 1px solid #e3dbc8;
+            border-radius: 10px !important;
+            background: #f3f0e8;
+            object-fit: cover;
+        }
+        .checkout-item-name {
+            color: #173d2a;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .checkout-item-meta {
+            margin-top: 4px;
+            color: #68796d;
+            font-size: 12.5px;
+        }
+        .checkout-workspace .pay-table {
             width: 100%;
-            border-collapse: collapse;
-            border: 1px solid #cbd5e1;
+            border-collapse: separate;
+            border-spacing: 0;
             margin-bottom: 22px;
+            overflow: hidden;
+            border: 1px solid #dbe5d8;
+            border-radius: 12px !important;
         }
         .pay-table th {
             width: 36%;
             text-align: left;
             padding: 13px 16px;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
+            border-bottom: 1px solid #dbe5d8;
+            background: #edf3e9;
             font-size: 12px;
             font-weight: 700;
-            color: #475569;
+            color: #18583C;
             text-transform: uppercase;
             letter-spacing: 0.04em;
         }
         .pay-table td {
             padding: 13px 16px;
-            border: 1px solid #cbd5e1;
+            border-bottom: 1px solid #e6e8df;
+            background: #fff;
             font-size: 14px;
             font-weight: 600;
-            color: #0f172a;
+            color: #382B23;
+            overflow-wrap: anywhere;
         }
-        .status-tag {
-            display: inline-block;
-            padding: 3px 10px;
+        .pay-table tr:last-child :is(th, td) {
+            border-bottom: 0;
+        }
+        .pay-table .checkout-total-row :is(th, td) {
+            border-top: 2px solid #C5A66B;
+            background: #f3ead6;
+            color: #382B23;
+        }
+        .pay-table .checkout-total-row td {
+            color: #18583C;
+            font-size: 18px;
+            font-weight: 800;
+        }
+        .checkout-workspace .status-tag {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 4px 11px;
+            border-radius: 999px !important;
             font-size: 11.5px;
             font-weight: 700;
-            border-radius: 0;
             text-transform: uppercase;
         }
-        .status-paid { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
-        .status-free { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-        .status-pending { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-        .status-failed { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
-        .status-cancelled { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-        .status-refunded { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+        .status-paid { background: #e8f3e6; color: #18583C; border: 1px solid #bcd4c3; }
+        .status-free { background: #f3ead6; color: #604638; border: 1px solid #d9c9aa; }
+        .status-pending { background: #f7f0e1; color: #6c5127; border: 1px solid #DECDA8; }
+        .status-failed { background: #fff5f2; color: #8e2930; border: 1px solid #e8c7c4; }
+        .status-cancelled { background: #f1f0eb; color: #62564a; border: 1px solid #d8ccba; }
+        .status-refunded { background: #f3ead6; color: #604638; border: 1px solid #d9c9aa; }
         .pay-actions {
             display: flex;
             justify-content: space-between;
@@ -98,86 +233,79 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
             gap: 12px;
             flex-wrap: wrap;
         }
-        .btn-pay-primary {
+        .checkout-payment-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .checkout-workspace .btn-pay-primary {
             padding: 11px 24px;
-            background: #143825;
-            border: 1px solid #143825;
-            color: #ffffff;
+            background: #18583C;
+            border: 1px solid #18583C;
+            color: #fff;
             font-size: 13.5px;
             font-weight: 700;
             text-decoration: none;
             cursor: pointer;
-            border-radius: 0;
+            border-radius: 999px !important;
+            transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
         }
         .btn-pay-primary:hover {
-            background: #0d2b1b;
+            border-color: #382B23;
+            background: #382B23;
+            transform: translateY(-1px);
         }
-        .btn-pay-secondary {
+        .checkout-workspace .btn-pay-secondary {
             padding: 10px 18px;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            color: #334155;
+            background: #fffdf8;
+            border: 1px solid #C5A66B;
+            color: #382B23;
             font-size: 13px;
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
-            border-radius: 0;
+            border-radius: 999px !important;
+            transition: background-color .16s ease, border-color .16s ease, color .16s ease;
         }
         .btn-pay-secondary:hover {
-            background: #f1f5f9;
-        }
-        .checkout-workspace {
-            padding-inline: clamp(20px, 4vw, 48px);
-        }
-        .checkout-workspace :is(.page-header, .pay-notice, .pay-card) {
-            max-width: 720px;
-            margin-inline: auto;
-        }
-        .checkout-workspace .page-header {
-            padding: 0;
-            border: 0;
-        }
-        .checkout-workspace .page-header h1 {
-            color: #14532d;
-            font-size: clamp(26px, 3vw, 40px);
-        }
-        .pay-card {
-            border-color: var(--card-border);
-            box-shadow: 0 5px 12px rgba(20, 83, 45, .05);
-        }
-        .pay-card-header {
-            flex-wrap: wrap;
-            gap: 8px 16px;
-            padding-inline: clamp(14px, 3vw, 24px);
-        }
-        .pay-table th {
-            background: #eef5eb;
-            color: #14532d;
-        }
-        .pay-table :is(th, td) {
-            padding-inline: clamp(8px, 2vw, 16px);
-            overflow-wrap: anywhere;
+            background: #f3ead6;
+            border-color: #ad8c58;
+            color: #382B23;
         }
         .checkout-workspace :is(.btn-pay-primary, .btn-pay-secondary) {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             min-height: 40px;
-            border-radius: 6px !important;
+            white-space: nowrap;
         }
-        .checkout-workspace .btn-pay-primary {
-            background: #176b40;
-            border-color: #176b40;
-        }
-        .checkout-workspace .btn-pay-primary:hover { background: #105331; }
-        .checkout-workspace .btn-pay-secondary {
-            border-color: #a3bfa6;
-            color: #143825;
-        }
-        .checkout-workspace .btn-pay-secondary:hover { background: #eef5eb; }
         .checkout-workspace :is(a, button):focus-visible {
-            outline: 2px solid #176b40;
-            outline-offset: 2px;
+            outline: 2px solid #C5A66B;
+            outline-offset: 3px;
+        }
+        @media (max-width: 640px) {
+            .pay-card-body { padding: 16px; }
+            .pay-table,
+            .pay-table tbody,
+            .pay-table tr { display: block; }
+            .pay-table tr { border-bottom: 1px solid #e6e8df; }
+            .pay-table tr:last-child { border-bottom: 0; }
+            .pay-table th,
+            .pay-table td {
+                display: block;
+                width: 100%;
+                padding: 9px 12px;
+                border: 0;
+            }
+            .pay-table td { padding-top: 0; }
+            .pay-table .checkout-total-row td { padding-top: 4px; }
+            .pay-actions { align-items: stretch; }
+            .pay-actions > *,
+            .checkout-payment-actions,
+            .checkout-payment-actions > *,
+            .checkout-payment-actions form { width: 100%; }
+            .checkout-payment-actions { flex-direction: column; }
+            .checkout-workspace :is(.btn-pay-primary, .btn-pay-secondary) { width: 100%; }
         }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
@@ -202,37 +330,37 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
             </header>
 
             <?php if (session('status')): ?>
-                <div class="pay-notice" style="background:#eef6ed;border:1px solid #b9dec0;border-left:3px solid #176b40;color:#143825;padding:12px 16px;font-size:13px;margin-bottom:18px;font-weight:600;">
+                <div class="pay-notice" role="status">
                     <?= e(session('status')) ?>
                 </div>
             <?php endif; ?>
 
             <?php if ($errors->any()): ?>
-                <div class="pay-notice" style="background:#fff5f4;border:1px solid #fed7d2;border-left:3px solid #b91c1c;color:#b91c1c;padding:12px 16px;font-size:13px;margin-bottom:18px;font-weight:600;">
+                <div class="pay-notice pay-notice-error" role="alert">
                     <?= e($errors->first()) ?>
                 </div>
             <?php endif; ?>
 
             <div class="pay-card">
                 <div class="pay-card-header">
-                    <strong style="font-size:15px;">Order Checkout Summary</strong>
-                    <span style="font-size:12px;color:#cde0d3;"><?= e($exchange->resolvedOrderReference()) ?></span>
+                    <strong class="pay-card-title">Order Checkout Summary</strong>
+                    <span class="checkout-order-reference"><?= e($exchange->resolvedOrderReference()) ?></span>
                 </div>
 
                 <div class="pay-card-body">
                     <!-- Seller Information displayed clearly at the top -->
-                    <div style="padding:14px 16px;background:#f8faf8;border:1px solid #cbd5e1;border-left:4px solid #143825;margin-bottom:18px;">
-                        <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Seller Information</div>
-                        <div style="font-size:15px;font-weight:800;color:#143825;margin-bottom:3px;"><?= e($sellerName) ?></div>
-                        <div style="font-size:12.5px;color:#334155;line-height:1.45;"><?= e($sellerAddressDisplay) ?></div>
+                    <div class="checkout-seller-card">
+                        <div class="checkout-seller-label">Seller Information</div>
+                        <div class="checkout-seller-name"><?= e($sellerName) ?></div>
+                        <div class="checkout-seller-address"><?= e($sellerAddressDisplay) ?></div>
                     </div>
 
                     <?php if ($itemPhoto): ?>
-                        <div style="display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid #cbd5e1;background:#ffffff;margin-bottom:18px;">
-                            <img src="<?= e($itemPhoto) ?>" alt="<?= e($itemName) ?>" style="width:72px;height:72px;object-fit:cover;border:1px solid #cbd5e1;flex-shrink:0;">
+                        <div class="checkout-item-preview">
+                            <img class="checkout-item-photo" src="<?= e($itemPhoto) ?>" alt="<?= e($itemName) ?>" loading="lazy">
                             <div>
-                                <div style="font-size:15px;font-weight:700;color:#0f172a;"><?= e($itemName) ?></div>
-                                <div style="font-size:12.5px;color:#475569;margin-top:2px;">Quantity Selected: <strong><?= e($qtyFormatted) ?></strong> &middot; <?= e($unitPriceDisplay) ?></div>
+                                <div class="checkout-item-name"><?= e($itemName) ?></div>
+                                <div class="checkout-item-meta">Quantity Selected: <strong><?= e($qtyFormatted) ?></strong> &middot; <?= e($unitPriceDisplay) ?></div>
                             </div>
                         </div>
                     <?php endif; ?>
@@ -263,11 +391,11 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
                                 <th>Platform transaction fee (<?= number_format((float) $feeQuote['rate'], 2) ?>%)</th>
                                 <td>RM <?= number_format((float) $feeQuote['fee'], 2) ?></td>
                             </tr>
-                            <tr>
+                            <tr class="checkout-total-row">
                                 <th>Total Amount (RM)</th>
-                                <td style="font-size:17px;font-weight:800;color:#143825;"><?= e($totalDisplay) ?></td>
+                                <td><?= e($totalDisplay) ?></td>
                             </tr>
-                            <tr>
+                            <tr class="checkout-status-row">
                                 <th>Payment Status</th>
                                 <td><span class="status-tag <?= $statusClass ?>"><?= e($statusLabel) ?></span></td>
                             </tr>
@@ -279,7 +407,7 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
                             &larr; Order Details
                         </a>
 
-                        <div style="display:flex;gap:10px;align-items:center;">
+                        <div class="checkout-payment-actions">
                             <?php if (! $isFree && $exchange->requiresStripePayment() && ! in_array($rawStatus, ['paid', 'refunded'], true)): ?>
                                 <form method="POST" action="<?= route('business.payments.stripe.checkout', $exchange) ?>" style="margin:0;">
                                     <?= csrf_field() ?>

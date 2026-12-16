@@ -3154,6 +3154,280 @@ body.business-dashboard-page .sidebar-logout-btn svg { width:16px; height:16px; 
     body.business-dashboard-page .sidebar-account { transition:none; }
 }
 
+/* Marketplace listing modal: warm EcoCycle surfaces with forest and brass accents. */
+body.business-dashboard-page #list-market-modal {
+    background:rgba(24,43,33,.7) !important;
+    -webkit-backdrop-filter:blur(4px);
+    backdrop-filter:blur(4px);
+}
+body.business-dashboard-page #list-market-modal .modal-dialog-large {
+    border:1px solid #C5A66B !important;
+    border-radius:22px !important;
+    background:#FBF9F4 !important;
+    box-shadow:0 24px 64px rgba(31,25,20,.3) !important;
+}
+body.business-dashboard-page #list-market-modal .modal-header {
+    padding:18px 24px !important;
+    border-bottom:1px solid rgba(197,166,107,.72) !important;
+    border-radius:21px 21px 0 0 !important;
+    background:#18583C !important;
+}
+body.business-dashboard-page #list-market-modal .modal-header h3 {
+    color:#fff !important;
+    font-size:19px !important;
+    letter-spacing:-.02em;
+}
+body.business-dashboard-page #list-market-modal .modal-close-btn {
+    width:38px !important;
+    height:38px !important;
+    border:1px solid #C5A66B !important;
+    border-radius:50% !important;
+    background:#C5A66B !important;
+    color:#382B23 !important;
+    font-size:16px !important;
+    transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease !important;
+}
+body.business-dashboard-page #list-market-modal .modal-close-btn:hover {
+    border-color:#382B23 !important;
+    background:#382B23 !important;
+    color:#fff !important;
+    transform:rotate(4deg);
+}
+body.business-dashboard-page #list-market-modal .modal-body {
+    padding:22px 24px !important;
+    gap:17px !important;
+    background:#FBF9F4 !important;
+    color:#382B23 !important;
+    scrollbar-color:#C5A66B #EFE9DC !important;
+}
+body.business-dashboard-page #list-market-modal .modal-body::-webkit-scrollbar-track {
+    border-radius:999px !important;
+    background:#EFE9DC !important;
+}
+body.business-dashboard-page #list-market-modal .modal-body::-webkit-scrollbar-thumb {
+    border-radius:999px !important;
+    background:#C5A66B !important;
+}
+body.business-dashboard-page #list-market-modal .modal-body::-webkit-scrollbar-thumb:hover {
+    background:#A78443 !important;
+}
+body.business-dashboard-page #list-market-modal .modal-body > p:first-child {
+    margin:0 !important;
+    padding:12px 15px !important;
+    border:1px solid #DECDA8 !important;
+    border-left:4px solid #C5A66B !important;
+    border-radius:12px !important;
+    background:#F3EBDD !important;
+    color:#59483A !important;
+}
+body.business-dashboard-page #list-market-modal .modal-body > p:first-child strong {
+    color:#382B23 !important;
+}
+body.business-dashboard-page #list-market-modal #lm_source_stock {
+    color:#18583C !important;
+}
+body.business-dashboard-page #list-market-modal .modal-body .form-group {
+    padding:0 !important;
+    background:transparent !important;
+}
+body.business-dashboard-page #list-market-modal .modal-body label {
+    color:#382B23 !important;
+    font-weight:700 !important;
+}
+body.business-dashboard-page #list-market-modal .modal-body label small,
+body.business-dashboard-page #list-market-modal .modal-body .inv-photo-hint,
+body.business-dashboard-page #list-market-modal .modal-body #lm_price_hint {
+    color:#76695B !important;
+}
+body.business-dashboard-page #list-market-modal .modal-body :is(input[type="text"],input[type="number"],select,textarea) {
+    min-height:44px;
+    border:1px solid #D8D0C2 !important;
+    border-radius:10px !important;
+    background:#fff !important;
+    color:#382B23 !important;
+    box-shadow:0 1px 2px rgba(56,43,35,.035);
+    transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease !important;
+}
+body.business-dashboard-page #list-market-modal .modal-body textarea {
+    min-height:88px;
+}
+body.business-dashboard-page #list-market-modal .modal-body :is(input[type="text"],input[type="number"],select,textarea):focus {
+    border-color:#C5A66B !important;
+    background:#fff !important;
+    box-shadow:0 0 0 3px rgba(197,166,107,.2) !important;
+}
+body.business-dashboard-page #list-market-modal .inv-photo-uploader-box {
+    padding:15px !important;
+    border:1px solid #D9DDCF !important;
+    border-radius:15px !important;
+    background:#F1F3EA !important;
+}
+body.business-dashboard-page #list-market-modal .btn-choose-photos {
+    min-height:40px;
+    padding:8px 15px !important;
+    border:1px solid #18583C !important;
+    border-radius:999px !important;
+    background:#18583C !important;
+    color:#fff !important;
+    transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease !important;
+}
+body.business-dashboard-page #list-market-modal .btn-choose-photos:hover {
+    border-color:#382B23 !important;
+    background:#382B23 !important;
+    box-shadow:0 4px 12px rgba(56,43,35,.16);
+}
+body.business-dashboard-page #list-market-modal .inv-slots-grid-3 {
+    gap:12px !important;
+}
+body.business-dashboard-page #list-market-modal #lm_slots_grid .inv-slot-card {
+    height:110px;
+    overflow:hidden;
+    border:1px solid #DED6C8 !important;
+    border-radius:10px !important;
+    background:#fff !important;
+    transition:border-color .18s ease,box-shadow .18s ease !important;
+}
+body.business-dashboard-page #list-market-modal #lm_slots_grid .inv-slot-card img {
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+body.business-dashboard-page #list-market-modal #lm_slots_grid .inv-slot-card.empty-slot {
+    border:1px dashed #C5A66B !important;
+    background:#FBF7EE !important;
+    color:#18583C !important;
+    cursor:pointer;
+    transition:border-color .18s ease,background-color .18s ease,color .18s ease !important;
+}
+body.business-dashboard-page #list-market-modal #lm_slots_grid .inv-slot-card.empty-slot:hover {
+    border-color:#18583C !important;
+    background:#EEF2E9 !important;
+    color:#382B23 !important;
+}
+body.business-dashboard-page #list-market-modal #lm_slots_grid .inv-slot-remove-btn {
+    top:6px;
+    right:6px;
+    width:25px;
+    height:25px;
+    border:1px solid #fff !important;
+    border-radius:50% !important;
+    background:#382B23 !important;
+}
+body.business-dashboard-page #list-market-modal #lm_slots_grid .inv-slot-remove-btn:hover {
+    background:#A52B2B !important;
+}
+body.business-dashboard-page #list-market-modal .inv-slot-cover-badge {
+    border-radius:0 0 10px 10px !important;
+    background:rgba(24,88,60,.94) !important;
+}
+body.business-dashboard-page #list-market-modal .offer-toggle-card {
+    min-height:82px;
+    justify-content:center !important;
+    border:1px solid #DED6C8 !important;
+    border-radius:12px !important;
+    background:#fff !important;
+    transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease !important;
+}
+body.business-dashboard-page #list-market-modal .offer-toggle-card:hover {
+    border-color:#C5A66B !important;
+    background:#FBF7EE !important;
+}
+body.business-dashboard-page #list-market-modal .offer-toggle-card:has(input[type="radio"]:checked) {
+    border:2px solid #C5A66B !important;
+    border-radius:12px !important;
+    background:#F5EDDC !important;
+    box-shadow:inset 0 0 0 1px rgba(197,166,107,.14);
+}
+body.business-dashboard-page #list-market-modal .offer-toggle-card .offer-label {
+    color:#18583C !important;
+}
+body.business-dashboard-page #list-market-modal .offer-toggle-card .offer-sub {
+    color:#76695B !important;
+}
+body.business-dashboard-page #list-market-modal input[name="reusability"] + .form-group > div {
+    padding:12px 15px !important;
+    border:1px solid #D6DCCF !important;
+    border-left:4px solid #18583C !important;
+    border-radius:12px !important;
+    background:#EEF2E9 !important;
+}
+body.business-dashboard-page #list-market-modal input[name="reusability"] + .form-group > div strong {
+    color:#18583C !important;
+}
+body.business-dashboard-page #list-market-modal .modal-footer {
+    padding:15px 24px !important;
+    border-top:1px solid #E0D7C8 !important;
+    border-radius:0 0 21px 21px !important;
+    background:#F3F0E8 !important;
+}
+body.business-dashboard-page #list-market-modal .modal-footer .btn-cancel,
+body.business-dashboard-page #list-market-modal .modal-footer .btn-save {
+    min-height:44px;
+    padding:10px 20px !important;
+    border-radius:999px !important;
+    font-weight:700 !important;
+    transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease !important;
+}
+body.business-dashboard-page #list-market-modal .modal-footer .btn-cancel {
+    border:1px solid #382B23 !important;
+    background:#fff !important;
+    color:#382B23 !important;
+}
+body.business-dashboard-page #list-market-modal .modal-footer .btn-cancel:hover {
+    border-color:#C5A66B !important;
+    background:#C5A66B !important;
+    color:#382B23 !important;
+    box-shadow:0 3px 10px rgba(56,43,35,.12);
+}
+body.business-dashboard-page #list-market-modal .modal-footer .btn-save {
+    border:1px solid #18583C !important;
+    background:#18583C !important;
+    color:#fff !important;
+}
+body.business-dashboard-page #list-market-modal .modal-footer .btn-save:hover {
+    border-color:#382B23 !important;
+    background:#382B23 !important;
+    color:#fff !important;
+    box-shadow:0 4px 12px rgba(56,43,35,.18);
+    transform:translateY(-1px);
+}
+body.business-dashboard-page #list-market-modal :is(button,input,select,textarea):focus-visible {
+    outline:2px solid #C5A66B !important;
+    outline-offset:2px;
+}
+@media(max-width:640px) {
+    body.business-dashboard-page #list-market-modal {
+        padding:12px !important;
+    }
+    body.business-dashboard-page #list-market-modal .modal-dialog-large {
+        width:calc(100vw - 24px) !important;
+        max-height:calc(100dvh - 24px) !important;
+        border-radius:18px !important;
+    }
+    body.business-dashboard-page #list-market-modal .modal-header,
+    body.business-dashboard-page #list-market-modal .modal-body {
+        padding-inline:16px !important;
+    }
+    body.business-dashboard-page #list-market-modal .modal-footer {
+        padding:12px 16px !important;
+        gap:8px !important;
+    }
+    body.business-dashboard-page #list-market-modal .modal-footer :is(.btn-cancel,.btn-save) {
+        flex:1 1 auto;
+        justify-content:center;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    body.business-dashboard-page #list-market-modal :is(.modal-close-btn,.btn-choose-photos,.inv-slot-card,.inv-slot-action-btn,.offer-toggle-card,.modal-footer .btn-cancel,.modal-footer .btn-save) {
+        transition:none !important;
+    }
+    body.business-dashboard-page #list-market-modal .modal-footer .btn-save:hover,
+    body.business-dashboard-page #list-market-modal .modal-close-btn:hover {
+        transform:none;
+    }
+}
+
 /* Directory cards inspired by the supplied people-card reference. */
 body.business-dashboard-page main.business-directory,
 body.business-dashboard-page main.business-directory :not(svg):not(svg *) {

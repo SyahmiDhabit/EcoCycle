@@ -572,6 +572,655 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
         #seller-review-list small { display: block; margin-top: 4px; color: var(--text-secondary); }
         #seller-review-list p { margin: 8px 0 0; white-space: pre-wrap; }
         #seller-review-more { margin-top: 14px; }
+
+        /* Marketplace workspace theme aligned with the inventory modal. */
+        body.business-dashboard-page.marketplace-page {
+            --mkt-forest: #18583C;
+            --mkt-gold: #C5A66B;
+            --mkt-chocolate: #382B23;
+            --mkt-cream: #FBF9F4;
+            --mkt-surface: #F3F0E8;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace {
+            padding-block: clamp(24px, 3vw, 36px) 56px;
+            color: var(--mkt-chocolate);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .page-header {
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #dbe5d8;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .page-header h1,
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .section-header-title h2 {
+            color: var(--mkt-forest) !important;
+            letter-spacing: -.035em;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .page-header p,
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .section-header-title p {
+            color: #756b60;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-alert {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 18px;
+            padding: 12px 16px;
+            border-radius: 12px !important;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-alert-success {
+            border: 1px solid #c4d9c8;
+            border-inline-start: 4px solid var(--mkt-forest);
+            background: #eaf2ec;
+            color: var(--mkt-forest);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-alert-error {
+            border: 1px solid #e8c7c4;
+            border-inline-start: 4px solid #a52832;
+            background: #fff5f2;
+            color: #8e2930;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-alert-limit {
+            border: 1px solid #DECDA8;
+            border-inline-start: 4px solid var(--mkt-gold);
+            background: #F3F0E8;
+            color: var(--mkt-chocolate);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-alert-limit a {
+            color: var(--mkt-forest) !important;
+            font-weight: 700;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-tabs {
+            gap: 5px;
+            padding: 5px;
+            border: 1px solid #e3d9c6;
+            border-radius: 999px !important;
+            background: var(--mkt-surface);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .mkt-tab-btn {
+            min-height: 42px;
+            padding-inline: 16px;
+            border: 1px solid transparent;
+            border-radius: 999px !important;
+            background: transparent;
+            color: #62564a;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .mkt-tab-btn:hover {
+            border-color: #DECDA8;
+            background: #FBF9F4;
+            color: var(--mkt-chocolate);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .mkt-tab-btn.active {
+            border-color: var(--mkt-forest);
+            background: var(--mkt-forest);
+            color: #fff;
+        }
+        body.business-dashboard-page.marketplace-page .mkt-tab-badge {
+            border-radius: 999px !important;
+            border-color: #d7c59e;
+            background: #FBF9F4;
+            color: var(--mkt-chocolate);
+        }
+        body.business-dashboard-page.marketplace-page .mkt-tab-btn.active .mkt-tab-badge {
+            border-color: rgba(255, 255, 255, .38);
+            background: rgba(255, 255, 255, .14);
+            color: #fff;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .filter-card {
+            padding: clamp(16px, 2vw, 22px);
+            border: 1px solid #dbe5d8;
+            border-radius: 18px !important;
+            background: #fff;
+            box-shadow: 0 10px 28px rgba(31, 69, 39, .06);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .filter-row-top {
+            gap: 12px;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .filter-field label {
+            margin-bottom: 7px;
+            color: var(--mkt-chocolate);
+            font-size: 12px;
+            font-weight: 700;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .filter-field :is(input, select) {
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            height: 44px;
+            padding: 0 13px;
+            border: 1px solid #d8ccba !important;
+            border-radius: 10px !important;
+            background-color: #fff !important;
+            color: var(--mkt-chocolate) !important;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .filter-field :is(input, select):focus {
+            border-color: var(--mkt-gold) !important;
+            outline: 0;
+            box-shadow: 0 0 0 3px rgba(197, 166, 107, .2);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-filter-actions {
+            align-items: flex-end;
+            gap: 8px;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace button {
+            border-radius: 999px !important;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace :is(.btn-search, .btn-back-directory, .btn-view-quick, .btn-claim-action, .btn-choose-photos, .seller-rating-button, .mkt-tab-btn, .marketplace-filter-actions button, .listing-card-footer button, .listing-card-footer a) {
+            min-height: 40px;
+            border-radius: 999px !important;
+            font-weight: 700;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .btn-search,
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .btn-claim-action {
+            border-color: var(--mkt-forest) !important;
+            background: var(--mkt-forest) !important;
+            color: #fff !important;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace :is(.btn-search, .btn-claim-action):hover:not(:disabled) {
+            border-color: var(--mkt-chocolate) !important;
+            background: var(--mkt-chocolate) !important;
+            color: #fff !important;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .btn-claim-action:disabled {
+            border-color: #d7d9d2 !important;
+            background: #e9e8e2 !important;
+            color: #726d63 !important;
+            cursor: not-allowed;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .btn-back-directory,
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .btn-view-quick {
+            border: 1px solid var(--mkt-gold) !important;
+            background: var(--mkt-cream) !important;
+            color: var(--mkt-chocolate) !important;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace :is(.btn-back-directory, .btn-view-quick):hover {
+            border-color: var(--mkt-chocolate) !important;
+            background: #EFE9DC !important;
+            color: var(--mkt-chocolate) !important;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .seller-rating-button {
+            min-height: 30px;
+            border-radius: 999px !important;
+            border-color: #DECDA8;
+            background: #f7f0e1;
+            color: #6c5127;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card {
+            border: 1px solid #dbe5d8;
+            border-radius: 16px !important;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(31, 69, 39, .07);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card:hover {
+            border-color: #C5A66B;
+            box-shadow: 0 14px 32px rgba(56, 43, 35, .12);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card.is-sold-out {
+            background: #f1f0eb;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-img-container {
+            border-bottom-color: #e4e9df;
+            background: #F3F0E8;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-body {
+            padding: 17px 18px 18px;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-title {
+            color: var(--mkt-forest);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace :is(.offer-type-badge, .condition-pill, .qty-badge, .img-count-badge, .listing-sold-out-ribbon, .badge-reusable, .badge-not-reusable) {
+            border-radius: 999px !important;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .offer-type-badge.buy {
+            border-color: #bcd4c3;
+            background: #eaf2ec;
+            color: var(--mkt-forest);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .offer-type-badge.free {
+            border-color: #DECDA8;
+            background: #f7f0e1;
+            color: #6c5127;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .offer-type-badge.borrow {
+            border-color: #DECDA8;
+            background: #F3F0E8;
+            color: var(--mkt-chocolate);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .condition-pill {
+            border-radius: 999px !important;
+            border-color: #e3d9c6;
+            background: #FBF9F4;
+            color: #62564a;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-pricing-box {
+            padding: 11px 13px;
+            border: 1px solid #e5dccb;
+            border-radius: 12px !important;
+            background: #FBF9F4;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .price-main,
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .price-main.free-price {
+            color: var(--mkt-forest);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .price-main.borrow-price {
+            color: #7b5e2e;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .qty-badge {
+            border-color: #bcd4c3;
+            border-radius: 999px !important;
+            background: #eaf2ec;
+            color: var(--mkt-forest);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card.is-sold-out .qty-badge {
+            border-color: #d7d9d2;
+            background: #e9e8e2;
+            color: #726d63;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card-footer {
+            border-top-color: #e7e6dd;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card-footer > div > span {
+            border: 1px solid #bcd4c3 !important;
+            border-radius: 999px !important;
+            background: #eaf2ec !important;
+            color: var(--mkt-forest) !important;
+            font-weight: 700;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card-footer button[title="Delete listing"] {
+            min-height: 34px;
+            padding-inline: 13px !important;
+            border: 1px solid #e8c7c4 !important;
+            border-radius: 999px !important;
+            background: #fff5f2 !important;
+            color: #9b3438 !important;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-img-nav-btn {
+            border: 1px solid #C5A66B;
+            border-radius: 50% !important;
+            background: rgba(251, 249, 244, .96);
+            color: var(--mkt-chocolate);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-dots-indicator {
+            border-radius: 999px !important;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-dot {
+            border-radius: 999px !important;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-empty-state {
+            border: 1px solid #dbe5d8;
+            border-radius: 18px !important;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(31, 69, 39, .06);
+            margin-bottom: 32px;
+            padding: 44px 24px;
+            text-align: center;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-empty-title {
+            margin: 0 0 6px;
+            color: var(--mkt-forest);
+            font-size: 18px;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-empty-copy {
+            max-width: 500px;
+            margin: 0 auto 20px;
+            color: #756b60;
+            line-height: 1.55;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-empty-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace :is(a, button, input, select):focus-visible {
+            outline: 2px solid var(--mkt-gold) !important;
+            outline-offset: 3px;
+        }
+        body.business-dashboard-page.marketplace-page .modal-overlay {
+            background: rgba(34, 43, 35, .7) !important;
+            backdrop-filter: blur(3px);
+        }
+        body.business-dashboard-page.marketplace-page .modal-card {
+            border: 1px solid #C5A66B !important;
+            border-radius: 19px !important;
+            background: var(--mkt-cream) !important;
+            box-shadow: 0 24px 64px rgba(28, 30, 24, .3) !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-header {
+            gap: 12px;
+            border-bottom: 1px solid rgba(197, 166, 107, .8) !important;
+            border-radius: 18px 18px 0 0 !important;
+            background: var(--mkt-forest) !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-header h3 {
+            color: #fff !important;
+            letter-spacing: -.02em;
+        }
+        body.business-dashboard-page.marketplace-page .modal-header small {
+            color: #e7e8dc !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-close-btn {
+            width: 38px !important;
+            height: 38px !important;
+            border: 1px solid #C5A66B !important;
+            border-radius: 50% !important;
+            background: #C5A66B !important;
+            color: var(--mkt-chocolate) !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-close-btn:hover {
+            border-color: #d9bf8b !important;
+            background: #d9bf8b !important;
+            color: var(--mkt-chocolate) !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-body {
+            background: var(--mkt-cream) !important;
+            color: var(--mkt-chocolate) !important;
+            scrollbar-color: var(--mkt-gold) #EFE9DC !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-body::-webkit-scrollbar-track {
+            border-radius: 999px !important;
+            background: #EFE9DC !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-body::-webkit-scrollbar-thumb {
+            border-radius: 999px !important;
+            background: var(--mkt-gold) !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-body :is(label, h4) {
+            color: var(--mkt-chocolate) !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-body :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) {
+            border: 1px solid #D8CCB7 !important;
+            border-radius: 10px !important;
+            background-color: #fff !important;
+            color: var(--mkt-chocolate) !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-body :is(input, select, textarea):focus {
+            border-color: var(--mkt-gold) !important;
+            box-shadow: 0 0 0 3px rgba(197, 166, 107, .2) !important;
+            outline: 0;
+        }
+        body.business-dashboard-page.marketplace-page .modal-body button {
+            border-radius: 999px !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-body .modal-close-btn {
+            border-radius: 50% !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-body .modal-detail-grid {
+            border-color: #e5dccb;
+            border-radius: 14px !important;
+            background: var(--mkt-surface);
+        }
+        body.business-dashboard-page.marketplace-page #listing-detail-modal .modal-body > div:first-child {
+            border-color: #e5dccb !important;
+            border-radius: 14px !important;
+        }
+        body.business-dashboard-page.marketplace-page #listing-detail-modal #modal-detail-desc {
+            border-color: #e5dccb !important;
+            border-radius: 12px !important;
+            background: #fff !important;
+        }
+        body.business-dashboard-page.marketplace-page #create-listing-modal #mkt_sourced_banner {
+            border: 1px solid #DECDA8 !important;
+            border-radius: 12px !important;
+            background: #F3F0E8 !important;
+        }
+        body.business-dashboard-page.marketplace-page #create-listing-modal .inv-photo-top-bar {
+            align-items: center;
+            gap: 10px;
+        }
+        body.business-dashboard-page.marketplace-page #create-listing-modal .offer-toggle-card {
+            border: 1px solid #D8CCB7;
+            border-radius: 12px !important;
+            background: #fff;
+        }
+        body.business-dashboard-page.marketplace-page #create-listing-modal .offer-toggle-card:has(input[type="radio"]:checked) {
+            border-color: var(--mkt-gold) !important;
+            background: #f7f0e1 !important;
+            box-shadow: inset 0 0 0 1px var(--mkt-gold);
+        }
+        body.business-dashboard-page.marketplace-page .modal-footer {
+            gap: 10px !important;
+            border-top: 1px solid #E5DCCB !important;
+            border-radius: 0 0 18px 18px !important;
+            background: var(--mkt-surface) !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-footer :is(button, a) {
+            min-height: 42px;
+            padding-inline: 18px;
+            border-radius: 999px !important;
+            font-weight: 700;
+        }
+        body.business-dashboard-page.marketplace-page .modal-footer .btn-cancel,
+        body.business-dashboard-page.marketplace-page .modal-footer .btn-reset {
+            border: 1px solid #8D7D69 !important;
+            background: #FBF9F4 !important;
+            color: var(--mkt-chocolate) !important;
+        }
+        body.business-dashboard-page.marketplace-page .modal-footer .btn-save,
+        body.business-dashboard-page.marketplace-page .modal-footer .btn-claim-action {
+            border: 1px solid var(--mkt-forest) !important;
+            background: var(--mkt-forest) !important;
+            color: #fff !important;
+        }
+        body.business-dashboard-page.marketplace-page .inv-picker-grid {
+            gap: 12px;
+        }
+        body.business-dashboard-page.marketplace-page .inv-pick-card {
+            border: 1px solid #dbe5d8;
+            border-radius: 14px !important;
+            background: #fff;
+        }
+        body.business-dashboard-page.marketplace-page .inv-pick-card:hover {
+            border-color: var(--mkt-gold);
+            background: #FBF9F4;
+        }
+        body.business-dashboard-page.marketplace-page :is(.inv-pick-thumb, .inv-photo-uploader-box, .inv-slot-card, .offer-toggle-card) {
+            border-radius: 12px !important;
+        }
+        body.business-dashboard-page.marketplace-page .inv-photo-uploader-box {
+            border-color: #DECDA8 !important;
+            background: #F3F0E8 !important;
+        }
+        body.business-dashboard-page.marketplace-page .offer-toggle-card:has(input[type="radio"]:checked) {
+            border-color: var(--mkt-gold) !important;
+            background: #f7f0e1 !important;
+            box-shadow: inset 0 0 0 1px var(--mkt-gold);
+        }
+        body.business-dashboard-page.marketplace-page .seller-reviews-dialog {
+            border: 1px solid #C5A66B !important;
+            border-radius: 18px !important;
+            background: var(--mkt-cream) !important;
+            box-shadow: 0 24px 64px rgba(28, 30, 24, .3) !important;
+        }
+        body.business-dashboard-page.marketplace-page .seller-reviews-header {
+            border-radius: 17px 17px 0 0 !important;
+            border-bottom: 1px solid rgba(197, 166, 107, .8);
+            background: var(--mkt-forest);
+            color: #fff;
+        }
+        body.business-dashboard-page.marketplace-page .seller-reviews-header h2 {
+            color: #fff;
+        }
+        body.business-dashboard-page.marketplace-page .seller-reviews-header p {
+            color: #e7e8dc;
+        }
+        body.business-dashboard-page.marketplace-page .seller-reviews-content {
+            color: var(--mkt-chocolate);
+        }
+        body.business-dashboard-page.marketplace-page .seller-reviews-dialog .btn-reset {
+            min-height: 40px;
+            padding: 0 18px;
+            border: 1px solid var(--mkt-gold);
+            border-radius: 999px !important;
+            background: var(--mkt-cream);
+            color: var(--mkt-chocolate);
+            font-weight: 700;
+        }
+        body.business-dashboard-page.marketplace-page .seller-reviews-dialog .btn-reset:hover {
+            background: #EFE9DC;
+        }
+        body.business-dashboard-page.marketplace-page :is(.modal-overlay, .seller-reviews-dialog) :is(button, a, input, select, textarea):focus-visible {
+            outline: 2px solid var(--mkt-gold) !important;
+            outline-offset: 3px;
+        }
+        @media (max-width: 1100px) {
+            body.business-dashboard-page.marketplace-page .marketplace-workspace .filter-row-top {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-filter-actions {
+                grid-column: 1 / -1;
+                justify-content: flex-end;
+            }
+        }
+        @media (max-width: 640px) {
+            body.business-dashboard-page.marketplace-page .marketplace-workspace .page-header > div {
+                flex-basis: 100%;
+            }
+            body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-tabs {
+                width: 100%;
+            }
+            body.business-dashboard-page.marketplace-page .marketplace-workspace .mkt-tab-btn {
+                flex: 1 1 0;
+                justify-content: center;
+                padding-inline: 10px;
+            }
+            body.business-dashboard-page.marketplace-page .marketplace-workspace .filter-row-top {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-filter-actions {
+                grid-column: 1;
+            }
+            body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-filter-actions :is(.btn-search, .btn-back-directory) {
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+            body.business-dashboard-page.marketplace-page .marketplace-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            body.business-dashboard-page.marketplace-page .modal-header,
+            body.business-dashboard-page.marketplace-page .modal-body,
+            body.business-dashboard-page.marketplace-page .modal-footer {
+                padding-inline: 18px !important;
+            }
+            body.business-dashboard-page.marketplace-page #create-listing-modal .modal-body > div[style*="grid-template-columns:1fr 1fr 1fr"] {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+            body.business-dashboard-page.marketplace-page #create-listing-modal .offer-toggle-grid {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+            body.business-dashboard-page.marketplace-page #listing-detail-modal .modal-detail-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+        @media (max-width: 420px) {
+            body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-empty-actions {
+                flex-direction: column;
+            }
+            body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-empty-actions > :is(a, button) {
+                justify-content: center;
+            }
+            body.business-dashboard-page.marketplace-page #listing-detail-modal .modal-detail-grid {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+        }
+        body.business-dashboard-page.marketplace-page #listing-detail-modal .listing-detail-header {
+            display: flex;
+            min-width: 0;
+            flex: 1 1 auto;
+            flex-direction: column;
+            gap: 3px;
+        }
+        body.business-dashboard-page.marketplace-page #listing-detail-modal #modal-detail-title {
+            margin: 0 !important;
+            color: #fff !important;
+            font: 700 20px/1.3 var(--font-display) !important;
+            overflow-wrap: anywhere;
+        }
+        body.business-dashboard-page.marketplace-page #listing-detail-modal #modal-detail-company-loc {
+            color: #e7e8dc !important;
+            font-size: 12px !important;
+        }
+        body.business-dashboard-page.marketplace-page #listing-detail-modal #modal-detail-thumbs {
+            grid-template-columns: repeat(auto-fill, minmax(96px, 120px));
+            justify-content: start;
+            gap: 10px;
+        }
+        body.business-dashboard-page.marketplace-page #listing-detail-modal #modal-detail-thumbs .thumb-preview-card {
+            width: 100%;
+            height: 76px;
+            padding: 0;
+            border: 1px solid #d8ccba;
+            border-radius: 10px !important;
+            background: #f3f0e8;
+            cursor: zoom-in;
+            overflow: hidden;
+        }
+        body.business-dashboard-page.marketplace-page #listing-detail-modal #modal-detail-thumbs .thumb-preview-card:hover {
+            border-color: #C5A66B;
+            box-shadow: 0 0 0 2px rgba(197, 166, 107, .2);
+        }
+        body.business-dashboard-page.marketplace-page #listing-detail-modal #modal-detail-thumbs .thumb-preview-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        body.business-dashboard-page.marketplace-page #listing-detail-modal .listing-no-photo-note {
+            margin: 0;
+            color: #756b60;
+            font-size: 13px;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-image-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 56px 24px 24px;
+            background: rgba(24, 35, 29, .96);
+            cursor: zoom-out;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-image-lightbox img {
+            display: block;
+            max-width: min(94vw, 1500px);
+            max-height: 88vh;
+            object-fit: contain;
+            border: 1px solid rgba(197, 166, 107, .5);
+            border-radius: 14px !important;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, .35);
+            cursor: default;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-image-lightbox-close {
+            position: absolute;
+            top: max(16px, env(safe-area-inset-top));
+            right: max(16px, env(safe-area-inset-right));
+            display: grid;
+            width: 44px;
+            height: 44px;
+            place-items: center;
+            border: 1px solid #C5A66B !important;
+            border-radius: 50% !important;
+            background: #C5A66B !important;
+            color: #382B23 !important;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-image-lightbox-close:hover {
+            border-color: #fff !important;
+            background: #fff !important;
+        }
+        @media (max-width: 600px) {
+            body.business-dashboard-page.marketplace-page .marketplace-image-lightbox {
+                padding: 60px 12px 12px;
+            }
+            body.business-dashboard-page.marketplace-page .marketplace-image-lightbox img {
+                max-width: 100%;
+                max-height: 84vh;
+            }
+        }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
@@ -606,23 +1255,23 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
 
             <!-- Flash Status Messages -->
             <?php if (session('status')) { ?>
-                <div style="margin-bottom:18px;background:#e8f5e9;border:1px solid #c2dec0;border-left:3px solid #176b40;color:#1b5e20;padding:12px 16px;border-radius:0;font-size:13px;display:flex;align-items:center;gap:8px;font-weight:600;">
+                <div class="marketplace-alert marketplace-alert-success">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     <span><?= e(session('status')) ?></span>
                 </div>
             <?php } ?>
 
             <?php if (session('error')) { ?>
-                <div style="margin-bottom:18px;background:#fff5f5;border:1px solid #fecaca;border-left:3px solid #b91c1c;color:#991b1b;padding:12px 16px;border-radius:0;font-size:13px;display:flex;align-items:center;gap:8px;font-weight:600;">
+                <div class="marketplace-alert marketplace-alert-error">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                     <span><?= e(session('error')) ?></span>
                 </div>
             <?php } ?>
 
             <?php if ($errors->has('posting_limit')) { ?>
-                <div role="alert" style="margin-bottom:18px;background:#fff8eb;border:1px solid #ebd4ad;border-left:3px solid #b7651b;color:#603910;padding:12px 16px;border-radius:0;font-size:13px;font-weight:600;">
+                <div class="marketplace-alert marketplace-alert-limit" role="alert">
                     <?= e($errors->first('posting_limit')) ?>
-                    <a href="<?= e(route('business.subscription.index')) ?>" style="color:#176b40;margin-left:8px;">View subscription plans</a>
+                    <a href="<?= e(route('business.subscription.index')) ?>">View subscription plans</a>
                 </div>
             <?php } ?>
 
@@ -709,17 +1358,17 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
 
             <!-- Listings Grid -->
             <?php if ($listings->isEmpty()) { ?>
-                <div style="background:#ffffff;border:1px solid var(--card-border);border-radius:0;padding:52px 24px;text-align:center;margin-bottom:32px;">
+                <div class="marketplace-empty-state">
                     <span class="signin-brand-mark" style="margin:0 auto 14px;"><img src="/images/figma/ecocycle-leaf.svg" alt=""></span>
-                    <h3 style="margin:0 0 6px;font-size:17px;color:#123321;font-weight:700;">No material listings found</h3>
-                    <p style="margin:0 0 20px;font-size:13px;color:var(--text-muted);max-width:500px;margin-inline:auto;line-height:1.5;">
+                    <h3 class="marketplace-empty-title">No material listings found</h3>
+                    <p class="marketplace-empty-copy">
                         <?= $myListingsOnly ? 'You have not published any material listings yet. List surplus items with 1 to 3 photos to share them with verified Malaysian SMEs.' : 'No surplus materials matched your filter criteria. Try clearing filters or create a new listing.' ?>
                     </p>
-                    <div style="display:flex;justify-content:center;gap:12px;">
+                    <div class="marketplace-empty-actions">
                         <button type="button" class="btn-claim-action" onclick="openCreateListingModal()">
                             <span>+ Create New Listing</span>
                         </button>
-                        <a href="/business/inventory" class="btn-view-quick" style="text-decoration:none;">
+                        <a href="/business/inventory" class="btn-view-quick" style="text-decoration:none;display:inline-flex;align-items:center;">
                             <span>Manage Inventory &rarr;</span>
                         </a>
                     </div>
@@ -1107,28 +1756,16 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
     <div class="modal-overlay" id="listing-detail-modal" style="display:none;" onclick="if(event.target===this)closeListingDetailModal()">
         <div class="modal-card" style="max-width:680px;">
             <div class="modal-header">
-                <div style="display:flex;align-items:center;gap:8px;">
-                    <span id="modal-detail-offer-badge" class="offer-type-badge buy">Buy</span>
-                    <span id="modal-detail-reusable-badge" class="badge-reusable">Reusable</span>
+                <div class="listing-detail-header">
+                    <h3 id="modal-detail-title"></h3>
+                    <p id="modal-detail-company-loc"></p>
                 </div>
                 <button type="button" class="modal-close-btn" onclick="closeListingDetailModal()" aria-label="Close">&times;</button>
             </div>
             <div class="modal-body">
-                <!-- Large Image Viewer + Thumbnails -->
-                <div style="background:#f1f5f0;border:1px solid var(--card-border);border-radius:0;overflow:hidden;position:relative;height:280px;display:flex;align-items:center;justify-content:center;">
-                    <img id="modal-detail-main-img" src="" alt="Material photo" style="width:100%;height:100%;object-fit:cover;display:none;">
-                    <div id="modal-detail-no-img" style="display:flex;flex-direction:column;align-items:center;gap:6px;">
-                        <span class="signin-brand-mark"><img src="/images/figma/ecocycle-leaf.svg" alt=""></span>
-                        <span style="font-size:12px;color:#617769;font-weight:600;">No photo uploaded</span>
-                    </div>
-                </div>
-                <!-- Gallery Thumbnails Row -->
+                <!-- Clickable thumbnails open the full-size photo viewer. -->
                 <div class="preview-thumbs-grid" id="modal-detail-thumbs" style="display:none;margin-top:0;"></div>
-
-                <div>
-                    <h2 id="modal-detail-title" style="margin:0 0 6px;font-size:20px;font-weight:800;color:#123321;font-family:var(--font-display);"></h2>
-                    <p id="modal-detail-company-loc" style="margin:0;font-size:13px;color:#556c5e;font-weight:600;"></p>
-                </div>
+                <p id="modal-detail-no-img" class="listing-no-photo-note" style="display:none;">No photos are available for this listing.</p>
 
                 <div class="modal-detail-grid" style="grid-template-columns: repeat(4, 1fr);">
                     <div class="modal-detail-item">
@@ -1166,6 +1803,11 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
                 </button>
             </div>
         </div>
+    </div>
+
+    <div class="marketplace-image-lightbox" id="marketplace-image-lightbox" role="dialog" aria-modal="true" aria-label="Full-size material photo" aria-hidden="true" onclick="if(event.target===this)closeMarketplaceImageLightbox()">
+        <button type="button" class="marketplace-image-lightbox-close" onclick="closeMarketplaceImageLightbox()" aria-label="Close full-size photo">&times;</button>
+        <img id="marketplace-image-lightbox-img" src="" alt="">
     </div>
 
     <script>
@@ -1510,6 +2152,7 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
 
     // Quick View Detail Modal
     var currentActiveModalListing = null;
+    var marketplaceLightboxReturnFocus = null;
 
     function openListingDetailModal(listingId) {
         var card = document.getElementById('listing-card-' + listingId);
@@ -1523,51 +2166,35 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
         };
 
         var images = JSON.parse(card.dataset.images || '[]');
-        var mainImg = document.getElementById('modal-detail-main-img');
         var noImg = document.getElementById('modal-detail-no-img');
         var thumbs = document.getElementById('modal-detail-thumbs');
         thumbs.innerHTML = '';
 
         if (images.length > 0) {
-            mainImg.src = images[0];
-            mainImg.style.display = 'block';
             noImg.style.display = 'none';
+            thumbs.style.display = 'grid';
+            images.forEach(function(src, i) {
+                var thumbnailButton = document.createElement('button');
+                thumbnailButton.type = 'button';
+                thumbnailButton.className = 'thumb-preview-card';
+                thumbnailButton.setAttribute('aria-label', 'View full-size photo ' + (i + 1) + ' of ' + images.length + ' for ' + card.dataset.title);
 
-            if (images.length > 1) {
-                thumbs.style.display = 'grid';
-                images.forEach(function(src, i) {
-                    var t = document.createElement('div');
-                    t.className = 'thumb-preview-card';
-                    t.style.cursor = 'pointer';
-                    t.innerHTML = '<img src="' + src + '" alt="thumb">';
-                    t.onclick = function() {
-                        mainImg.src = src;
-                    };
-                    thumbs.appendChild(t);
-                });
-            } else {
-                thumbs.style.display = 'none';
-            }
+                var thumbnailImage = document.createElement('img');
+                thumbnailImage.src = src;
+                thumbnailImage.alt = '';
+                thumbnailImage.loading = 'lazy';
+                thumbnailButton.appendChild(thumbnailImage);
+                thumbnailButton.onclick = function() {
+                    openMarketplaceImageLightbox(src, card.dataset.title + ' — photo ' + (i + 1));
+                };
+                thumbs.appendChild(thumbnailButton);
+            });
         } else {
-            mainImg.style.display = 'none';
-            noImg.style.display = 'flex';
+            noImg.style.display = 'block';
             thumbs.style.display = 'none';
         }
 
-        // Badges
-        var offerBadge = document.getElementById('modal-detail-offer-badge');
         var type = (card.dataset.type === 'free' || card.dataset.type === 'lend') ? card.dataset.type : 'buy';
-        offerBadge.className = 'offer-type-badge ' + (type === 'lend' ? 'borrow' : type);
-        offerBadge.textContent = type === 'free' ? 'Free' : (type === 'lend' ? 'Lend' : 'Sell');
-
-        var reusableBadge = document.getElementById('modal-detail-reusable-badge');
-        if (card.dataset.reusability === 'reusable') {
-            reusableBadge.className = 'badge-reusable';
-            reusableBadge.textContent = 'Reusable';
-        } else {
-            reusableBadge.className = 'badge-not-reusable';
-            reusableBadge.textContent = 'Non-Reusable';
-        }
 
         document.getElementById('modal-detail-title').textContent = card.dataset.title;
         document.getElementById('modal-detail-company-loc').textContent = card.dataset.company + ' · ' + card.dataset.city + ', ' + card.dataset.state;
@@ -1612,8 +2239,49 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
 
     function closeListingDetailModal() {
         document.getElementById('listing-detail-modal').style.display = 'none';
+        closeMarketplaceImageLightbox(false);
         document.body.style.overflow = '';
     }
+
+    function openMarketplaceImageLightbox(imageSource, imageAlt) {
+        var lightbox = document.getElementById('marketplace-image-lightbox');
+        var image = document.getElementById('marketplace-image-lightbox-img');
+        if (!lightbox || !image) return;
+        var closeButton = lightbox.querySelector('.marketplace-image-lightbox-close');
+
+        marketplaceLightboxReturnFocus = document.activeElement;
+        image.src = imageSource;
+        image.alt = imageAlt || 'Full-size material photo';
+        lightbox.setAttribute('aria-hidden', 'false');
+        lightbox.style.display = 'flex';
+        if (closeButton) closeButton.focus();
+    }
+
+    function closeMarketplaceImageLightbox(restoreFocus) {
+        var lightbox = document.getElementById('marketplace-image-lightbox');
+        var image = document.getElementById('marketplace-image-lightbox-img');
+        if (!lightbox) return;
+
+        lightbox.style.display = 'none';
+        lightbox.setAttribute('aria-hidden', 'true');
+        if (image) {
+            image.removeAttribute('src');
+            image.alt = '';
+        }
+
+        if (restoreFocus !== false && marketplaceLightboxReturnFocus && document.contains(marketplaceLightboxReturnFocus)) {
+            marketplaceLightboxReturnFocus.focus();
+        }
+        marketplaceLightboxReturnFocus = null;
+    }
+
+    document.addEventListener('keydown', function(event) {
+        var lightbox = document.getElementById('marketplace-image-lightbox');
+        if (event.key === 'Escape' && lightbox && lightbox.style.display === 'flex') {
+            event.stopPropagation();
+            closeMarketplaceImageLightbox();
+        }
+    });
     </script>
 
     <!-- REAL MATERIAL EXCHANGE / ORDER MODAL -->

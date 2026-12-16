@@ -50,14 +50,18 @@ class StripePaymentController extends Controller
             : (float) ($exchange->item?->price ?? 0);
 
         $totals = $this->invoiceService->calculateTotals((float) $exchange->quantity, $unitPrice);
-        $feeQuote = $this->fees->quote($exchange, $unitPrice);
-        $pendingPayment = $exchange->payments->first(fn (Payment $payment): bool => $payment->status === 'pending' && $payment->stripe_checkout_session_id !== null && $payment->platform_fee_rate !== null);
-        if ($pendingPayment) {
+        $feeQuote = $this->fees->quote($exchange, $unitPrice, $exchange->created_at);
+        $feeSnapshot = $exchange->payments->first(fn (Payment $payment): bool =>
+            $payment->platform_fee_rate !== null
+            && $payment->material_subtotal !== null
+            && $payment->platform_fee_amount !== null
+        );
+        if ($feeSnapshot) {
             $feeQuote = [
-                'subtotal' => (float) $pendingPayment->material_subtotal,
-                'rate' => (float) $pendingPayment->platform_fee_rate,
-                'fee' => (float) $pendingPayment->platform_fee_amount,
-                'total' => (float) $pendingPayment->amount,
+                'subtotal' => (float) $feeSnapshot->material_subtotal,
+                'rate' => (float) $feeSnapshot->platform_fee_rate,
+                'fee' => (float) $feeSnapshot->platform_fee_amount,
+                'total' => (float) $feeSnapshot->amount,
             ];
         }
         $sellerAddress = $this->invoiceService->resolveSellerAddress($exchange);

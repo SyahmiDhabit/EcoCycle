@@ -137,7 +137,7 @@ $activeNav = 'overview';
         }
         .listings-grid .business-card {
             border: 1px solid #604638;
-            border-radius: 50% 50% 0 0 / 170px 170px 0 0 !important;
+            border-radius: 14px !important;
             overflow: hidden;
             background: #fffdf8;
             box-shadow: 0 9px 24px rgba(56, 43, 35, .08);
@@ -146,6 +146,7 @@ $activeNav = 'overview';
             height: 170px;
             flex: 0 0 170px;
             border: 0;
+            border-bottom: 3px solid #C5A66B;
             background: #f3f4ee;
         }
         .listings-grid .card-image-wrap img {

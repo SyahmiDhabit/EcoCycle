@@ -17,72 +17,110 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 12px 20px;
-            padding: 0;
-            border: 0;
+            margin-bottom: 22px;
+            padding: 0 0 18px;
+            border-bottom: 1px solid #dbe5d8;
         }
         .waste-report .page-header h1 {
-            color: #14532d;
+            color: #18583C;
             font-size: clamp(26px, 3vw, 40px);
+            letter-spacing: -.04em;
         }
         .waste-report .btn-search {
-            background: #176b40;
-            border-color: #176b40;
-            border-radius: 6px !important;
+            min-height: 44px;
+            padding: 0 20px;
+            border: 1px solid #18583C;
+            border-radius: 999px !important;
+            background: #18583C;
+            color: #fff;
+            font-weight: 700;
             text-decoration: none;
         }
-        .waste-report .btn-search:hover { background: #145331; }
-        .waste-report-panel {
+        .waste-report .btn-search:hover {
+            border-color: #382B23;
+            background: #382B23;
+            color: #fff;
+        }
+        body.business-dashboard-page .waste-report .waste-report-panel {
+            overflow: hidden;
             background: #fff;
-            border: 1px solid var(--card-border);
-            box-shadow: 0 5px 12px rgba(20, 83, 45, .05);
+            border: 1px solid #dbe5d8;
+            border-radius: 16px !important;
+            box-shadow: 0 8px 24px rgba(31, 69, 39, .06);
         }
         .waste-report-panel h2 {
             margin: 0;
             padding: 12px clamp(16px, 2vw, 24px);
-            background: #eef5eb;
-            border-bottom: 1px solid var(--card-border);
-            color: #14532d;
+            border-bottom: 1px solid #dbe5d8;
+            border-inline-start: 4px solid #C5A66B;
+            background: #eef3e9;
+            color: #18583C;
             font-size: 17px;
         }
         .waste-report-fields {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-            gap: 20px 24px;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            gap: 12px;
             margin: 0;
             padding: clamp(16px, 2vw, 24px);
         }
-        .waste-report-fields > div { min-width: 0; }
-        .waste-report-fields dt { font-size: 12px; font-weight: 700; color: #14532d; }
-        .waste-report-fields dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+        body.business-dashboard-page .waste-report .waste-report-fields > div {
+            min-width: 0;
+            padding: 12px 14px;
+            border: 1px solid #e8e2d6;
+            border-radius: 12px !important;
+            background: #FBF9F4;
+        }
+        .waste-report-fields dt {
+            color: #756b60;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .045em;
+            text-transform: uppercase;
+        }
+        .waste-report-fields dd {
+            margin: 5px 0 0;
+            color: #382B23;
+            font-size: 13.5px;
+            font-weight: 600;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
         .waste-tracking {
             list-style: none;
             margin: 0;
-            padding: 20px clamp(16px, 2vw, 24px);
+            padding: 20px clamp(16px, 2vw, 24px) 22px;
         }
         .waste-tracking-item {
             position: relative;
-            padding: 0 0 16px 20px;
-            border-left: 2px solid #cbd5e1;
+            padding: 0 0 18px 22px;
+            border-left: 2px solid #e2d9c8;
             overflow-wrap: anywhere;
         }
         .waste-tracking-item:last-child { border-left-color: transparent; padding-bottom: 0; }
         .waste-tracking-dot {
             position: absolute;
-            left: -6px;
-            top: 3px;
-            width: 10px;
-            height: 10px;
-            background: var(--timeline-color, #143825);
-            border: 2px solid #fff;
-            outline: 1px solid var(--timeline-color, #143825);
+            left: -7px;
+            top: 2px;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #FBF9F4;
+            border-radius: 50% !important;
+            background: var(--timeline-color, #18583C);
+            outline: 1px solid var(--timeline-color, #18583C);
         }
-        .waste-tracking-item[data-status="in_storage"] { --timeline-color: #b45309; }
-        .waste-tracking-item[data-status="scheduled_pickup"] { --timeline-color: #1d4ed8; }
-        .waste-tracking-item[data-status="sent_to_facility"] { --timeline-color: #0e7490; }
-        .waste-tracking-item:is([data-status="recycled"], [data-status="composted"]) { --timeline-color: #15803d; }
-        .waste-tracking strong { display: block; font-size: 13px; color: #143825; }
-        .waste-tracking-meta { margin-top: 2px; font-size: 12px; color: #475569; }
+        .waste-tracking-item[data-status="in_storage"] { --timeline-color: #C5A66B; }
+        .waste-tracking-item[data-status="scheduled_pickup"] { --timeline-color: #8B7250; }
+        .waste-tracking-item[data-status="sent_to_facility"] { --timeline-color: #18583C; }
+        .waste-tracking-item:is([data-status="recycled"], [data-status="composted"]) { --timeline-color: #4f8062; }
+        .waste-tracking strong { display: block; font-size: 13px; color: #18583C; }
+        .waste-tracking-meta { margin-top: 4px; font-size: 12px; color: #756b60; line-height: 1.5; }
         .waste-tracking-panel { margin-top: 16px; }
+        @media (max-width: 560px) {
+            .waste-report .page-header { align-items: flex-start; }
+            .waste-report .page-header > a { width: 100%; justify-content: center; }
+            .waste-report-fields { grid-template-columns: minmax(0, 1fr); }
+        }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>

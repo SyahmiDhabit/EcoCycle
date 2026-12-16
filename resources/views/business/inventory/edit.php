@@ -591,6 +591,89 @@ $canPublishNow = ! $isPermanentlySoldOut
                 flex-wrap: wrap;
             }
         }
+        .dashboard-main .edit-page-wrap .edit-topbar-row {
+            gap: 18px;
+        }
+        .dashboard-main .edit-page-wrap .edit-card-header {
+            position: relative;
+            padding-left: 24px;
+            background: linear-gradient(100deg, #f3f2e9 0%, #f7f8f4 68%) !important;
+        }
+        .dashboard-main .edit-page-wrap .edit-card-header::before {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 3px;
+            background: #C5A66B;
+            content: "";
+        }
+        .dashboard-main .edit-page-wrap #page_edit_img_counter {
+            display: inline-flex !important;
+            min-height: 28px;
+            align-items: center;
+            padding: 0 10px;
+            border: 1px solid #d9e3d6;
+            border-radius: 999px !important;
+            background: #eef3e9;
+            color: #18583C !important;
+            font-size: 11px !important;
+        }
+        .dashboard-main .edit-page-wrap .inv-slot-wrapper {
+            border-color: #d9e1d5;
+            border-radius: 13px !important;
+            box-shadow: 0 3px 10px rgba(56, 43, 35, .035);
+        }
+        .dashboard-main .edit-page-wrap .inv-slot-header {
+            background: #f1f3eb;
+            color: #382B23;
+        }
+        .dashboard-main .edit-page-wrap .inv-slot-preview-area {
+            min-height: 145px;
+            background: #f7f6f1;
+        }
+        .dashboard-main .edit-page-wrap .inv-slot-action-btn {
+            min-height: 38px;
+        }
+        .dashboard-main .edit-page-wrap .inv-slot-action-btn:hover {
+            background: #f3eddf;
+            color: #382B23;
+        }
+        .dashboard-main .edit-page-wrap .edit-choice-card:hover {
+            border-color: #C5A66B;
+            background: #fbf8f1;
+        }
+        .dashboard-main .edit-page-wrap .edit-choice-card.selected {
+            border-color: #C5A66B !important;
+            background: #f5efdf !important;
+            box-shadow: inset 3px 0 0 #18583C;
+        }
+        .dashboard-main .edit-page-wrap #reusable_marketplace_panel {
+            border: 1px solid #e2d8c3 !important;
+            border-left: 4px solid #C5A66B !important;
+            background: #fbf8f1 !important;
+        }
+        .dashboard-main .edit-page-wrap #non_reusable_panel {
+            border: 1px solid #ded6c8 !important;
+            border-left: 4px solid #C5A66B !important;
+            background: #f4f0e8 !important;
+            color: #59483A !important;
+        }
+        .dashboard-main .edit-page-wrap #non_reusable_panel strong {
+            color: #382B23 !important;
+        }
+        .dashboard-main .edit-page-wrap #page_free_price_notice {
+            border-color: #d8e3d5 !important;
+            background: #eef3e9 !important;
+            color: #18583C !important;
+        }
+        .dashboard-main .edit-page-wrap .publish-summary-cell {
+            background: #f5f2e9;
+        }
+        .dashboard-main .edit-page-wrap .edit-form-actions {
+            border-color: #e2d8c3;
+            background: #fbf9f4;
+        }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>

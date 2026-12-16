@@ -35,36 +35,73 @@ $pageDescription = match ($currentTab) {
             flex-wrap: wrap;
             gap: 10px;
             margin-bottom: 18px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid #cbd5e1;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
         }
         .ord-tab {
-            padding: 8px 16px;
-            border: 1px solid #cbd5e1;
-            border-radius: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            padding: 0 16px;
+            border: 1px solid #a9c3a9;
+            border-radius: 999px;
             background: #ffffff;
-            color: #334155;
+            color: #18583c;
             font-size: 12.5px;
             font-weight: 700;
             text-decoration: none;
+            white-space: nowrap;
+            transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
         }
-        .ord-tab:hover { background: #eef6ec; border-color: #143825; }
-        .ord-tab.active { background: #143825; border-color: #143825; color: #ffffff; }
+        .ord-tab:hover {
+            background: #e8f0e7;
+            border-color: #18583c;
+            transform: translateY(-1px);
+        }
+        .ord-tab.active { background: #18583c; border-color: #18583c; color: #ffffff; }
         .ord-badge {
-            display: inline-block;
-            padding: 3px 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            padding: 5px 10px;
             font-size: 11px;
             font-weight: 700;
-            border-radius: 0;
-            white-space: nowrap;
+            border-radius: 999px;
+            text-align: center;
+            white-space: normal;
+            overflow-wrap: anywhere;
         }
         .ord-status-pending { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-        .ord-status-progress { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+        .ord-status-progress { background: #e8f0e7; color: #18583c; border: 1px solid #a9c3a9; }
         .ord-status-done { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
-        .ord-status-cancelled { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+        .ord-status-cancelled { background: #f7e9e5; color: #8b4633; border: 1px solid #d9a596; }
+        .ord-status-refunded { background: #e8f0e7; color: #18583c; border: 1px solid #a9c3a9; }
+        .ord-type-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px;
+            border: 1px solid #a9c3a9;
+            border-radius: 999px;
+            background: #e8f0e7;
+            color: #18583c;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .ord-type-badge--free,
+        .ord-type-badge--lend {
+            border-color: #c5a66b;
+            background: #f4ead6;
+            color: #382b23;
+        }
         .ord-btn-sm {
-            padding: 5px 11px;
-            border-radius: 0;
+            min-height: 36px;
+            padding: 0 13px;
+            border-radius: 999px;
             font-size: 11.5px;
             font-weight: 700;
             text-decoration: none;
@@ -72,6 +109,7 @@ $pageDescription = match ($currentTab) {
             align-items: center;
             gap: 4px;
             white-space: nowrap;
+            transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease;
         }
         .orders-workspace {
             padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1180px) / 2));
@@ -80,46 +118,143 @@ $pageDescription = match ($currentTab) {
             align-items: center;
             flex-wrap: wrap;
             gap: 12px 20px;
-            padding: 0;
+            margin-bottom: 22px;
+            padding: 0 0 18px;
             border: 0;
+            border-bottom: 1px solid #dbe5d8;
         }
         .orders-workspace .page-header h1 {
-            color: #14532d;
+            color: #18583c;
             font-size: clamp(26px, 3vw, 40px);
+            letter-spacing: -.04em;
+        }
+        .orders-workspace .page-header p {
+            max-width: 860px;
+            color: #756b60;
+            line-height: 1.55;
         }
         .ord-toolbar {
-            border: 0;
-            padding: 0;
+            margin-top: 2px;
         }
-        .orders-workspace .ord-tab {
-            display: inline-flex;
-            align-items: center;
+        .ord-toolbar form {
+            max-width: 100%;
+        }
+        .ord-toolbar select {
             min-height: 40px;
-            border-color: #a3bfa6;
+            padding: 0 36px 0 13px !important;
+            border: 1px solid #cbdcc9 !important;
+            border-radius: 12px !important;
+            background: #f8fafc !important;
+            color: #382b23 !important;
+            font: 500 12.5px var(--font-main) !important;
+            transition: border-color .18s ease, box-shadow .18s ease;
+        }
+        .ord-toolbar select:focus {
+            border-color: #c5a66b !important;
+            box-shadow: 0 0 0 3px rgba(197, 166, 107, .18);
+            outline: 0;
         }
         .orders-workspace .ord-tab.active {
-            background: #176b40;
-            border-color: #176b40;
+            background: #18583c;
+            border-color: #18583c;
         }
         .orders-workspace :is(.ord-tab, .ord-btn-sm) {
             justify-content: center;
-            border-radius: 6px !important;
+            border-radius: 999px !important;
         }
         .ord-results {
             background: #fff;
-            border: 1px solid var(--card-border);
+            border: 1px solid #dbe5d8;
+            border-radius: 18px;
             overflow-x: auto;
         }
         .orders-workspace .ord-results {
-            box-shadow: 0 5px 12px rgba(20, 83, 45, .05);
+            box-shadow: 0 8px 24px rgba(31, 69, 39, .05);
+        }
+        .orders-workspace .ord-results .directory-table {
+            width: 100%;
+            min-width: 0;
+            table-layout: fixed;
+        }
+        .orders-workspace .ord-results .directory-table :is(th, td) {
+            padding-inline: 10px;
+            overflow-wrap: anywhere;
+        }
+        .orders-workspace .ord-results .directory-table :is(th, td):nth-child(1) { width: 21%; }
+        .orders-workspace .ord-results .directory-table :is(th, td):nth-child(2) { width: 15%; }
+        .orders-workspace .ord-results .directory-table :is(th, td):nth-child(3) { width: 12%; }
+        .orders-workspace .ord-results .directory-table :is(th, td):nth-child(4) { width: 10%; }
+        .orders-workspace .ord-results .directory-table :is(th, td):nth-child(5) { width: 10%; }
+        .orders-workspace .ord-results .directory-table :is(th, td):nth-child(6) { width: 14%; }
+        .orders-workspace .ord-results .directory-table :is(th, td):nth-child(7) { width: 18%; }
+        .orders-workspace .ord-results .directory-table th:last-child {
+            text-align: right;
+        }
+        .orders-workspace .ord-btn-sm {
+            min-height: 34px;
+            padding-inline: 10px;
+            font-size: 11px;
         }
         .ord-results .directory-table th {
             background: #eef5eb;
-            color: #14532d;
+            color: #516556;
+        }
+        .orders-workspace .ord-action-manage {
+            background: #18583c !important;
+            border-color: #18583c !important;
+            color: #ffffff !important;
+        }
+        .orders-workspace .ord-action-review,
+        .orders-workspace .ord-action-receipt {
+            background: #f4ead6 !important;
+            border-color: #c5a66b !important;
+            color: #382b23 !important;
+        }
+        .orders-workspace .ord-action-review:hover,
+        .orders-workspace .ord-action-receipt:hover {
+            background: #ecdfc2 !important;
+            border-color: #a98b55 !important;
+        }
+        .ord-action-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+        .orders-workspace .ord-action-group :is(a, button):hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(31, 69, 39, .12);
         }
         .orders-workspace :is(a, select, .ord-results):focus-visible {
-            outline: 2px solid #176b40;
-            outline-offset: -2px;
+            outline: 2px solid #c5a66b;
+            outline-offset: 2px;
+        }
+        .orders-workspace .ord-flash-message,
+        .orders-workspace .ord-error-message {
+            border-radius: 14px !important;
+        }
+        .ord-empty-state {
+            padding: 48px 24px;
+            text-align: center;
+        }
+        @media (max-width: 640px) {
+            .orders-workspace .page-header {
+                margin-bottom: 18px;
+            }
+            .orders-workspace .page-header > div:last-child {
+                width: 100%;
+            }
+            .orders-workspace .page-header > div:last-child .ord-tab {
+                flex: 1 1 auto;
+            }
+            .ord-toolbar {
+                justify-content: flex-start;
+            }
+            .ord-toolbar form,
+            .ord-toolbar select {
+                width: 100%;
+            }
         }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
@@ -145,13 +280,13 @@ $pageDescription = match ($currentTab) {
             </header>
 
             <?php if (session('status')): ?>
-                <div style="background:#eef6ed;border:1px solid #b9dec0;border-left:3px solid #176b40;color:#143825;padding:12px 16px;font-size:13px;margin-bottom:18px;font-weight:600;">
+                <div class="ord-flash-message" style="background:#eef6ed;border:1px solid #b9dec0;border-left:3px solid #176b40;color:#143825;padding:12px 16px;font-size:13px;margin-bottom:18px;font-weight:600;">
                     <?= e(session('status')) ?>
                 </div>
             <?php endif; ?>
 
             <?php if ($errors->any()): ?>
-                <div style="background:#fff5f4;border:1px solid #fed7d2;border-left:3px solid #b91c1c;color:#b91c1c;padding:12px 16px;font-size:13px;margin-bottom:18px;font-weight:600;">
+                <div class="ord-error-message" style="background:#fff5f4;border:1px solid #fed7d2;border-left:3px solid #b91c1c;color:#b91c1c;padding:12px 16px;font-size:13px;margin-bottom:18px;font-weight:600;">
                     <?= e($errors->first()) ?>
                 </div>
             <?php endif; ?>
@@ -196,6 +331,19 @@ $pageDescription = match ($currentTab) {
                                     'cancelled' => 'ord-status-cancelled',
                                     default => 'ord-status-pending',
                                 };
+                                $paymentStatus = $order->normalizedPaymentStatus();
+                                $paymentBadgeClass = match ($paymentStatus) {
+                                    'paid' => 'ord-status-done',
+                                    'free' => 'ord-status-progress',
+                                    'failed', 'cancelled' => 'ord-status-cancelled',
+                                    'refunded' => 'ord-status-refunded',
+                                    default => 'ord-status-pending',
+                                };
+                                $typeBadgeClass = match ($order->resolvedListingType()) {
+                                    'free' => 'ord-type-badge--free',
+                                    'lend' => 'ord-type-badge--lend',
+                                    default => 'ord-type-badge--sell',
+                                };
                                 $isNoPay = in_array($order->resolvedListingType(), ['free', 'lend'], true);
                             ?>
                                 <tr>
@@ -208,14 +356,14 @@ $pageDescription = match ($currentTab) {
                                         <span style="display:block;font-size:11.5px;color:#64748b;"><?= $isSeller ? 'Buyer: '.e($buyerName) : 'Seller: '.e($sellerName) ?></span>
                                     </td>
                                     <td style="font-size:12.5px;">
-                                        <span style="display:inline-block;padding:2px 7px;border:1px solid #cbd5e1;background:#f8fafc;font-size:11px;font-weight:700;margin-right:4px;"><?= e($order->listingTypeLabel()) ?></span>
+                                        <span class="ord-type-badge <?= $typeBadgeClass ?>"><?= e($order->listingTypeLabel()) ?></span>
                                         <span><?= e($qtyFormatted) ?></span>
                                     </td>
                                     <td style="font-weight:700;color:#143825;white-space:nowrap;">
                                         RM <?= number_format($isNoPay ? 0.00 : ((! $isSeller && $order->payment) ? (float) $order->payment->amount : (float) $order->total_price), 2) ?>
                                     </td>
                                     <td>
-                                        <span class="ord-badge <?= $order->normalizedPaymentStatus() === 'paid' ? 'ord-status-done' : ($order->normalizedPaymentStatus() === 'free' ? 'ord-status-progress' : 'ord-status-pending') ?>">
+                                        <span class="ord-badge <?= $paymentBadgeClass ?>">
                                             <?= e($order->paymentStatusLabel()) ?>
                                         </span>
                                     </td>
@@ -225,17 +373,17 @@ $pageDescription = match ($currentTab) {
                                         </span>
                                     </td>
                                     <td style="text-align:right;">
-                                        <div style="display:inline-flex;gap:6px;align-items:center;flex-wrap:nowrap;">
-                                            <a href="<?= route('business.orders.show', $order) ?>" class="ord-btn-sm" style="background:#176b40;border:1px solid #176b40;color:#ffffff;">
+                                        <div class="ord-action-group">
+                                            <a href="<?= route('business.orders.show', $order) ?>" class="ord-btn-sm ord-action-manage" style="background:#176b40;border:1px solid #176b40;color:#ffffff;">
                                                 <?= $isSeller ? 'Manage Order' : 'Track Order' ?>
                                             </a>
                                             <?php if (! $isSeller && $order->isReviewable() && ! $order->review): ?>
-                                                <a href="<?= route('business.reviews.index', ['tab' => 'eligible']) ?>" class="ord-btn-sm" style="background:#fef3c7;border:1px solid #f59e0b;color:#92400e;">
+                                                <a href="<?= route('business.reviews.index', ['tab' => 'eligible']) ?>" class="ord-btn-sm ord-action-review" style="background:#fef3c7;border:1px solid #f59e0b;color:#92400e;">
                                                     Leave Review
                                                 </a>
                                             <?php endif; ?>
                                             <?php if ($order->invoice): ?>
-                                                <a href="<?= route('business.invoices.show', $order->invoice) ?>" class="ord-btn-sm" style="background:#ffffff;border:1px solid #cbd5e1;color:#334155;">
+                                                <a href="<?= route('business.invoices.show', $order->invoice) ?>" class="ord-btn-sm ord-action-receipt" style="background:#ffffff;border:1px solid #cbd5e1;color:#334155;">
                                                     Receipt
                                                 </a>
                                             <?php endif; ?>
@@ -250,7 +398,7 @@ $pageDescription = match ($currentTab) {
                         <?= $orders->links()?->toHtml() ?>
                     </div>
                 <?php else: ?>
-                    <div style="padding:48px 24px;text-align:center;">
+                    <div class="ord-empty-state">
                         <h4 style="margin:0 0 6px;color:#143825;font-size:16px;">No Orders Found</h4>
                         <p style="margin:0 0 18px;color:#64748b;font-size:13px;">
                             Once you purchase, claim, borrow, or sell materials on the Marketplace, you can track fulfillment and delivery here.

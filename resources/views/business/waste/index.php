@@ -24,8 +24,8 @@
             color: #14532d;
             font-size: clamp(26px, 3vw, 40px);
         }
-        .business-dashboard-page.waste-page :is(.waste-workspace, #add-waste-modal, #update-status-modal) button {
-            border-radius: 6px !important;
+        .business-dashboard-page.waste-page :is(.waste-workspace, #add-waste-modal, #update-status-modal) :is(button, .btn-update-status) {
+            border-radius: 999px !important;
         }
         .waste-workspace :is(.btn-search, .btn-save) {
             background: #176b40;
@@ -86,57 +86,538 @@
         #add-waste-modal {
             --scrap-modal-inset: clamp(16px, 3vw, 28px);
         }
-        #add-waste-modal .modal-dialog {
-            max-width: 680px;
-            border-color: var(--card-border) !important;
+        body.business-dashboard-page.waste-page #add-waste-modal {
+            background: rgba(34, 43, 35, .7) !important;
+            backdrop-filter: blur(3px);
         }
-        #add-waste-modal :is(.modal-header, .modal-body, .modal-footer) {
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-dialog {
+            width: min(740px, calc(100vw - 32px)) !important;
+            max-width: 740px !important;
+            max-height: calc(100vh - 40px) !important;
+            border: 1px solid #C5A66B !important;
+            border-radius: 20px !important;
+            background: #FBF9F4 !important;
+            box-shadow: 0 24px 64px rgba(28, 30, 24, .3) !important;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal :is(.modal-header, .modal-body, .modal-footer) {
             padding-inline: var(--scrap-modal-inset) !important;
         }
-        #add-waste-modal .modal-header,
-        #add-waste-modal .modal-footer {
-            background: #eef5eb !important;
-        }
-        #add-waste-modal .modal-header {
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-header {
             gap: 12px;
+            padding-block: 18px !important;
+            border-bottom: 1px solid rgba(197, 166, 107, .72) !important;
+            border-radius: 19px 19px 0 0 !important;
+            background: #18583C !important;
         }
-        #add-waste-modal .modal-header h3 {
-            color: #14532d !important;
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-header h3 {
+            color: #fff !important;
             font-family: var(--font-display);
-            font-size: 19px !important;
+            font-size: 20px !important;
+            letter-spacing: -.02em;
         }
-        #add-waste-modal .waste-inventory-autofill {
-            padding: 12px 14px;
-            background: #eef5eb;
-            border-inline-start: 3px solid #176b40;
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-close-btn {
+            width: 38px !important;
+            height: 38px !important;
+            border: 1px solid #C5A66B !important;
+            border-radius: 50% !important;
+            background: #C5A66B !important;
+            color: #382B23 !important;
+            font-size: 17px !important;
         }
-        #add-waste-modal .modal-body :is(input, select, textarea) {
-            border-radius: 6px;
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-close-btn:hover {
+            border-color: #382B23 !important;
+            background: #382B23 !important;
+            color: #fff !important;
         }
-        #add-waste-modal .modal-body input[type="date"] {
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-body {
+            gap: 16px !important;
+            background: #FBF9F4 !important;
+            color: #382B23 !important;
+            scrollbar-color: #C5A66B #EFE9DC !important;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-body::-webkit-scrollbar-track {
+            border-radius: 999px !important;
+            background: #EFE9DC !important;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-body::-webkit-scrollbar-thumb {
+            border-radius: 999px !important;
+            background: #C5A66B !important;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-body::-webkit-scrollbar-thumb:hover {
+            background: #A78443 !important;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-body .form-group {
+            gap: 7px;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-body label {
+            color: #382B23 !important;
+            font-weight: 700;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal .waste-inventory-autofill {
+            padding: 14px 16px;
+            border: 1px solid #DECDA8;
+            border-inline-start: 4px solid #C5A66B;
+            border-radius: 12px !important;
+            background: #F3F0E8;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-body :is(input, select, textarea) {
+            min-height: 44px;
+            border: 1px solid #D8CCB7 !important;
+            border-radius: 10px !important;
+            background: #fff !important;
+            color: #382B23 !important;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-body textarea {
+            min-height: 78px;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-body input[type="date"] {
             width: 100%;
             padding: 10px 12px;
-            border: 1px solid var(--input-border);
-            background: #fff;
-            color: #123321;
             font: 13.5px var(--font-main);
             box-sizing: border-box;
         }
-        #add-waste-modal .modal-footer {
-            justify-content: space-between !important;
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-body :is(input, select, textarea):focus {
+            border-color: #C5A66B !important;
+            box-shadow: 0 0 0 3px rgba(197, 166, 107, .2) !important;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-footer {
+            justify-content: flex-end !important;
             flex-wrap: wrap;
+            gap: 10px !important;
+            padding-block: 14px !important;
+            border-top: 1px solid #E5DCCB !important;
+            border-radius: 0 0 19px 19px !important;
+            background: #F3F0E8 !important;
         }
-        #add-waste-modal .modal-footer .btn-save {
-            background: #176b40;
-            border-color: #176b40;
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-footer :is(.btn-cancel, .btn-save) {
+            min-height: 44px;
+            padding: 10px 18px !important;
+            border-radius: 999px !important;
+            font-weight: 700;
         }
-        #add-waste-modal .modal-footer .btn-save:hover {
-            background: #145331;
-            border-color: #145331;
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-footer .btn-cancel {
+            border: 1px solid #8D7D69 !important;
+            background: #FBF9F4 !important;
+            color: #382B23 !important;
         }
-        #add-waste-modal :is(button, input, select, textarea):focus-visible {
-            outline: 2px solid #176b40;
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-footer .btn-cancel:hover {
+            border-color: #382B23 !important;
+            background: #EFE9DC !important;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-footer .btn-save {
+            border: 1px solid #18583C !important;
+            background: #18583C !important;
+            color: #fff !important;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal .modal-footer .btn-save:hover {
+            border-color: #382B23 !important;
+            background: #382B23 !important;
+        }
+        body.business-dashboard-page.waste-page #add-waste-modal :is(button, input, select, textarea):focus-visible {
+            outline: 2px solid #C5A66B !important;
             outline-offset: 2px;
+        }
+        @media (max-width: 600px) {
+            body.business-dashboard-page.waste-page #add-waste-modal .modal-dialog {
+                width: calc(100vw - 24px) !important;
+                max-height: calc(100dvh - 24px) !important;
+                border-radius: 17px !important;
+            }
+            body.business-dashboard-page.waste-page #add-waste-modal .modal-header {
+                border-radius: 16px 16px 0 0 !important;
+            }
+            body.business-dashboard-page.waste-page #add-waste-modal .modal-footer {
+                border-radius: 0 0 16px 16px !important;
+            }
+            body.business-dashboard-page.waste-page #add-waste-modal .modal-footer :is(.btn-cancel, .btn-save) {
+                flex: 1 1 100%;
+            }
+        }
+        body.business-dashboard-page.waste-page #update-status-modal {
+            --scrap-modal-inset: clamp(16px, 3vw, 28px);
+            background: rgba(34, 43, 35, .7) !important;
+            backdrop-filter: blur(3px);
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-dialog {
+            width: min(560px, calc(100vw - 32px)) !important;
+            max-width: 560px !important;
+            max-height: calc(100vh - 40px) !important;
+            border: 1px solid #C5A66B !important;
+            border-radius: 20px !important;
+            background: #FBF9F4 !important;
+            box-shadow: 0 24px 64px rgba(28, 30, 24, .3) !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-header {
+            gap: 12px;
+            padding: 18px var(--scrap-modal-inset) !important;
+            border-bottom: 1px solid rgba(197, 166, 107, .72) !important;
+            border-radius: 19px 19px 0 0 !important;
+            background: #18583C !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-header h3 {
+            color: #fff !important;
+            font-family: var(--font-display);
+            font-size: 20px !important;
+            letter-spacing: -.02em;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-close-btn {
+            width: 38px !important;
+            height: 38px !important;
+            border: 1px solid #C5A66B !important;
+            border-radius: 50% !important;
+            background: #C5A66B !important;
+            color: #382B23 !important;
+            font-size: 17px !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-close-btn:hover {
+            border-color: #382B23 !important;
+            background: #382B23 !important;
+            color: #fff !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-body {
+            gap: 16px !important;
+            background: #FBF9F4 !important;
+            color: #382B23 !important;
+            scrollbar-color: #C5A66B #EFE9DC !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-body::-webkit-scrollbar-track {
+            border-radius: 999px !important;
+            background: #EFE9DC !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-body::-webkit-scrollbar-thumb {
+            border-radius: 999px !important;
+            background: #C5A66B !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-body .form-group {
+            gap: 7px;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-body .form-group[hidden] {
+            display: none !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-body label {
+            color: #382B23 !important;
+            font-weight: 700;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-body small {
+            color: #756b60;
+            line-height: 1.5;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-body :is(input, select, textarea) {
+            min-height: 44px;
+            border: 1px solid #D8CCB7 !important;
+            border-radius: 10px !important;
+            background: #fff !important;
+            color: #382B23 !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-body textarea {
+            min-height: 78px;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-body :is(input, select, textarea):focus {
+            border-color: #C5A66B !important;
+            box-shadow: 0 0 0 3px rgba(197, 166, 107, .2) !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-footer {
+            justify-content: flex-end !important;
+            gap: 10px !important;
+            padding: 14px var(--scrap-modal-inset) !important;
+            border-top: 1px solid #E5DCCB !important;
+            border-radius: 0 0 19px 19px !important;
+            background: #F3F0E8 !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-footer :is(.btn-cancel, .btn-save) {
+            min-height: 44px;
+            padding: 10px 18px !important;
+            border-radius: 999px !important;
+            font-weight: 700;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-footer .btn-cancel {
+            border: 1px solid #8D7D69 !important;
+            background: #FBF9F4 !important;
+            color: #382B23 !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-footer .btn-cancel:hover {
+            border-color: #382B23 !important;
+            background: #EFE9DC !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-footer .btn-save {
+            border: 1px solid #18583C !important;
+            background: #18583C !important;
+            color: #fff !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal .modal-footer .btn-save:hover {
+            border-color: #382B23 !important;
+            background: #382B23 !important;
+        }
+        body.business-dashboard-page.waste-page #update-status-modal :is(button, input, select, textarea):focus-visible {
+            outline: 2px solid #C5A66B !important;
+            outline-offset: 2px;
+        }
+        @media (max-width: 600px) {
+            body.business-dashboard-page.waste-page #update-status-modal .modal-dialog {
+                width: calc(100vw - 24px) !important;
+                max-height: calc(100dvh - 24px) !important;
+                border-radius: 17px !important;
+            }
+            body.business-dashboard-page.waste-page #update-status-modal .modal-header {
+                border-radius: 16px 16px 0 0 !important;
+            }
+            body.business-dashboard-page.waste-page #update-status-modal .modal-footer {
+                flex-wrap: wrap;
+                border-radius: 0 0 16px 16px !important;
+            }
+            body.business-dashboard-page.waste-page #update-status-modal .modal-footer :is(.btn-cancel, .btn-save) {
+                flex: 1 1 100%;
+            }
+        }
+        .waste-workspace .page-header {
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #dbe5d8;
+        }
+        .waste-workspace .page-header h1 {
+            color: #18583C;
+            font-size: clamp(28px, 3vw, 38px);
+            letter-spacing: -.04em;
+        }
+        .waste-workspace .page-header p {
+            max-width: 860px;
+            color: #756b60;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+        .waste-workspace .waste-primary-btn {
+            min-height: 44px;
+            padding: 0 20px;
+            border-radius: 999px !important;
+            font-weight: 700;
+        }
+        body.business-dashboard-page.waste-page .waste-workspace .waste-success-message,
+        body.business-dashboard-page.waste-page .waste-workspace .waste-error-message {
+            margin: 0 0 18px;
+            padding: 12px 16px;
+            border-radius: 12px !important;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        .waste-success-message {
+            border: 1px solid #d8e3d5;
+            border-left: 4px solid #18583C;
+            background: #eef3e9;
+            color: #18583C;
+        }
+        .waste-error-message {
+            border: 1px solid #efcfcb;
+            border-left: 4px solid #a52832;
+            background: #fff5f2;
+            color: #8e2930;
+        }
+        body.business-dashboard-page.waste-page .waste-workspace .waste-filter-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 20px;
+            padding: 16px;
+            border: 1px solid #dbe5d8;
+            border-radius: 16px !important;
+            background: #fff;
+            box-shadow: 0 7px 20px rgba(31, 69, 39, .045);
+        }
+        .waste-filter-form {
+            display: grid;
+            flex: 1 1 auto;
+            grid-template-columns: minmax(190px, 1.2fr) minmax(145px, .9fr) minmax(165px, .9fr) auto auto;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            margin: 0;
+        }
+        .waste-workspace .waste-filter-form :is(.waste-filter-search, .waste-filter-select) {
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            height: 42px;
+            padding: 0 12px;
+            border: 1px solid #d4dfd2;
+            border-radius: 9px !important;
+            background: #fff;
+            color: #382B23;
+            font: 400 13px var(--font-main);
+        }
+        .waste-workspace .waste-filter-form :is(.waste-filter-search, .waste-filter-select):focus {
+            border-color: #C5A66B;
+            box-shadow: 0 0 0 3px rgba(197, 166, 107, .18);
+            outline: 0;
+        }
+        .waste-workspace .waste-filter-submit {
+            min-height: 42px;
+            padding: 0 17px;
+            border-radius: 999px !important;
+            white-space: nowrap;
+        }
+        .waste-clear-link {
+            color: #8e2930;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .waste-clear-link:hover { text-decoration: underline; }
+        body.business-dashboard-page.waste-page .waste-workspace .waste-result-count {
+            flex: 0 0 auto;
+            padding: 7px 11px;
+            border: 1px solid #e2d8c3;
+            border-radius: 999px !important;
+            background: #f7f2e7;
+            color: #59483A;
+            font-size: 11.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        body.business-dashboard-page.waste-page .waste-workspace .waste-table-card {
+            overflow-x: auto;
+            border: 1px solid #dbe5d8;
+            border-radius: 16px !important;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(31, 69, 39, .05);
+        }
+        .waste-workspace .waste-table {
+            min-width: 1020px;
+            margin: 0;
+        }
+        .waste-workspace .waste-table th {
+            padding: 13px 14px;
+            border-top: 0;
+            border-color: #e3eade;
+            background: #f1f3eb;
+            color: #516556;
+        }
+        .waste-workspace .waste-table td {
+            padding: 15px 14px;
+            border-color: #e6ebe2;
+            color: #59483A;
+        }
+        .waste-workspace .waste-table tbody tr:hover td {
+            background: #fbf9f4;
+        }
+        .waste-workspace .waste-table td:first-child strong {
+            color: #18583C !important;
+            font-size: 13.5px;
+        }
+        body.business-dashboard-page.waste-page .waste-workspace .status-badge-pill {
+            padding: 5px 10px;
+            border-radius: 999px !important;
+            font-size: 10.5px;
+            letter-spacing: .01em;
+        }
+        .status-in_storage { background: #f5efdf; color: #71531d; border-color: #e5d3a7; }
+        .status-scheduled_pickup { background: #edf3e9; color: #18583C; border-color: #d5e1d0; }
+        .status-sent_to_facility { background: #f7e9df; color: #79472f; border-color: #e8cdb9; }
+        .status-recycled,
+        .status-composted { background: #e9f3eb; color: #18583C; border-color: #c9dfce; }
+        .waste-row-actions {
+            gap: 7px;
+        }
+        .waste-row-actions .btn-update-status {
+            min-height: 34px;
+            justify-content: center;
+            padding: 6px 12px;
+            border-radius: 999px !important;
+            font-size: 11px;
+        }
+        .waste-row-actions .waste-action-report {
+            border-color: #C5A66B;
+            background: #fbf8f1;
+            color: #59483A;
+            text-decoration: none;
+        }
+        .waste-row-actions .waste-action-report:hover {
+            background: #f3eddf;
+            color: #382B23;
+        }
+        .waste-row-actions .waste-action-update {
+            border-color: #18583C;
+            background: #18583C;
+            color: #fff;
+        }
+        .waste-row-actions .waste-action-update:hover:not(:disabled) {
+            border-color: #382B23;
+            background: #382B23;
+            color: #fff;
+        }
+        .waste-row-actions .waste-action-update:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+        .waste-row-actions .waste-delete {
+            border-color: #e8c7c4;
+            border-radius: 999px !important;
+            background: #fff5f2;
+            color: #9b3438;
+        }
+        .waste-pagination {
+            padding: 14px 18px;
+            border-top: 1px solid #e6ebe2;
+            background: #fbf9f4;
+        }
+        .waste-empty-state {
+            display: flex;
+            min-height: 290px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            text-align: center;
+        }
+        body.business-dashboard-page.waste-page .waste-workspace .waste-empty-icon {
+            display: grid;
+            width: 52px;
+            height: 52px;
+            place-items: center;
+            margin-bottom: 14px;
+            border-radius: 50% !important;
+            background: #edf3e9;
+            color: #18583C;
+        }
+        .waste-empty-icon svg { width: 25px; height: 25px; }
+        .waste-empty-title {
+            margin: 0 0 6px;
+            color: #18583C;
+            font-size: 16px;
+        }
+        .waste-empty-copy {
+            max-width: 460px;
+            margin: 0 0 18px;
+            color: #756b60;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+        @media (max-width: 1020px) {
+            .waste-filter-panel {
+                align-items: stretch;
+                flex-direction: column;
+            }
+            .waste-result-count { align-self: flex-start; }
+        }
+        @media (max-width: 760px) {
+            .waste-workspace .page-header { align-items: flex-start; }
+            .waste-header-actions { width: 100%; }
+            .waste-header-actions .waste-primary-btn { width: 100%; justify-content: center; }
+            .waste-filter-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .waste-filter-search { grid-column: 1 / -1; }
+            .waste-filter-submit { grid-column: 1 / 2; }
+            .waste-clear-link { grid-column: 2 / 3; justify-self: center; }
+        }
+        @media (max-width: 480px) {
+            .waste-workspace .page-header h1 { font-size: 27px; }
+            .waste-filter-panel { padding: 12px; }
+            .waste-filter-form { grid-template-columns: minmax(0, 1fr); }
+            .waste-filter-search,
+            .waste-filter-submit,
+            .waste-clear-link { grid-column: 1; }
+            .waste-clear-link { justify-self: start; }
+            .waste-filter-submit { width: 100%; }
         }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
@@ -158,31 +639,31 @@
                     <h1>Wastage Monitoring &amp; Scrap Recovery</h1>
                     <p>Track, manage, and divert industrial scrap and non-reusable byproducts away from landfills toward licensed Malaysian circular recyclers.</p>
                 </div>
-                <div>
-                    <button type="button" class="btn-search" onclick="openAddWasteModal()">
+                <div class="waste-header-actions">
+                    <button type="button" class="btn-search waste-primary-btn" onclick="openAddWasteModal()">
                         <span>Log Scrap Entry</span>
                     </button>
                 </div>
             </header>
 
             <?php if (session('status')): ?>
-                <div style="background:#eef6ed;border:1px solid #b9dec0;border-left:3px solid #176b40;color:#143825;padding:12px 18px;border-radius:0;font-size:13px;margin-bottom:20px;font-weight:600;">
+                <div class="waste-success-message">
                     <?= session('status') ?>
                 </div>
             <?php endif; ?>
 
             <?php foreach (['facility_payment_rm', 'inventory_item_id'] as $field): ?>
                 <?php if ($errors->has($field)): ?>
-                    <p role="alert"><?= e($errors->first($field)) ?></p>
+                    <p class="waste-error-message" role="alert"><?= e($errors->first($field)) ?></p>
                 <?php endif; ?>
             <?php endforeach; ?>
 
             <!-- Filters -->
-            <div style="background:#ffffff;border:1px solid var(--card-border);border-radius:0;padding:16px 20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-                <form method="GET" action="/business/waste-monitoring" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;">
-                    <input type="text" name="search" value="<?= e($search) ?>" placeholder="Search scrap or facility..." style="height:38px;padding:0 12px;border:1px solid var(--input-border);border-radius:0;font-size:13px;min-width:200px;">
+            <div class="waste-filter-panel">
+                <form method="GET" action="/business/waste-monitoring" class="waste-filter-form">
+                    <input class="waste-filter-search" type="text" name="search" value="<?= e($search) ?>" placeholder="Search scrap or facility...">
 
-                    <select name="status" style="height:38px;padding:0 12px;border:1px solid var(--input-border);border-radius:0;font-size:13px;">
+                    <select class="waste-filter-select" name="status">
                         <option value="">All Statuses</option>
                         <option value="in_storage" <?= $selectedStatus === 'in_storage' ? 'selected' : '' ?>>In Storage</option>
                         <option value="scheduled_pickup" <?= $selectedStatus === 'scheduled_pickup' ? 'selected' : '' ?>>Pickup Scheduled</option>
@@ -191,30 +672,30 @@
                         <option value="composted" <?= $selectedStatus === 'composted' ? 'selected' : '' ?>>Composted</option>
                     </select>
 
-                    <select name="waste_type" style="height:38px;padding:0 12px;border:1px solid var(--input-border);border-radius:0;font-size:13px;">
+                    <select class="waste-filter-select" name="waste_type">
                         <option value="">All Categories</option>
                         <?php foreach ($categories as $cat): ?>
                             <option value="<?= e($cat) ?>" <?= $selectedCategory === $cat ? 'selected' : '' ?>><?= e($cat) ?></option>
                         <?php endforeach; ?>
                     </select>
 
-                    <button type="submit" class="btn-search" style="height:38px;padding:0 16px;">
+                    <button type="submit" class="btn-search waste-filter-submit">
                         Filter
                     </button>
                     <?php if ($search || $selectedStatus || $selectedCategory): ?>
-                        <a href="/business/waste-monitoring" style="font-size:12.5px;color:#b91c1c;text-decoration:none;margin-left:4px;font-weight:600;">Clear</a>
+                        <a class="waste-clear-link" href="/business/waste-monitoring">Clear</a>
                     <?php endif; ?>
                 </form>
 
-                <div style="font-size:12.5px;color:var(--text-secondary);font-weight:600;">
+                <div class="waste-result-count">
                     Showing <?= $records->total() ?> scrap logs
                 </div>
             </div>
 
             <!-- Wastage Table -->
-            <div style="background:#ffffff;border:1px solid var(--card-border);border-radius:0;overflow-x:auto;">
+            <div class="waste-table-card">
                 <?php if ($records->isNotEmpty()): ?>
-                    <table class="directory-table" style="margin-bottom:0;">
+                    <table class="directory-table waste-table">
                         <thead>
                             <tr>
                                 <th>Material / Scrap Name</th>
@@ -261,8 +742,8 @@
                                     </td>
                                     <td style="text-align:right;">
                                         <div class="waste-row-actions">
-                                            <a class="btn-update-status" href="<?= e(route('business.waste.report', $record)) ?>">View Report</a>
-                                            <button type="button" class="btn-update-status" <?= $record->isFinalized() ? 'disabled' : '' ?> onclick='openUpdateStatusModal(<?= $record->id ?>, "<?= e($record->status) ?>", "<?= e(addslashes($record->facility_name ?? '')) ?>", "<?= e(addslashes($record->facility_location ?? '')) ?>", "<?= e($record->facility_payment_rm ?? '') ?>")'>
+                                            <a class="btn-update-status waste-action-report" href="<?= e(route('business.waste.report', $record)) ?>">View Report</a>
+                                            <button type="button" class="btn-update-status waste-action-update" <?= $record->isFinalized() ? 'disabled' : '' ?> onclick='openUpdateStatusModal(<?= $record->id ?>, "<?= e($record->status) ?>", "<?= e(addslashes($record->facility_name ?? '')) ?>", "<?= e(addslashes($record->facility_location ?? '')) ?>", "<?= e($record->facility_payment_rm ?? '') ?>")'>
                                                 Update Status
                                             </button>
                                             <?php if (! $record->isFinalized()): ?>
@@ -279,16 +760,19 @@
                         </tbody>
                     </table>
 
-                    <div style="padding:16px 20px;">
+                    <div class="waste-pagination">
                         <?= $records->links()?->toHtml() ?>
                     </div>
                 <?php else: ?>
-                    <div style="padding:48px 24px;text-align:center;">
-                        <h4 style="margin:0 0 6px;color:#143825;font-size:16px;">No Wastage Records Found</h4>
-                        <p style="margin:0 0 18px;color:var(--text-secondary);font-size:13px;max-width:440px;margin-left:auto;margin-right:auto;">
+                    <div class="waste-empty-state">
+                        <span class="waste-empty-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5C12 3.8 5.4 6.7 5.4 13.1c0 3 2 5 4.8 5 6.5 0 8.8-6.8 10.3-14.6Z"/><path d="M3.5 21c2.4-5.2 6.6-8.7 12-11"/></svg>
+                        </span>
+                        <h4 class="waste-empty-title">No Wastage Records Found</h4>
+                        <p class="waste-empty-copy">
                             Keep track of all non-reusable cutoffs and factory scrap. You can log manual entries or route scrap directly from your Inventory using EcoCycle Helper.
                         </p>
-                        <button type="button" class="btn-search" onclick="openAddWasteModal()">
+                        <button type="button" class="btn-search waste-primary-btn" onclick="openAddWasteModal()">
                             + Log First Scrap Entry
                         </button>
                     </div>

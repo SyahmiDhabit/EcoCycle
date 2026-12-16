@@ -1971,10 +1971,10 @@ $activeNav = 'inventory';
                     </div>
                 </div>
 
-                <!-- Listing Option (Sell, Free, or Lend) -->
+                <!-- Listing Option (Sell or Free) -->
                 <div class="form-group">
                     <label>Listing Option *</label>
-                    <div class="offer-toggle-grid" style="grid-template-columns:1fr 1fr 1fr;">
+                    <div class="offer-toggle-grid" style="grid-template-columns:1fr 1fr;">
                         <label class="offer-toggle-card">
                             <input type="radio" name="listing_type" id="lm_type_buy" value="buy" checked onchange="handleListingTypeChange('buy', 'lm')">
                             <span class="offer-label">Sell</span>
@@ -1985,12 +1985,9 @@ $activeNav = 'inventory';
                             <span class="offer-label">Free</span>
                             <span class="offer-sub">RM 0.00 Claim</span>
                         </label>
-                        <label class="offer-toggle-card">
-                            <input type="radio" name="listing_type" id="lm_type_lend" value="lend" onchange="handleListingTypeChange('lend', 'lm')">
-                            <span class="offer-label">Lend</span>
-                            <span class="offer-sub">Temporary Borrow</span>
-                        </label>
                     </div>
+                    <!-- Preserve the saved value on existing lend listings without offering it as a new choice. -->
+                    <input type="radio" name="listing_type" id="lm_type_lend" value="lend" hidden style="display:none;">
                 </div>
 
                 <!-- Reusability Classification: Strictly Reusable for Marketplace -->

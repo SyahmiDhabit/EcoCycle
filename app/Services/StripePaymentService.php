@@ -78,7 +78,7 @@ class StripePaymentService
             : (float) $item->price;
 
         $totals = $this->invoiceService->calculateTotals((float) $exchange->quantity, $unitPrice);
-        $feeQuote = $this->fees->quote($exchange, $unitPrice);
+        $feeQuote = $this->fees->quote($exchange, $unitPrice, $exchange->created_at);
 
         if ($totals['amount_sen'] < 200) {
             throw new RuntimeException('Stripe MYR payments require a minimum total amount of RM 2.00.');
@@ -120,8 +120,9 @@ class StripePaymentService
                     throw new RuntimeException('This order has already been paid.');
                 }
 
-                if ($existingPayment->status === 'pending' && $existingPayment->stripe_checkout_session_id !== null
-                    && $existingPayment->platform_fee_rate !== null) {
+                if ($existingPayment->platform_fee_rate !== null
+                    && $existingPayment->material_subtotal !== null
+                    && $existingPayment->platform_fee_amount !== null) {
                     return $existingPayment;
                 }
 

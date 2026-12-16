@@ -51,8 +51,11 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/business/dashboard.css?v=<?= filemtime(public_path('css/business/dashboard.css')) ?>">
     <style>
+        .receipt-workspace {
+            padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 980px) / 2));
+        }
         .receipt-toolbar {
-            max-width: 720px;
+            max-width: 860px;
             margin: 0 auto 18px;
             display: flex;
             justify-content: space-between;
@@ -61,14 +64,16 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
             gap: 10px;
         }
         .receipt-paper {
-            max-width: 720px;
+            max-width: 860px;
             margin: 0 auto;
             background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 0;
+            border: 1px solid #dbe5d8;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(31, 69, 39, .07);
         }
         .receipt-header {
-            background: #143825;
+            background: #18583c;
             color: #ffffff;
             padding: 22px 28px;
             display: flex;
@@ -76,6 +81,7 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
             align-items: center;
             gap: 14px;
             flex-wrap: wrap;
+            border-bottom: 4px solid #c5a66b;
         }
         .receipt-brand {
             display: flex;
@@ -83,11 +89,11 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
             gap: 12px;
         }
         .receipt-logo-box {
-            width: 40px;
-            height: 40px;
+            width: 48px;
+            height: 48px;
             flex-shrink: 0;
             background: #ffffff;
-            border-radius: 0;
+            border-radius: 14px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -102,70 +108,118 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
         .receipt-body {
             padding: 26px 28px;
         }
+        .receipt-parties {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .receipt-party-card {
+            padding: 16px 18px;
+            border: 1px solid #dbe5d8;
+            border-radius: 14px;
+            background: #f5f8f2;
+        }
+        .receipt-party-card--buyer {
+            background: #fbf8f1;
+        }
+        .receipt-party-label {
+            margin-bottom: 6px;
+            color: #756b60;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+        .receipt-party-name {
+            margin-bottom: 4px;
+            color: #18583c;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .receipt-party-detail {
+            color: #62594f;
+            font-size: 12.5px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
         .receipt-table {
             width: 100%;
-            border-collapse: collapse;
-            border: 1px solid #cbd5e1;
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border: 1px solid #dbe5d8;
+            border-radius: 14px;
         }
         .receipt-table th {
             width: 38%;
             text-align: left;
             padding: 12px 16px;
-            background: #f8faf8;
-            border: 1px solid #cbd5e1;
+            background: #eef3e9;
+            border-bottom: 1px solid #dbe5d8;
             font-size: 12px;
             font-weight: 700;
-            color: #475569;
+            color: #62594f;
             text-transform: uppercase;
             letter-spacing: 0.03em;
             vertical-align: top;
         }
         .receipt-table td {
             padding: 12px 16px;
-            border: 1px solid #cbd5e1;
+            border-bottom: 1px solid #dbe5d8;
+            border-left: 1px solid #dbe5d8;
             font-size: 13.5px;
-            color: #0f172a;
+            color: #382b23;
             line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+        .receipt-table tr:last-child :is(th, td) {
+            border-bottom: 0;
         }
         .receipt-total-row th,
         .receipt-total-row td {
-            background: #eef6ed;
-            color: #143825;
+            background: #e8f0e7;
+            color: #18583c;
             font-weight: 800;
             font-size: 15px;
         }
         .receipt-footer {
             margin-top: 18px;
             padding-top: 12px;
-            border-top: 1px solid #cbd5e1;
+            border-top: 1px solid #dbe5d8;
             font-size: 11.5px;
-            color: #64748b;
+            color: #756b60;
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 8px;
         }
         .btn-rcp-primary {
-            padding: 9px 18px;
-            background: #143825;
-            border: 1px solid #143825;
+            min-height: 42px;
+            padding: 0 18px;
+            background: #18583c;
+            border: 1px solid #18583c;
             color: #ffffff;
             font-size: 13px;
             font-weight: 700;
             text-decoration: none;
             cursor: pointer;
-            border-radius: 0;
+            border-radius: 999px;
+            transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease;
         }
         .btn-rcp-secondary {
-            padding: 9px 16px;
+            min-height: 42px;
+            padding: 0 17px;
             background: #ffffff;
-            border: 1px solid #cbd5e1;
-            color: #1e293b;
+            border: 1px solid #a9c3a9;
+            color: #18583c;
             font-size: 13px;
             font-weight: 600;
             text-decoration: none;
             cursor: pointer;
-            border-radius: 0;
+            border-radius: 999px;
+            transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease;
         }
         .receipt-toolbar-actions {
             display: flex;
@@ -179,20 +233,84 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
             justify-content: center;
             min-height: 40px;
             font-family: inherit;
-            border-radius: 6px !important;
+            border-radius: 999px !important;
         }
         .receipt-toolbar .btn-rcp-primary {
-            background: #176b40;
-            border-color: #176b40;
+            background: #18583c;
+            border-color: #18583c;
         }
-        .receipt-toolbar .btn-rcp-primary:hover { background: #105331; }
+        .receipt-toolbar .btn-rcp-primary:hover {
+            background: #12452f;
+            border-color: #12452f;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(24, 88, 60, .18);
+        }
         .receipt-toolbar .btn-rcp-secondary {
-            border-color: #a3bfa6;
-            color: #143825;
+            border-color: #a9c3a9;
+            color: #18583c;
         }
-        .receipt-toolbar .btn-rcp-secondary:hover { background: #eef5eb; }
+        .receipt-toolbar .btn-rcp-secondary:hover {
+            background: #e8f0e7;
+            border-color: #18583c;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(24, 88, 60, .1);
+        }
+        .receipt-toolbar .receipt-action-print {
+            background: #f4ead6;
+            border-color: #c5a66b;
+            color: #382b23;
+        }
+        .receipt-toolbar .receipt-action-print:hover {
+            background: #ecdfc2;
+            border-color: #a98b55;
+        }
+        .receipt-status-pill {
+            padding: 6px 13px !important;
+            border: 1px solid #c5a66b !important;
+            border-radius: 999px !important;
+            background: #f4ead6 !important;
+            color: #382b23 !important;
+        }
+        .receipt-workspace .receipt-flash {
+            border-radius: 14px !important;
+        }
+        @media (max-width: 640px) {
+            .receipt-workspace {
+                padding-inline: 18px;
+            }
+            .receipt-toolbar {
+                gap: 10px;
+            }
+            .receipt-toolbar-actions {
+                width: 100%;
+            }
+            .receipt-toolbar-actions :is(a, button) {
+                flex: 1 1 auto;
+                padding-inline: 12px;
+            }
+            .receipt-paper {
+                border-radius: 16px;
+            }
+            .receipt-body {
+                padding: 18px 16px;
+            }
+            .receipt-header {
+                padding: 18px 16px;
+            }
+            .receipt-parties {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .receipt-table th,
+            .receipt-table td {
+                padding: 10px 11px;
+                font-size: 12px;
+            }
+            .receipt-table th {
+                width: 42%;
+            }
+        }
         .receipt-toolbar :is(a, button):focus-visible {
-            outline: 2px solid #176b40;
+            outline: 2px solid #c5a66b;
             outline-offset: 2px;
         }
         @media print {
@@ -211,6 +329,8 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
             .receipt-paper {
                 border: none !important;
                 max-width: 100% !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
             }
         }
     </style>
@@ -227,29 +347,29 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
             include resource_path('views/business/partials/sidebar.php');
         ?>
 
-        <main class="dashboard-main-content">
+        <main class="dashboard-main-content receipt-workspace">
             <?php if (session('status')): ?>
-                <div class="status-banner-screen" style="max-width:720px;margin:0 auto 16px;background:#eef6ed;border:1px solid #b9dec0;border-left:3px solid #176b40;color:#143825;padding:12px 16px;font-size:13px;font-weight:600;">
+                <div class="status-banner-screen receipt-flash" style="max-width:860px;margin:0 auto 16px;background:#eef6ed;border:1px solid #b9dec0;border-left:3px solid #176b40;color:#143825;padding:12px 16px;font-size:13px;font-weight:600;">
                     <?= e(session('status')) ?>
                 </div>
             <?php endif; ?>
 
             <div class="receipt-toolbar">
                 <div class="receipt-toolbar-actions">
-                    <a href="<?= route('business.invoices.index') ?>" class="btn-rcp-secondary">
+                    <a href="<?= route('business.invoices.index') ?>" class="btn-rcp-secondary receipt-action-back">
                         Back to Receipts
                     </a>
                     <?php if ($invoice->exchange): ?>
-                        <a href="<?= route('business.orders.show', $invoice->exchange) ?>" class="btn-rcp-primary">
+                        <a href="<?= route('business.orders.show', $invoice->exchange) ?>" class="btn-rcp-primary receipt-action-track">
                             Track Order
                         </a>
                     <?php endif; ?>
                 </div>
                 <div class="receipt-toolbar-actions">
-                    <a href="<?= route('business.invoices.pdf', ['invoice' => $invoice, 'inline' => 1]) ?>" class="btn-rcp-secondary" target="_blank" rel="noopener" aria-label="Print Receipt (opens PDF in a new tab)">
+                    <a href="<?= route('business.invoices.pdf', ['invoice' => $invoice, 'inline' => 1]) ?>" class="btn-rcp-secondary receipt-action-print" target="_blank" rel="noopener" aria-label="Print Receipt (opens PDF in a new tab)">
                         Print Receipt
                     </a>
-                    <a href="<?= route('business.invoices.pdf', $invoice) ?>" class="btn-rcp-primary">
+                    <a href="<?= route('business.invoices.pdf', $invoice) ?>" class="btn-rcp-primary receipt-action-download">
                         Download PDF
                     </a>
                 </div>
@@ -266,29 +386,29 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
                             <div style="font-size:12px;color:#cde0d3;">EcoCycle Malaysia Marketplace</div>
                         </div>
                     </div>
-                    <span style="padding:5px 12px;border:1px solid #86efac;background:#1d4d34;color:#ffffff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">
+                    <span class="receipt-status-pill" style="padding:5px 12px;border:1px solid #86efac;background:#1d4d34;color:#ffffff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">
                         <?= e($statusLabel) ?>
                     </span>
                 </div>
 
                 <div class="receipt-body">
                     <!-- Seller & Buyer Information Grid -->
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;">
-                        <div style="padding:14px 16px;background:#f8faf8;border:1px solid #cbd5e1;">
-                            <div style="font-size:11px;font-weight:700;color:#143825;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">Seller Information</div>
-                            <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:4px;"><?= e($sellerName) ?></div>
+                    <div class="receipt-parties">
+                        <div class="receipt-party-card">
+                            <div class="receipt-party-label">Seller Information</div>
+                            <div class="receipt-party-name"><?= e($sellerName) ?></div>
                             <?php if ($sellerAddress !== ''): ?>
-                                <div style="font-size:12.5px;color:#475569;line-height:1.45;margin-bottom:4px;"><?= e($sellerAddress) ?></div>
+                                <div class="receipt-party-detail" style="margin-bottom:4px;"><?= e($sellerAddress) ?></div>
                             <?php endif; ?>
                             <?php if ($sellerContact !== ''): ?>
-                                <div style="font-size:12px;color:#334155;"><?= e($sellerContact) ?></div>
+                                <div class="receipt-party-detail" style="font-size:12px;"><?= e($sellerContact) ?></div>
                             <?php endif; ?>
                         </div>
-                        <div style="padding:14px 16px;background:#ffffff;border:1px solid #cbd5e1;">
-                            <div style="font-size:11px;font-weight:700;color:#143825;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px;">Buyer Information</div>
-                            <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:4px;"><?= e($buyerName) ?></div>
+                        <div class="receipt-party-card receipt-party-card--buyer">
+                            <div class="receipt-party-label">Buyer Information</div>
+                            <div class="receipt-party-name"><?= e($buyerName) ?></div>
                             <?php if ($buyerContact !== ''): ?>
-                                <div style="font-size:12px;color:#334155;"><?= e($buyerContact) ?></div>
+                                <div class="receipt-party-detail" style="font-size:12px;"><?= e($buyerContact) ?></div>
                             <?php endif; ?>
                         </div>
                     </div>

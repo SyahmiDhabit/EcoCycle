@@ -10,6 +10,7 @@ use App\Models\Payment;
 use App\Models\User;
 use App\Models\WasteRecord;
 use App\Services\InvoiceService;
+use App\Services\PlatformTransactionFeeService;
 use App\Services\StripePaymentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,6 +24,7 @@ class TransactionController extends Controller
 {
     public function __construct(
         private readonly InvoiceService $invoiceService,
+        private readonly PlatformTransactionFeeService $fees,
         private readonly StripePaymentService $stripeService,
     ) {}
     private function checkApproved(): void
@@ -170,6 +172,7 @@ class TransactionController extends Controller
         $exchange = DB::transaction(function () use (
             $listing,
             $business,
+            $seller,
             $normalizedType,
             $orderQty,
             $unitPrice,
@@ -232,13 +235,20 @@ class TransactionController extends Controller
             ]);
 
             if (! $isNoPayment) {
+                $exchange->setRelation('item', $lockedListing);
+                $exchange->setRelation('provider', $seller);
+                $feeQuote = $this->fees->quote($exchange, $unitPrice);
+
                 // Sell item: create single pending Payment record; stock is NOT deducted until verified Stripe payment
                 Payment::create([
                     'material_exchange_id' => $exchange->id,
                     'buyer_business_id' => $business->id,
                     'seller_business_id' => $lockedListing->business_id,
                     'currency' => 'myr',
-                    'amount' => $totalPrice,
+                    'amount' => $feeQuote['total'],
+                    'material_subtotal' => $feeQuote['subtotal'],
+                    'platform_fee_rate' => $feeQuote['rate'],
+                    'platform_fee_amount' => $feeQuote['fee'],
                     'status' => 'pending',
                     'paid_at' => null,
                 ]);

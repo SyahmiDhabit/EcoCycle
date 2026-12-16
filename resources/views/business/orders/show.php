@@ -82,6 +82,174 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
             outline-offset: 2px;
         }
         .od-table td, .od-timeline-item { overflow-wrap: anywhere; }
+        .order-workspace { padding-block: clamp(24px, 3vw, 38px) 52px; }
+        .order-workspace .od-wrap { width: 100%; max-width: 1180px; }
+        .order-page-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #dbe5d8;
+        }
+        .order-page-heading { min-width: 0; }
+        .order-back-button { margin-bottom: 10px; }
+        .order-meta { margin: 0; color: #68796d; font-size: 13px; }
+        .order-meta strong { color: #382B23; }
+        .order-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .order-workspace .order-notice {
+            margin-bottom: 16px;
+            padding: 13px 16px;
+            border: 1px solid #c8dccb;
+            border-inline-start: 4px solid #18583C;
+            border-radius: 12px !important;
+            background: #edf3e9;
+            color: #173d2a;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        .order-notice-error {
+            border-color: #e8c7c4;
+            border-inline-start-color: #a52832;
+            background: #fff5f2;
+            color: #8e2930;
+        }
+        .od-grid { gap: 20px; }
+        .order-workspace .od-card {
+            overflow: hidden;
+            border: 1px solid #dbe5d8 !important;
+            border-radius: 18px !important;
+            background: #fffdf8 !important;
+            box-shadow: 0 10px 26px rgba(56, 43, 35, .07);
+        }
+        .od-card-head {
+            padding: 14px 18px;
+            border-bottom: 1px solid #dbe5d8 !important;
+            background: #edf3e9 !important;
+        }
+        .od-card-head h3 { color: #18583C !important; font-size: 14px; }
+        .od-card-body { padding: clamp(16px, 2.5vw, 22px); background: #fffdf8; }
+        .order-workspace .od-kind-badge {
+            padding: 4px 10px;
+            border: 1px solid #d9c9aa;
+            border-radius: 999px !important;
+            background: #f3ead6;
+            color: #604638;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .od-item-preview {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+            padding: 0 0 14px;
+            border-bottom: 1px solid #e3dbc8;
+        }
+        .order-workspace .od-item-photo {
+            width: 76px;
+            height: 76px;
+            flex: 0 0 76px;
+            border: 1px solid #d9c9aa !important;
+            border-radius: 12px !important;
+            background: #f3f0e8;
+            object-fit: cover;
+        }
+        .od-item-name { display: block; color: #18583C; font-size: 15px; font-weight: 700; }
+        .od-item-meta { color: #68796d; font-size: 12.5px; }
+        .od-order-reference { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; }
+        .order-workspace .od-table {
+            border: 1px solid #dbe5d8 !important;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+            border-radius: 12px !important;
+        }
+        .od-table th {
+            width: 38%;
+            padding: 11px 13px;
+            border: 0 !important;
+            border-bottom: 1px solid #dbe5d8 !important;
+            background: #edf3e9 !important;
+            color: #18583C !important;
+        }
+        .od-table td {
+            padding: 11px 13px;
+            border: 0 !important;
+            border-bottom: 1px solid #e6e8df !important;
+            background: #fff !important;
+            color: #382B23 !important;
+        }
+        .od-table tr:last-child :is(th, td) { border-bottom: 0 !important; }
+        .od-table .od-total-row :is(th, td) {
+            border-top: 2px solid #C5A66B !important;
+            background: #f3ead6 !important;
+        }
+        .od-table .od-total-row td { color: #18583C !important; font-size: 16px; font-weight: 800; }
+        .order-workspace .od-status-chip {
+            display: inline-flex;
+            align-items: center;
+            min-height: 27px;
+            padding: 4px 10px;
+            border: 1px solid #d9c9aa;
+            border-radius: 999px !important;
+            background: #f3ead6;
+            color: #604638;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .od-status-chip--delivery { border-color: #bcd4c3; background: #e8f3e6; color: #18583C; }
+        .od-party-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .order-workspace .od-party-card {
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #e3dbc8 !important;
+            border-radius: 12px !important;
+            background: #f8f5ed !important;
+        }
+        .od-party-card--buyer { background: #fff !important; }
+        .od-party-label { display: block; margin-bottom: 5px; color: #766b5d; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+        .od-party-name { display: block; color: #18583C; font-size: 13.5px; }
+        .od-party-detail { margin-top: 4px; color: #68796d; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+        .od-action-card { border-inline-start: 4px solid #C5A66B !important; }
+        .od-action-card--delivery { border-inline-start-color: #18583C !important; }
+        .od-action-card--review { border-inline-start-color: #C5A66B !important; }
+        .od-form-field { margin-bottom: 12px; }
+        .od-form-field label { display: block; margin-bottom: 5px; color: #18583C; font-size: 12px; font-weight: 700; }
+        .order-workspace .od-input { border: 1px solid #cbd9c9 !important; border-radius: 10px !important; background: #fff !important; color: #382B23 !important; }
+        .od-input:focus { border-color: #C5A66B !important; outline: 0; box-shadow: 0 0 0 3px rgba(197, 166, 107, .18); }
+        .order-workspace .od-btn-primary,
+        .order-workspace .od-btn-secondary {
+            min-height: 40px;
+            justify-content: center;
+            border-radius: 999px !important;
+            transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+        }
+        .order-workspace .od-btn-primary { border-color: #18583C !important; background: #18583C !important; color: #fff !important; }
+        .order-workspace .od-btn-primary:hover { border-color: #382B23 !important; background: #382B23 !important; transform: translateY(-1px); }
+        .order-workspace .od-btn-secondary { border-color: #C5A66B !important; background: #fffdf8 !important; color: #382B23 !important; }
+        .order-workspace .od-btn-secondary:hover { background: #f3ead6 !important; }
+        .order-workspace :is(a, button):focus-visible { outline: 2px solid #C5A66B; outline-offset: 3px; }
+        .od-timeline-item { border-left-color: #d9c9aa; }
+        .order-workspace .od-timeline-dot { border-radius: 50% !important; border-color: #fffdf8; }
+        .od-review-rating { margin-bottom: 5px; color: #18583C; font-size: 13px; font-weight: 700; }
+        .od-review-copy { margin: 0; color: #68796d; font-size: 12.5px; line-height: 1.5; }
+        .od-review-date, .od-event-count { color: #68796d; font-size: 11.5px; }
+        @media (max-width: 640px) {
+            .order-page-header { align-items: stretch; }
+            .order-actions { width: 100%; }
+            .order-actions > a { flex: 1 1 100%; }
+            .od-party-grid { grid-template-columns: minmax(0, 1fr); }
+            .od-table, .od-table tbody, .od-table tr { display: block; }
+            .od-table tr { border-bottom: 1px solid #e6e8df; }
+            .od-table tr:last-child { border-bottom: 0; }
+            .od-table th, .od-table td { display: block; width: 100%; padding: 8px 12px; }
+            .od-table td { padding-top: 0; }
+            .od-table .od-total-row td { padding-top: 4px; }
+        }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
@@ -95,17 +263,17 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
 
         <main class="dashboard-main-content order-workspace">
             <div class="od-wrap">
-                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
-                    <div>
-                        <a href="<?= route('business.orders.index', ['tab' => $isSeller ? 'sales' : 'purchases']) ?>" class="od-btn-secondary" style="margin-bottom:10px;">
+                <div class="order-page-header">
+                    <div class="order-page-heading">
+                        <a href="<?= route('business.orders.index', ['tab' => $isSeller ? 'sales' : 'purchases']) ?>" class="od-btn-secondary order-back-button">
                             <?= $isSeller ? 'Back to My Sales' : 'Back to My Purchases' ?>
                         </a>
                         <h1 class="od-title">Order <?= e($exchange->resolvedOrderReference()) ?></h1>
-                        <p style="margin:0;font-size:13px;color:#475569;">
+                        <p class="order-meta">
                             Role: <strong><?= $isSeller ? 'Seller (Fulfillment)' : 'Buyer' ?></strong> &middot; Current Delivery Status: <strong><?= e($exchange->deliveryStatusLabel()) ?></strong>
                         </p>
                     </div>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <div class="order-actions">
                         <?php if ($isBuyer && ! $isNoPay && $exchange->requiresStripePayment() && ! in_array($exchange->normalizedPaymentStatus(), ['paid', 'refunded'], true)): ?>
                             <a href="<?= route('business.orders.checkout', $exchange) ?>" class="od-btn-primary">Proceed to Stripe Checkout</a>
                         <?php endif; ?>
@@ -117,13 +285,13 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                 </div>
 
                 <?php if (session('status')): ?>
-                    <div style="background:#eef6ed;border:1px solid #b9dec0;border-left:3px solid #176b40;color:#143825;padding:12px 16px;font-size:13px;margin-bottom:16px;font-weight:600;">
+                    <div class="order-notice" role="status">
                         <?= e(session('status')) ?>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($errors->any()): ?>
-                    <div style="background:#fff5f4;border:1px solid #fed7d2;border-left:3px solid #b91c1c;color:#b91c1c;padding:12px 16px;font-size:13px;margin-bottom:16px;font-weight:600;">
+                    <div class="order-notice order-notice-error" role="alert">
                         <?= e($errors->first()) ?>
                     </div>
                 <?php endif; ?>
@@ -134,30 +302,30 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                         <div class="od-card">
                             <div class="od-card-head">
                                 <h3>Order Summary</h3>
-                                <span style="font-size:11.5px;font-weight:700;padding:3px 9px;background:#eef6ed;border:1px solid #b9dec0;color:#143825;">
+                                <span class="od-kind-badge">
                                     <?= e($exchange->listingTypeLabel()) ?>
                                 </span>
                             </div>
                             <div class="od-card-body">
                                 <?php if ($itemPhoto): ?>
-                                    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #e2e8f0;">
-                                        <img src="<?= e($itemPhoto) ?>" alt="<?= e($itemTitle) ?>" style="width:68px;height:68px;object-fit:cover;border:1px solid #cbd5e1;">
+                                    <div class="od-item-preview">
+                                        <img class="od-item-photo" src="<?= e($itemPhoto) ?>" alt="<?= e($itemTitle) ?>">
                                         <div>
-                                            <strong style="font-size:15px;color:#0f172a;display:block;"><?= e($itemTitle) ?></strong>
-                                            <span style="font-size:12.5px;color:#475569;"><?= e($qtyFormatted) ?> &middot; <?= e($unitPriceDisplay) ?></span>
+                                            <strong class="od-item-name"><?= e($itemTitle) ?></strong>
+                                            <span class="od-item-meta"><?= e($qtyFormatted) ?> &middot; <?= e($unitPriceDisplay) ?></span>
                                         </div>
                                     </div>
                                 <?php endif; ?>
 
                                 <table class="od-table">
                                     <tbody>
-                                        <tr><th>Order Reference</th><td style="font-family:monospace;font-weight:700;"><?= e($exchange->resolvedOrderReference()) ?></td></tr>
+                                        <tr><th>Order Reference</th><td class="od-order-reference"><?= e($exchange->resolvedOrderReference()) ?></td></tr>
                                         <tr><th>Item Name</th><td><strong><?= e($itemTitle) ?></strong></td></tr>
                                         <tr><th>Quantity &amp; Unit</th><td><?= e($qtyFormatted) ?></td></tr>
                                         <tr><th>Price per Unit</th><td><?= e($unitPriceDisplay) ?></td></tr>
-                                        <tr><th>Total Amount (RM)</th><td style="font-weight:800;color:#143825;"><?= e($totalDisplay) ?></td></tr>
-                                        <tr><th>Payment Status</th><td><strong><?= e($exchange->paymentStatusLabel()) ?></strong></td></tr>
-                                        <tr><th>Delivery Status</th><td><strong><?= e($exchange->deliveryStatusLabel()) ?></strong></td></tr>
+                                        <tr class="od-total-row"><th>Total Amount (RM)</th><td><?= e($totalDisplay) ?></td></tr>
+                                        <tr><th>Payment Status</th><td><span class="od-status-chip"><?= e($exchange->paymentStatusLabel()) ?></span></td></tr>
+                                        <tr><th>Delivery Status</th><td><span class="od-status-chip od-status-chip--delivery"><?= e($exchange->deliveryStatusLabel()) ?></span></td></tr>
                                         <tr><th>Fulfillment Method</th><td><?= e(ucfirst($exchange->fulfillment_method ?: 'collection')) ?></td></tr>
                                         <tr><th>Collection / Delivery Address</th><td><?= e($pickupAddress) ?></td></tr>
                                         <tr><th>Order Date</th><td><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($exchange->created_at)) ?></td></tr>
@@ -170,23 +338,23 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                             <div class="od-card-head">
                                 <h3>Seller &amp; Buyer Details</h3>
                             </div>
-                            <div class="od-card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-                                <div style="padding:12px 14px;background:#f8faf8;border:1px solid #cbd5e1;">
-                                    <span style="display:block;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:4px;">Seller</span>
-                                    <strong style="display:block;color:#143825;font-size:13.5px;"><?= e($sellerName) ?></strong>
-                                    <div style="font-size:12px;color:#475569;margin-top:4px;line-height:1.45;"><?= e($sellerAddress) ?></div>
+                            <div class="od-card-body od-party-grid">
+                                <div class="od-party-card">
+                                    <span class="od-party-label">Seller</span>
+                                    <strong class="od-party-name"><?= e($sellerName) ?></strong>
+                                    <div class="od-party-detail"><?= e($sellerAddress) ?></div>
                                     <?php if ($exchange->provider?->business_phone): ?>
-                                        <div style="font-size:12px;color:#334155;margin-top:4px;">Tel: <?= e($exchange->provider->business_phone) ?></div>
+                                        <div class="od-party-detail">Tel: <?= e($exchange->provider->business_phone) ?></div>
                                     <?php endif; ?>
                                 </div>
-                                <div style="padding:12px 14px;background:#ffffff;border:1px solid #cbd5e1;">
-                                    <span style="display:block;font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:4px;">Buyer</span>
-                                    <strong style="display:block;color:#0f172a;font-size:13.5px;"><?= e($buyerName) ?></strong>
+                                <div class="od-party-card od-party-card--buyer">
+                                    <span class="od-party-label">Buyer</span>
+                                    <strong class="od-party-name"><?= e($buyerName) ?></strong>
                                     <?php if ($exchange->requester?->business_phone): ?>
-                                        <div style="font-size:12px;color:#334155;margin-top:4px;">Tel: <?= e($exchange->requester->business_phone) ?></div>
+                                        <div class="od-party-detail">Tel: <?= e($exchange->requester->business_phone) ?></div>
                                     <?php endif; ?>
                                     <?php if ($exchange->requester?->email): ?>
-                                        <div style="font-size:12px;color:#475569;margin-top:2px;"><?= e($exchange->requester->email) ?></div>
+                                        <div class="od-party-detail"><?= e($exchange->requester->email) ?></div>
                                     <?php endif; ?>
                                 </div>
                             </div>
@@ -196,23 +364,23 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                     <!-- Right Column: Status Actions & Timeline -->
                     <div>
                         <?php if ($isSeller && ! empty($allowedSellerStatuses)): ?>
-                            <div class="od-card" style="border-left:4px solid #143825;">
+                            <div class="od-card od-action-card od-action-card--delivery">
                                 <div class="od-card-head">
                                     <h3>Update Delivery / Collection Status</h3>
                                 </div>
                                 <div class="od-card-body">
                                     <form method="POST" action="<?= route('business.orders.status', $exchange) ?>">
                                         <?= csrf_field() ?>
-                                        <div style="margin-bottom:12px;">
-                                            <label for="delivery_status" style="display:block;font-size:12px;font-weight:700;color:#143825;margin-bottom:5px;">Next Status</label>
+                                        <div class="od-form-field">
+                                            <label for="delivery_status">Next Status</label>
                                             <select id="delivery_status" name="delivery_status" class="od-input" required>
                                                 <?php foreach ($allowedSellerStatuses as $stKey): ?>
                                                     <option value="<?= e($stKey) ?>"><?= e(\App\Models\MaterialExchange::formatDeliveryStatus($stKey)) ?></option>
                                                 <?php endforeach; ?>
                                             </select>
                                         </div>
-                                        <div style="margin-bottom:12px;">
-                                            <label for="status_note" style="display:block;font-size:12px;font-weight:700;color:#143825;margin-bottom:5px;">Tracking Note (Optional)</label>
+                                        <div class="od-form-field">
+                                            <label for="status_note">Tracking Note (Optional)</label>
                                             <textarea id="status_note" name="note" rows="2" class="od-input" placeholder="e.g. Ready at Loading Bay 2, or courier tracking details"></textarea>
                                         </div>
                                         <button type="submit" class="od-btn-primary" style="width:100%;justify-content:center;">
@@ -224,7 +392,7 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                         <?php endif; ?>
 
                         <?php if ($canBuyerConfirmDelivery): ?>
-                            <div class="od-card" style="border-left:4px solid #15803d;">
+                            <div class="od-card od-action-card od-action-card--delivery">
                                 <div class="od-card-head">
                                     <h3>Confirm Delivery / Collection</h3>
                                 </div>
@@ -245,7 +413,7 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                         <?php endif; ?>
 
                         <?php if ($canSellerMarkReturned): ?>
-                            <div class="od-card" style="border-left:4px solid #1d4ed8;">
+                            <div class="od-card od-action-card od-action-card--delivery">
                                 <div class="od-card-head">
                                     <h3>Lend Return Confirmation</h3>
                                 </div>
@@ -264,26 +432,26 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                         <?php endif; ?>
 
                         <?php if (($isSeller && $exchange->review) || ($isBuyer && $exchange->isReviewable())): ?>
-                            <div class="od-card" style="border-left:4px solid #d97706;">
+                            <div class="od-card od-action-card od-action-card--review">
                                 <div class="od-card-head">
                                     <h3>Verified Buyer Review</h3>
                                 </div>
                                 <div class="od-card-body">
                                     <?php if ($exchange->review): ?>
-                                        <div style="font-size:13px;font-weight:700;color:#143825;margin-bottom:4px;">
+                                        <div class="od-review-rating">
                                             Rating: <?= (int) $exchange->review->rating ?> / 5 Stars
                                         </div>
-                                        <p style="margin:0;font-size:12.5px;color:#334155;line-height:1.5;">
+                                        <p class="od-review-copy">
                                             <?= e($exchange->review->comment) ?>
                                         </p>
-                                        <div style="margin-top:8px;font-size:11.5px;color:#64748b;">
+                                        <div class="od-review-date">
                                             Submitted on <?= e(\App\Services\MalaysiaTimeFormatter::date($exchange->review->created_at)) ?>
                                         </div>
                                     <?php else: ?>
                                         <form method="POST" action="<?= route('business.orders.review', $exchange) ?>">
                                             <?= csrf_field() ?>
-                                            <div style="margin-bottom:10px;">
-                                                <label for="order_review_rating" style="display:block;font-size:12px;font-weight:700;color:#143825;margin-bottom:5px;">Rating (1 to 5 Stars)</label>
+                                            <div class="od-form-field">
+                                                <label for="order_review_rating">Rating (1 to 5 Stars)</label>
                                                 <select id="order_review_rating" name="rating" class="od-input" required>
                                                     <option value="5">5 Stars — Excellent</option>
                                                     <option value="4">4 Stars — Good</option>
@@ -292,8 +460,8 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                                                     <option value="1">1 Star — Poor</option>
                                                 </select>
                                             </div>
-                                            <div style="margin-bottom:12px;">
-                                                <label for="order_review_comment" style="display:block;font-size:12px;font-weight:700;color:#143825;margin-bottom:5px;">Review Comment</label>
+                                            <div class="od-form-field">
+                                                <label for="order_review_comment">Review Comment</label>
                                                 <textarea id="order_review_comment" name="comment" rows="3" class="od-input" required placeholder="Share your feedback on material quality, accuracy, and seller communication..."></textarea>
                                             </div>
                                             <button type="submit" class="od-btn-primary" style="width:100%;justify-content:center;">
@@ -309,7 +477,7 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                         <div class="od-card">
                             <div class="od-card-head">
                                 <h3>Delivery Status History</h3>
-                                <span style="font-size:11px;color:#64748b;"><?= $exchange->statusHistory->count() ?> events</span>
+                                <span class="od-event-count"><?= $exchange->statusHistory->count() ?> events</span>
                             </div>
                             <div class="od-card-body">
                                 <?php if ($exchange->statusHistory->isNotEmpty()): ?>

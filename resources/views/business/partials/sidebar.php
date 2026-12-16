@@ -113,7 +113,7 @@ $accountActive = in_array($activeNav, ['reports', 'profile', 'subscription'], tr
                     <a href="/business/marketplace" class="sidebar-sublink <?= $activeNav === 'marketplace' ? 'active' : '' ?>" title="Surplus Materials Marketplace">
                         <span>Browse Marketplace</span>
                     </a>
-                    <a href="/business/my-listings" class="sidebar-sublink <?= $activeNav === 'listings' ? 'active' : '' ?>" title="View your published listings">
+                    <a href="<?= e(route('business.marketplace', ['my_listings' => 1])) ?>" class="sidebar-sublink <?= $activeNav === 'listings' ? 'active' : '' ?>" title="View your published listings">
                         <span>My Listings</span>
                     </a>
                 </div>

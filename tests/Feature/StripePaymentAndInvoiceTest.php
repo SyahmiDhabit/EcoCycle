@@ -8,6 +8,7 @@ use App\Models\MaterialExchange;
 use App\Models\Payment;
 use App\Models\User;
 use App\Services\StripePaymentService;
+use App\Services\SubscriptionService;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
@@ -99,6 +100,18 @@ class StripePaymentAndInvoiceTest extends TestCase
         $this->assertDatabaseCount('payment', 1);
         $this->assertDatabaseCount('invoice', 0);
 
+        $pendingPayment = Payment::where('material_exchange_id', $exchange->id)->firstOrFail();
+        $this->assertEquals(3.0, (float) $pendingPayment->platform_fee_rate);
+        $this->assertEquals(4.50, (float) $pendingPayment->platform_fee_amount);
+
+        $subscription = app(SubscriptionService::class)->current($seller);
+        $upgradeStartsAt = CarbonImmutable::instance($exchange->created_at)->addMinutes(5);
+        $subscription->update([
+            'plan_code' => 'plus',
+            'started_at' => $upgradeStartsAt,
+            'expires_at' => $upgradeStartsAt->addMonthNoOverflow(),
+        ]);
+
         // 2. Checkout page shows Seller Business Name & Address at top + Item details, Price per Unit, Total Amount, Payment Status
         $this->actingAs($buyer)
             ->get(route('business.orders.checkout', $exchange))
@@ -112,6 +125,9 @@ class StripePaymentAndInvoiceTest extends TestCase
             ->assertSee('Sell')
             ->assertSee('RM 30.00 / pcs')
             ->assertSee('RM 150.00')
+            ->assertSee('Platform transaction fee (3.00%)')
+            ->assertSee('RM 4.50')
+            ->assertSee('RM 154.50')
             ->assertSee('Pending')
             ->assertSee('Proceed to Stripe Checkout');
 

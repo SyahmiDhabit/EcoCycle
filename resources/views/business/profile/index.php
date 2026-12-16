@@ -298,8 +298,104 @@ $activeNav = 'profile'; // Note: removed from sidebar as requested, but kept for
             background: #105331;
         }
         .profile-workspace :is(button, input, select, label):focus-visible {
-            outline: 2px solid #176b40;
-            outline-offset: 2px;
+            outline: 3px solid rgba(197, 166, 107, .55);
+            outline-offset: 3px;
+        }
+        .profile-workspace {
+            --profile-forest: #18583c;
+            --profile-gold: #c5a66b;
+            --profile-chocolate: #382b23;
+        }
+        .profile-workspace .page-header {
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #dbe5d8;
+        }
+        .profile-workspace .profile-panel-card {
+            border-color: #dbe5d8;
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 10px 28px rgba(20, 56, 37, .055);
+        }
+        .profile-workspace .profile-card-header > span {
+            border-color: #e5d6b6 !important;
+            border-radius: 999px !important;
+            background: #f8f1e2 !important;
+            color: var(--profile-forest) !important;
+        }
+        .profile-workspace .branding-hero-banner {
+            border: 1px solid #dbe5d8;
+            border-left: 4px solid var(--profile-gold);
+            border-radius: 14px;
+            background: #f4f7f1;
+        }
+        .profile-workspace .branding-avatar-wrap {
+            border-color: var(--profile-gold);
+            border-radius: 50%;
+        }
+        .profile-workspace .prof-field-group :is(input, select) {
+            border-radius: 10px;
+        }
+        .profile-workspace .pwd-checklist {
+            border-color: #dbe5d8;
+            border-radius: 12px;
+            background: #f4f7f1;
+        }
+        .profile-workspace .accreditation-box {
+            border-color: #e5d6b6;
+            border-left: 4px solid var(--profile-gold);
+            border-radius: 12px;
+            background: #fbf6e9;
+        }
+        .profile-workspace :is(.btn-upload-logo-pill, .btn-save-profile, .btn-update-pwd) {
+            min-height: 42px;
+            border-radius: 999px !important;
+            transition: transform .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+        }
+        .profile-workspace .btn-upload-logo-pill {
+            border-color: var(--profile-gold);
+            background: #fff;
+            color: var(--profile-forest);
+        }
+        .profile-workspace .btn-upload-logo-pill:hover {
+            border-color: var(--profile-gold);
+            background: #f8f1e2;
+            color: var(--profile-chocolate);
+        }
+        .profile-workspace :is(.btn-save-profile, .btn-update-pwd) {
+            border: 1px solid var(--profile-gold);
+            border-radius: 999px !important;
+            background: var(--profile-forest);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(24, 88, 60, .12);
+        }
+        .profile-workspace :is(.btn-save-profile, .btn-update-pwd):hover {
+            transform: translateY(-1px);
+            border-color: var(--profile-gold);
+            background: var(--profile-chocolate);
+            box-shadow: 0 7px 16px rgba(56, 43, 35, .16);
+        }
+        .profile-workspace .btn-toggle-pwd {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: 1px solid transparent;
+            border-radius: 50% !important;
+            color: var(--profile-forest);
+            transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+        }
+        .profile-workspace .btn-toggle-pwd:hover {
+            border-color: var(--profile-gold);
+            background: #f8f1e2;
+            color: var(--profile-chocolate);
+        }
+        .profile-workspace :is(.btn-upload-logo-pill, .btn-save-profile, .btn-update-pwd, .btn-toggle-pwd):focus-visible {
+            outline-color: var(--profile-gold);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .profile-workspace :is(.btn-upload-logo-pill, .btn-save-profile, .btn-update-pwd, .btn-toggle-pwd) {
+                transition: none;
+            }
         }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">

@@ -22,23 +22,25 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/business/dashboard.css?v=<?= filemtime(public_path('css/business/dashboard.css')) ?>">
     <style>
-        .rev-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; margin-bottom: 22px; }
-        .rev-kpi-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 0; padding: 16px 18px; }
-        .rev-kpi-label { display: block; font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 5px; }
-        .rev-kpi-val { font-size: 24px; font-weight: 800; color: #143825; font-family: var(--font-display); }
+        .rev-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px; margin-bottom: 22px; }
+        .rev-kpi-card { background: #ffffff; border: 1px solid #dbe5d8; border-radius: 18px; padding: 20px; box-shadow: 0 8px 24px rgba(31, 69, 39, .05); }
+        .rev-kpi-label { display: block; font-size: 11px; font-weight: 700; color: #756b60; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 5px; }
+        .rev-kpi-val { font-size: 25px; font-weight: 800; color: #18583c; font-family: var(--font-display); }
         .rev-rating-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px 32px; }
         .rev-rating-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
         .rev-rating-bars li { display: grid; grid-template-columns: 3rem 1fr 3rem; gap: 8px; align-items: center; font-size: 12px; }
         .rev-rating-bars li > strong { text-align: right; }
-        .rev-rating-track { height: 8px; background: #e4eee3; }
-        .rev-rating-fill { display: block; height: 100%; background: #176b40; }
-        .rev-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; padding: 6px; width: fit-content; max-width: 100%; background: #e4eee3; border: 1px solid var(--card-border); }
-        .rev-tab { padding: 8px 16px; border: 1px solid #cbd5e1; border-radius: 0; background: #ffffff; color: #334155; font-size: 12.5px; font-weight: 700; text-decoration: none; }
-        .rev-tab.active { background: #176b40; border-color: #176b40; color: #ffffff; }
-        .rev-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 0; padding: 18px 20px; margin-bottom: 14px; }
-        .rev-input { width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 0; font-size: 13px; box-sizing: border-box; background: #ffffff; color: #0f172a; }
-        .rev-btn { padding: 9px 18px; background: #176b40; border: 1px solid #176b40; color: #ffffff; font-size: 12.5px; font-weight: 700; border-radius: 0; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
-        .rev-stars { color: #d97706; font-weight: 800; letter-spacing: 1px; font-size: 14px; }
+        .rev-rating-track { height: 9px; overflow: hidden; border-radius: 999px; background: #e8f0e7; }
+        .rev-rating-fill { display: block; height: 100%; border-radius: inherit; background: #18583c; }
+        .rev-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; padding: 6px; width: fit-content; max-width: 100%; background: #e8f0e7; border: 1px solid #dbe5d8; border-radius: 999px; }
+        .rev-tab { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border: 1px solid #a9c3a9; border-radius: 999px; background: #ffffff; color: #18583c; font-size: 12.5px; font-weight: 700; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease; }
+        .rev-tab.active { background: #18583c; border-color: #18583c; color: #ffffff; }
+        .rev-card { background: #ffffff; border: 1px solid #dbe5d8; border-radius: 16px; padding: 20px; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(31, 69, 39, .05); }
+        .rev-input { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid #cbdcc9; border-radius: 12px; font-size: 13px; box-sizing: border-box; background: #ffffff; color: #382b23; transition: border-color .18s ease, box-shadow .18s ease; }
+        .rev-input:focus { border-color: #c5a66b; box-shadow: 0 0 0 3px rgba(197, 166, 107, .18); outline: 0; }
+        .rev-btn { min-height: 42px; padding: 0 18px; background: #18583c; border: 1px solid #18583c; color: #ffffff; font-size: 12.5px; font-weight: 700; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+        .rev-stars { color: #b58a43; font-weight: 800; letter-spacing: 1px; font-size: 15px; }
+        .rev-review-form-grid { display: grid; grid-template-columns: minmax(210px, .6fr) minmax(0, 1.4fr); gap: 14px; align-items: start; }
         .reviews-workspace {
             padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1180px) / 2));
         }
@@ -46,33 +48,101 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
             align-items: center;
             flex-wrap: wrap;
             gap: 12px 20px;
-            padding: 0;
+            margin-bottom: 22px;
+            padding: 0 0 18px;
             border: 0;
+            border-bottom: 1px solid #dbe5d8;
         }
         .reviews-workspace .page-header h1 {
-            color: #14532d;
+            color: #18583c;
             font-size: clamp(26px, 3vw, 40px);
+            letter-spacing: -.04em;
+        }
+        .reviews-workspace .page-header p {
+            max-width: 860px;
+            color: #756b60;
+            line-height: 1.55;
         }
         .reviews-workspace :is(.rev-kpi-card, .rev-card) {
-            border-color: var(--card-border);
-            box-shadow: 0 5px 12px rgba(20, 83, 45, .05);
+            border-color: #dbe5d8;
         }
         .reviews-workspace :is(.rev-tab, .rev-btn) {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 40px;
-            border-radius: 6px !important;
+            border-radius: 999px !important;
         }
         .reviews-workspace .rev-tab:not(.active) {
-            border-color: #a3bfa6;
-            color: #143825;
+            border-color: #a9c3a9;
+            color: #18583c;
         }
-        .reviews-workspace .rev-tab:not(.active):hover { background: #eef5eb; }
-        .reviews-workspace :is(.rev-tab.active, .rev-btn):hover { background: #105331; }
+        .reviews-workspace .rev-tab:not(.active):hover {
+            background: #f4ead6;
+            border-color: #c5a66b;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(31, 69, 39, .08);
+        }
+        .reviews-workspace :is(.rev-tab.active, .rev-btn):hover {
+            background: #12452f;
+            border-color: #12452f;
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(24, 88, 60, .18);
+        }
         .reviews-workspace :is(a, button, select, textarea):focus-visible {
-            outline: 2px solid #176b40;
+            outline: 2px solid #c5a66b;
             outline-offset: 2px;
+        }
+        .reviews-workspace .page-header > .rev-tab {
+            min-height: 42px;
+            padding-inline: 17px;
+        }
+        .reviews-workspace .review-flash,
+        .reviews-workspace .review-error {
+            border-radius: 14px !important;
+        }
+        .reviews-workspace .review-delivery-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 10px !important;
+            border: 1px solid #a9c3a9 !important;
+            border-radius: 999px !important;
+            background: #e8f0e7 !important;
+            color: #18583c !important;
+            font-weight: 700;
+        }
+        .reviews-workspace .rev-empty-card {
+            padding: 42px 24px;
+            text-align: center;
+            background: #ffffff;
+        }
+        .reviews-workspace .rev-review-form-grid label {
+            display: block;
+            margin-bottom: 6px;
+            color: #382b23 !important;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        @media (max-width: 640px) {
+            .reviews-workspace .page-header {
+                margin-bottom: 18px;
+            }
+            .reviews-workspace .page-header > .rev-tab {
+                width: 100%;
+            }
+            .rev-tabs {
+                width: 100%;
+                border-radius: 16px;
+            }
+            .rev-tabs .rev-tab {
+                flex: 1 1 auto;
+            }
+            .rev-rating-summary,
+            .rev-review-form-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .rev-card {
+                padding: 16px;
+            }
         }
         .rev-buyer-heading {
             display: flex;
@@ -118,13 +188,13 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
             </header>
 
             <?php if (session('status')): ?>
-                <div style="background:#eef6ed;border:1px solid #b9dec0;border-left:3px solid #176b40;color:#143825;padding:12px 16px;font-size:13px;margin-bottom:16px;font-weight:600;">
+                <div class="review-flash" style="background:#eef6ed;border:1px solid #b9dec0;border-left:3px solid #176b40;color:#143825;padding:12px 16px;font-size:13px;margin-bottom:16px;font-weight:600;">
                     <?= e(session('status')) ?>
                 </div>
             <?php endif; ?>
 
             <?php if ($errors->any()): ?>
-                <div style="background:#fff5f4;border:1px solid #fed7d2;border-left:3px solid #b91c1c;color:#b91c1c;padding:12px 16px;font-size:13px;margin-bottom:16px;font-weight:600;">
+                <div class="review-error" style="background:#fff5f4;border:1px solid #fed7d2;border-left:3px solid #b91c1c;color:#b91c1c;padding:12px 16px;font-size:13px;margin-bottom:16px;font-weight:600;">
                     <?= e($errors->first()) ?>
                 </div>
             <?php endif; ?>
@@ -189,21 +259,21 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
                         $qtyFormatted = rtrim(rtrim(number_format((float) $order->quantity, 2, '.', ''), '0'), '.').' '.$order->unit;
                     ?>
                         <div class="rev-card">
-                            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;">
+                                <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #dbe5d8;">
                                 <div>
                                     <strong style="font-size:15px;color:#143825;display:block;"><?= e($itemTitle) ?></strong>
                                     <span style="font-size:12.5px;color:#475569;">
                                         Seller: <strong><?= e($sellerName) ?></strong> &middot; Quantity: <?= e($qtyFormatted) ?> &middot; Purchase Date: <?= e(\App\Services\MalaysiaTimeFormatter::date($order->created_at)) ?>
                                     </span>
                                 </div>
-                                <span style="padding:3px 9px;background:#dcfce7;border:1px solid #86efac;color:#15803d;font-size:11px;font-weight:700;">
+                                <span class="review-delivery-tag" style="padding:3px 9px;background:#dcfce7;border:1px solid #86efac;color:#15803d;font-size:11px;font-weight:700;">
                                     <?= e($order->deliveryStatusLabel()) ?>
                                 </span>
                             </div>
 
                             <form method="POST" action="<?= route('business.orders.review', $order) ?>">
                                 <?= csrf_field() ?>
-                                <div style="display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:start;">
+                                <div class="rev-review-form-grid">
                                     <div>
                                         <label for="rating_<?= $order->id ?>" style="display:block;font-size:12px;font-weight:700;color:#143825;margin-bottom:5px;">Rating (1 to 5 Stars)</label>
                                         <select id="rating_<?= $order->id ?>" name="rating" class="rev-input" required>
@@ -226,7 +296,7 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
                         </div>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <div class="rev-card" style="text-align:center;padding:42px 24px;">
+                    <div class="rev-card rev-empty-card">
                         <h4 style="margin:0 0 6px;color:#143825;">No Delivered Orders Pending Review</h4>
                         <p style="margin:0;font-size:13px;color:#64748b;">
                             Verified buyers can rate and review an order once its delivery status reaches Delivered, Collected, Completed, or Returned.
@@ -260,7 +330,7 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
                         </div>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <div class="rev-card" style="text-align:center;padding:42px 24px;">
+                    <div class="rev-card rev-empty-card">
                         <h4 style="margin:0 0 6px;color:#143825;">No Reviews Submitted Yet</h4>
                         <p style="margin:0;font-size:13px;color:#64748b;">Reviews you submit for delivered orders will appear here.</p>
                     </div>
@@ -302,7 +372,7 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
                         </div>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <div class="rev-card" style="text-align:center;padding:42px 24px;">
+                    <div class="rev-card rev-empty-card">
                         <h4 style="margin:0 0 6px;color:#143825;">No Reviews Received Yet</h4>
                         <p style="margin:0;font-size:13px;color:#64748b;">Once buyers confirm delivery and rate your completed orders, their verified reviews will appear here and on your Marketplace listings.</p>
                     </div>

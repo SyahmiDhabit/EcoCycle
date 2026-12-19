@@ -20,49 +20,34 @@
     <header class="admin-title admin-page-heading">
         <div>
             <h1>Settings</h1>
-            <p class="admin-muted">Update your profile and manage administrator accounts.</p>
+            <p class="admin-muted">Update your administrator profile.</p>
         </div>
     </header>
 
     <?php if (session('status')) { ?><p class="admin-success" role="status"><?= e(session('status')) ?></p><?php } ?>
 
-    <div class="inventory-summary admin-settings-forms">
-        <?php foreach ([
-            'profile' => ['Administrator profile', 'Save profile', route('admin.settings.profile')],
-            'account' => ['Add administrator', 'Create administrator', route('admin.settings.administrators')],
-        ] as $form => [$title, $submit, $action]) { ?>
-            <?php $formErrors = $errors->getBag($form); ?>
-            <section class="reports-panel" aria-labelledby="<?= e($form) ?>-heading">
-                <h2 id="<?= e($form) ?>-heading"><?= e($title) ?></h2>
-                <?php if ($form === 'account') { ?>
-                    <p class="admin-muted">New administrators have access to the admin workspace.</p>
-                <?php } ?>
+    <div class="admin-settings-forms">
+            <?php $form = 'profile'; $formErrors = $errors->getBag($form); ?>
+            <section class="reports-panel" aria-labelledby="profile-heading">
+                <h2 id="profile-heading">Administrator profile</h2>
                 <?php if ($formErrors->any()) { ?>
                     <ul class="admin-alert" role="alert">
                         <?php foreach ($formErrors->all() as $error) { ?><li><?= e($error) ?></li><?php } ?>
                     </ul>
                 <?php } ?>
-                <form method="POST" action="<?= e($action) ?>">
+                <form method="POST" action="<?= e(route('admin.settings.profile')) ?>">
                     <?= csrf_field() ?>
-                    <?php if ($form === 'profile') { ?><?= method_field('PATCH') ?><?php } ?>
+                    <?= method_field('PATCH') ?>
                     <?php foreach (['name' => ['Username', 'text'], 'email' => ['Email address', 'email']] as $field => [$label, $type]) { ?>
-                        <?php $value = $form === 'profile' ? $administrator->{$field} : ''; ?>
+                        <?php $value = $administrator->{$field}; ?>
                         <label for="<?= e($form.'-'.$field) ?>"><?= e($label) ?></label>
                         <input id="<?= e($form.'-'.$field) ?>" name="<?= e($field) ?>" type="<?= e($type) ?>" value="<?= e($formErrors->any() ? old($field, $value) : $value) ?>" maxlength="255" autocomplete="<?= $field === 'name' ? 'username' : 'email' ?>" required>
                     <?php } ?>
-                    <?php if ($form === 'account') { ?>
-                        <label for="account-password">New administrator password</label>
-                        <input id="account-password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required aria-describedby="account-password-help">
-                        <p id="account-password-help" class="admin-muted">Use at least 8 characters and include a number.</p>
-                        <label for="account-password-confirmation">Confirm new password</label>
-                        <input id="account-password-confirmation" name="password_confirmation" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
-                    <?php } ?>
                     <label for="<?= e($form) ?>-current-password">Your current password</label>
                     <input id="<?= e($form) ?>-current-password" name="current_password" type="password" autocomplete="current-password" required>
-                    <button class="admin-primary" type="submit"><?= e($submit) ?></button>
+                    <button class="admin-primary" type="submit">Save profile</button>
                 </form>
             </section>
-        <?php } ?>
     </div>
 
     <section class="application-list" aria-labelledby="administrator-list">

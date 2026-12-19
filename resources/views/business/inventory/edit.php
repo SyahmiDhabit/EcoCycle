@@ -927,7 +927,7 @@ $canPublishNow = ! $isPermanentlySoldOut
                                 </div>
 
                                 <div id="page_free_price_notice" style="<?= $currentListingType === 'free' ? '' : 'display:none;' ?>margin-bottom:16px;padding:10px 14px;background:#eef6ed;border:1px solid #b9dec0;color:#143825;font-size:12.5px;font-weight:600;">
-                                    Price is automatically set to RM 0.00 for Free listings. No Stripe payment is required.
+                                    Price is automatically set to RM 0.00 for Free listings.
                                 </div>
 
                                 <div class="edit-field" style="margin-bottom:0;">

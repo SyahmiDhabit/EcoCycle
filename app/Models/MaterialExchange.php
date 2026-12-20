@@ -172,8 +172,8 @@ class MaterialExchange extends Model
         $current = strtolower((string) ($this->delivery_status ?: 'payment_pending'));
 
         return match ($current) {
-            'confirmed' => ['preparing', 'ready_for_collection', 'in_transit', 'cancelled'],
-            'preparing' => ['ready_for_collection', 'in_transit', 'cancelled'],
+            'confirmed' => ['preparing', 'ready_for_collection', 'in_transit'],
+            'preparing' => ['ready_for_collection', 'in_transit'],
             'ready_for_collection', 'in_transit' => ['delivered', 'completed'],
             'delivered' => ['completed'],
             default => [],

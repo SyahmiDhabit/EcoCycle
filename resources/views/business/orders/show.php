@@ -461,8 +461,8 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                                                 </select>
                                             </div>
                                             <div class="od-form-field">
-                                                <label for="order_review_comment">Review Comment</label>
-                                                <textarea id="order_review_comment" name="comment" rows="3" class="od-input" required placeholder="Share your feedback on material quality, accuracy, and seller communication..."></textarea>
+                                                <label for="order_review_comment">Review Comment *</label>
+                                                <textarea id="order_review_comment" name="comment" rows="3" class="od-input" required minlength="3" maxlength="1000" placeholder="Share your feedback on material quality, accuracy, and seller communication..."></textarea>
                                             </div>
                                             <button type="submit" class="od-btn-primary" style="width:100%;justify-content:center;">
                                                 Submit Verified Review

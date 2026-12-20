@@ -139,7 +139,7 @@ class OrderTrackingController extends Controller
         $note = trim((string) ($validated['note'] ?? ''));
 
         // Strictly block unpaid Sell orders from advancing to fulfillment/delivery before payment is verified
-        if ($exchange->requiresStripePayment() && $exchange->payment_status !== 'paid' && $targetStatus !== 'cancelled') {
+        if ($exchange->requiresStripePayment() && $exchange->payment_status !== 'paid') {
             return back()->withErrors([
                 'delivery_status' => 'Cannot update delivery status before Stripe payment has been verified.',
             ]);
@@ -183,8 +183,6 @@ class OrderTrackingController extends Controller
                 if (! $locked->completed_at) {
                     $updates['completed_at'] = now();
                 }
-            } elseif ($targetStatus === 'cancelled') {
-                $updates['status'] = 'cancelled';
             }
 
             $locked->update($updates);

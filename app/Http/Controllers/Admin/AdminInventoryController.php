@@ -17,7 +17,7 @@ class AdminInventoryController extends Controller
     public function index(): View
     {
         return $this->render([
-            'companies' => User::query()->withCount('inventoryItems')->orderBy('business_name')->orderBy('id')->paginate(15),
+            'companies' => User::query()->withCount(['inventoryItems', 'marketplaceListings'])->orderBy('business_name')->orderBy('id')->paginate(15),
             'company' => null,
         ]);
     }

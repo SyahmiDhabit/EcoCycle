@@ -181,6 +181,7 @@ Route::get('/admin/settings', [AdminSettingsController::class, 'index'])->middle
 Route::patch('/admin/settings/profile', [AdminSettingsController::class, 'update'])->middleware(['auth:admin', 'throttle:10,1'])->name('admin.settings.profile');
 Route::post('/admin/settings/administrators', [AdminSettingsController::class, 'store'])->middleware(['auth:admin', 'throttle:10,1'])->name('admin.settings.administrators');
 Route::get('/admin/reports', [AdminReportController::class, 'index'])->middleware('auth:admin')->name('admin.reports');
+Route::get('/admin/reports/pdf', [AdminReportController::class, 'pdf'])->middleware('auth:admin')->name('admin.reports.pdf');
 Route::get('/admin/subscriptions', [AdminSubscriptionController::class, 'index'])->middleware('auth:admin')->name('admin.subscriptions');
 Route::patch('/admin/subscriptions/plans/{plan}/fee', [AdminSubscriptionController::class, 'updateFee'])->middleware('auth:admin')->name('admin.subscriptions.fee.update');
 Route::get('/admin/subscriptions/payments/{payment}/receipt', [AdminSubscriptionController::class, 'receipt'])->middleware('auth:admin')->name('admin.subscriptions.receipt');

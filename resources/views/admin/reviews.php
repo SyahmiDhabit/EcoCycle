@@ -13,18 +13,21 @@
     <link rel="stylesheet" href="/css/admin/reports.css?v=<?= filemtime(public_path('css/admin/reports.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
     <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
+    <link rel="stylesheet" href="/css/admin/workspace-theme.css?v=<?= filemtime(public_path("css/admin/workspace-theme.css")) ?>">
 </head>
 <body class="admin-page">
 <?php include resource_path('views/admin/workspace-header.php'); ?>
 <main class="admin-content admin-workspace admin-reviews">
+    <?php
+    $adminBackUrl = $company ? route('admin.reviews') : route('admin.dashboard');
+    $adminBackLabel = $company ? 'Back to companies' : 'Back to dashboard';
+    include resource_path('views/admin/back-link.php');
+    ?>
     <header class="admin-title admin-page-heading">
         <div>
             <h1><?= $company ? e($company->business_name ?: $company->name) : 'Review Management' ?></h1>
             <p class="admin-muted">View buyer ratings and moderate inappropriate feedback.</p>
         </div>
-        <?php if ($company) { ?>
-            <a class="admin-outline inventory-link" href="<?= e(route('admin.reviews')) ?>">Back to companies</a>
-        <?php } ?>
     </header>
 
     <?php if (session('status')) { ?><p class="admin-success" role="status"><?= e(session('status')) ?></p><?php } ?>

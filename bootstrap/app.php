@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureBusinessIsApproved;
 use App\Http\Middleware\SetLocale;
+use App\Http\Middleware\DemoNotice;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -15,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->redirectGuestsTo(fn (Request $request): string => route('login'));
-        $middleware->web(append: [SetLocale::class]);
+        $middleware->web(append: [SetLocale::class, DemoNotice::class]);
         $middleware->validateCsrfTokens(except: [
             'webhooks/stripe',
         ]);

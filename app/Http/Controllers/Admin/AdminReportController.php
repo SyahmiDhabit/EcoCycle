@@ -7,10 +7,12 @@ use App\Models\AdminNotification;
 use App\Models\MaterialExchange;
 use App\Models\Payment;
 use App\Models\User;
+use App\Services\AdminReportPdfGenerator;
 use App\Services\AdminReportService;
 use App\Services\MalaysiaTimeFormatter;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -18,6 +20,25 @@ use Illuminate\View\View;
 class AdminReportController extends Controller
 {
     public function index(Request $request, AdminReportService $reports): View
+    {
+        return view('admin.reports.index', $this->reportData($request, $reports));
+    }
+
+    public function pdf(Request $request, AdminReportService $reports, AdminReportPdfGenerator $pdf): Response
+    {
+        $data = $this->reportData($request, $reports);
+        $orders = $reports->ordersForExport($data['filters'], $data['start'], $data['end'])->lazy(250);
+        $filename = 'EcoCycle-Admin-Report-'.$data['start']->format('Y-m-d').'-'.$data['end']->format('Y-m-d').'.pdf';
+
+        return response($pdf->generate($data, $orders), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="'.$filename.'"',
+            'Cache-Control' => 'private, no-store',
+        ]);
+    }
+
+    /** @return array<string, mixed> */
+    private function reportData(Request $request, AdminReportService $reports): array
     {
         $validator = Validator::make($request->query(), [
             'period' => ['nullable', Rule::in(['day', 'week', 'month', 'quarter', 'year', 'custom'])],
@@ -45,7 +66,7 @@ class AdminReportController extends Controller
         $filters['period'] = $filters['period'] ?? 'month';
         [$start, $end] = $reports->dateRange($filters);
 
-        return view('admin.reports.index', [
+        return [
             ...$reports->build($filters, $start, $end),
             'filters' => $filters,
             'start' => $start,
@@ -56,6 +77,6 @@ class AdminReportController extends Controller
             'paymentStatuses' => Payment::ALLOWED_STATUSES,
             'notifications' => AdminNotification::query()->latest()->take(10)->get(),
             'unreadNotificationsCount' => AdminNotification::query()->where('is_read', false)->count(),
-        ]);
+        ];
     }
 }

@@ -120,6 +120,11 @@
         <?php } ?>
     </nav>
     <div class="admin-navigation-footer">
+        <?php $workspaceAdministrator = auth('admin')->user(); ?>
+        <div class="admin-workspace-account">
+            <span class="admin-workspace-avatar" aria-hidden="true"><?= e(mb_strtoupper(mb_substr($workspaceAdministrator?->name ?? 'Admin', 0, 2))) ?></span>
+            <div><strong><?= e($workspaceAdministrator?->name ?? 'Administrator') ?></strong><small><?= e($workspaceAdministrator?->email ?? '') ?></small></div>
+        </div>
         <form method="POST" action="<?= e(route('logout')) ?>">
             <?= csrf_field() ?>
             <button class="admin-navigation-logout" type="submit">Sign Out</button>

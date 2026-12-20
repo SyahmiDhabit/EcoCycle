@@ -557,7 +557,8 @@ class BusinessFullSuiteTest extends TestCase
         $response->assertSee('href="/business/marketplace"', false);
         $response->assertSee('href="/business/orders?tab=purchases"', false);
         $response->assertSee('href="/business/orders?tab=sales"', false);
-        $response->assertSee('href="/business/my-listings"', false);
+        $response->assertSee('href="'.route('business.marketplace', ['my_listings' => 1]).'"', false);
+        $response->assertDontSee('href="/business/my-listings"', false);
         $response->assertDontSee('href="/business/orders"', false);
         $response->assertSee('href="/business/transactions"', false);
         $response->assertSee('href="/business/invoices"', false);

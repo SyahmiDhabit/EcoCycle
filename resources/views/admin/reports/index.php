@@ -24,16 +24,21 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
     <link rel="stylesheet" href="/css/admin/reports.css?v=<?= filemtime(public_path('css/admin/reports.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
     <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
+    <link rel="stylesheet" href="/css/admin/workspace-theme.css?v=<?= filemtime(public_path("css/admin/workspace-theme.css")) ?>">
 </head>
 <body class="admin-page">
 <?php include resource_path('views/admin/workspace-header.php'); ?>
 <main class="admin-content admin-workspace admin-reports">
+    <?php include resource_path('views/admin/back-link.php'); ?>
     <header class="admin-title admin-page-heading">
         <div>
             <h1>Reports &amp; Analytics</h1>
             <p class="admin-muted">A clear view of business activity, material exchanges and waste records.</p>
         </div>
-        <button type="button" class="admin-outline reports-print" id="report-print">Print report</button>
+        <div class="reports-filter-actions">
+            <a class="admin-primary inventory-link" href="<?= e(route('admin.reports.pdf', collect($filters)->except('page')->all())) ?>" target="_blank" rel="noopener">Download PDF</a>
+            <button type="button" class="admin-outline reports-print" id="report-print">Print this page</button>
+        </div>
     </header>
 
     <section class="reports-panel reports-filters-panel" aria-labelledby="report-filter-title">
@@ -74,7 +79,7 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
             <label>Payment status
                 <select name="payment_status">
                     <option value="">All payment statuses</option>
-                    <?php foreach ($paymentStatuses as $status) { ?><option value="<?= e($status) ?>"<?= ($filters['payment_status'] ?? '') === $status ? ' selected' : '' ?>><?= e(ucfirst($status)) ?></option><?php } ?>
+                    <?php foreach ($paymentStatuses as $status) { ?><option value="<?= e($status) ?>"<?= ($filters['payment_status'] ?? '') === $status ? ' selected' : '' ?>><?= e(\App\Services\AdminReportDisplay::paymentFilterLabel($status)) ?></option><?php } ?>
                 </select>
             </label>
             <div class="reports-filter-actions">
@@ -82,15 +87,15 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
                 <a href="<?= e(route('admin.reports')) ?>" class="admin-outline">Reset</a>
             </div>
         </form>
-        <p class="reports-help">Company includes both buyer and seller activity. Status filters apply to orders and payments only. Dates use <?= e(config('app.timezone')) ?>.</p>
-        <p class="reports-print-filters">Company: <?= e($selectedCompany ? ($selectedCompany->business_name ?: $selectedCompany->name) : 'All companies') ?> | Order status: <?= e(isset($filters['order_status']) ? \App\Models\MaterialExchange::formatDeliveryStatus($filters['order_status']) : 'All statuses') ?> | Payment status: <?= e(isset($filters['payment_status']) ? ucfirst($filters['payment_status']) : 'All statuses') ?></p>
+        <p class="reports-help">Company includes both buyer and seller activity. Status filters apply to orders and payments only. Free / Borrow includes no-charge claims and borrowing. Dates use <?= e(config('app.timezone')) ?>.</p>
+        <p class="reports-print-filters">Company: <?= e($selectedCompany ? ($selectedCompany->business_name ?: $selectedCompany->name) : 'All companies') ?> | Order status: <?= e(isset($filters['order_status']) ? \App\Models\MaterialExchange::formatDeliveryStatus($filters['order_status']) : 'All statuses') ?> | Payment status: <?= e(isset($filters['payment_status']) ? \App\Services\AdminReportDisplay::paymentFilterLabel($filters['payment_status']) : 'All statuses') ?></p>
     </section>
 
     <section class="reports-overview" aria-label="Overview">
         <article class="reports-metric">
             <span class="reports-metric-label">New companies</span><strong><?= number_format($metrics['businesses']) ?></strong>
             <p>Registered in this period</p>
-            <div class="reports-metric-tags"><?php foreach ($businessStatuses as $status => $count) { ?><span><?= e(ucfirst($status)) ?> <?= (int) $count ?></span><?php } ?></div>
+            <div class="reports-metric-tags"><?php foreach ($businessStatuses as $status => $count) { ?><span class="reports-status" data-status="<?= e($status) ?>"><?= e(ucfirst($status)) ?> <?= (int) $count ?></span><?php } ?></div>
         </article>
         <article class="reports-metric">
             <span class="reports-metric-label">Orders created</span><strong><?= number_format($metrics['orders']) ?></strong>
@@ -102,8 +107,8 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
         </article>
         <article class="reports-metric reports-metric-financial">
             <span class="reports-metric-label">Paid trading value</span>
-            <?php if ($metrics['paidByCurrency'] === []) { ?><strong>0.00</strong><p>No paid transactions in this period</p><?php } ?>
-            <?php foreach ($metrics['paidByCurrency'] as $currency => $amount) { ?><strong><small><?= e($currency) ?></small> <?= $formatQuantity($amount) ?></strong><?php } ?>
+            <?php if ($metrics['paidByCurrency'] === []) { ?><strong>RM 0.00</strong><p>No paid transactions in this period</p><?php } ?>
+            <?php foreach ($metrics['paidByCurrency'] as $currency => $amount) { ?><strong><small><?= e(\App\Services\AdminReportDisplay::currencyLabel($currency)) ?></small> <?= $formatQuantity($amount) ?></strong><?php } ?>
             <p>Recorded payment value · not platform profit</p>
         </article>
         <article class="reports-metric">
@@ -173,7 +178,7 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
 
     <section class="reports-panel" aria-labelledby="report-orders-title">
         <div class="reports-section-heading"><h2 id="report-orders-title">Orders report</h2><span class="reports-tag"><?= number_format($orders->total()) ?> orders</span></div>
-        <p class="reports-help">Orders created within the selected dates. Order totals below are not an additional financial total.</p>
+        <p class="reports-help">Orders created within the selected dates. Order totals below are not an additional financial total. Download PDF includes all <?= number_format($orders->total()) ?> matching orders.</p>
         <p class="reports-print-note">Orders table: page <?= $orders->currentPage() ?> of <?= $orders->lastPage() ?>; <?= $orders->count() ?> of <?= $orders->total() ?> matching orders. Summary totals cover all matching records.</p>
         <div class="reports-table-scroll"><table class="reports-table reports-orders-table">
             <caption class="visually-hidden">Material exchange orders matching the report filters</caption>
@@ -184,9 +189,9 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
                     <td><?= e($order->item_name ?: $order->item?->name ?: 'Unavailable material') ?><small><?= e($order->listingTypeLabel()) ?></small></td>
                     <td><?= e($order->seller_business_name ?: $order->provider?->business_name ?: 'Unavailable seller') ?><small>Buyer: <?= e($order->buyer_business_name ?: $order->requester?->business_name ?: 'Unavailable buyer') ?></small></td>
                     <td class="reports-nowrap"><?= e($order->quantity) ?> <?= e($order->unit) ?></td>
-                    <td class="reports-nowrap"><?= e(strtoupper((string) ($order->payment?->currency ?: ''))) ?> <?= e($order->total_price) ?><?php if (! $order->payment?->currency && (float) $order->total_price > 0) { ?><small>Currency not recorded</small><?php } ?></td>
-                    <td><span class="reports-status"><?= e($order->deliveryStatusLabel()) ?></span></td>
-                    <td><?= e($order->paymentStatusLabel()) ?><small><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($order->payment?->paid_at)) ?></small></td>
+                    <td class="reports-nowrap"><?= e(\App\Services\AdminReportDisplay::orderTotal($order)) ?></td>
+                    <td><span class="reports-status" data-status="<?= e(\App\Services\AdminReportDisplay::orderStatusKey($order)) ?>"><?= e($order->deliveryStatusLabel()) ?></span></td>
+                    <td><span class="reports-status" data-status="<?= e($order->normalizedPaymentStatus()) ?>"><?= e($order->paymentStatusLabel()) ?></span><small><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($order->payment?->paid_at)) ?></small></td>
                 </tr>
             <?php } ?>
             <?php if ($orders->isEmpty()) { ?><tr><td colspan="7" class="reports-empty">No orders match these filters. Try another period or company.</td></tr><?php } ?></tbody>

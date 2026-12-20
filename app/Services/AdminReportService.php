@@ -146,10 +146,24 @@ class AdminReportService
             ],
             'wasteByUnit' => $wasteByUnit,
             'mostTradedMaterials' => $this->mostTradedMaterials(clone $periodOrders),
-            'orders' => (clone $periodOrders)->with(['provider:id,business_name,name', 'requester:id,business_name,name', 'item:id,name', 'payment'])
-                ->latest()->orderByDesc('id')->paginate(15, ['*'], 'page', (int) ($filters['page'] ?? 1))->appends(collect($filters)->except('page')->all()),
+            'orders' => $this->ordersForExport($filters, $start, $end)
+                ->paginate(15, ['*'], 'page', (int) ($filters['page'] ?? 1))->appends(collect($filters)->except('page')->all()),
             'trendInterval' => $interval,
         ];
+    }
+
+    /**
+     * The screen and export share the same filters, relationships and ordering.
+     *
+     * @param  array<string, mixed>  $filters
+     * @return Builder<MaterialExchange>
+     */
+    public function ordersForExport(array $filters, CarbonImmutable $start, CarbonImmutable $end): Builder
+    {
+        return $this->scopeOrders(MaterialExchange::query(), $filters)
+            ->where('created_at', '>=', $start)->where('created_at', '<', $end->addDay())
+            ->with(['provider:id,business_name,name', 'requester:id,business_name,name', 'item:id,name', 'payment'])
+            ->latest()->orderByDesc('id');
     }
 
     /**

@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\User;
 use App\Services\SubscriptionService;
+use App\Services\DemoEnvironment;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,8 +20,10 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Bootstrap any application services.
      */
-    public function boot(): void
+    public function boot(DemoEnvironment $demoEnvironment): void
     {
+        $demoEnvironment->boot();
+
         User::created(function (User $business): void {
             app(SubscriptionService::class)->ensureFreePlan($business);
         });

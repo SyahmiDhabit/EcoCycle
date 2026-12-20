@@ -14,18 +14,21 @@
     <link rel="stylesheet" href="/css/admin/reports.css?v=<?= filemtime(public_path('css/admin/reports.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
     <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
+    <link rel="stylesheet" href="/css/admin/workspace-theme.css?v=<?= filemtime(public_path('css/admin/workspace-theme.css')) ?>">
 </head>
 <body class="admin-page">
 <?php include resource_path('views/admin/workspace-header.php'); ?>
 <main class="admin-content admin-workspace admin-inventory">
+    <?php
+    $adminBackUrl = $company ? route('admin.inventory') : route('admin.dashboard');
+$adminBackLabel = $company ? 'Back to companies' : 'Back to dashboard';
+include resource_path('views/admin/back-link.php');
+?>
     <header class="admin-title admin-page-heading">
         <div>
             <h1><?= $company ? e($company->business_name ?: $company->name) : 'Inventory Management' ?></h1>
             <p class="admin-muted"><?= $company ? 'Review stock, purchases and marketplace visibility.' : 'Choose a company to view its inventory.' ?></p>
         </div>
-        <?php if ($company) { ?>
-            <a class="admin-outline inventory-link" href="<?= e(route('admin.inventory')) ?>">Back to companies</a>
-        <?php } ?>
     </header>
 
     <?php if (session('status')) { ?>
@@ -34,10 +37,10 @@
 
     <?php if ($company) { ?>
         <?php
-        $charts = [
-            'Stock overview' => ['In stock' => (int) ($stockGroups['In stock'] ?? 0), 'Sold out' => (int) ($stockGroups['Sold out'] ?? 0)],
-            'Material reusability' => ['Reusable' => (int) ($reusabilityGroups['reusable'] ?? 0), 'Non-reusable' => (int) ($reusabilityGroups['not_reusable'] ?? 0)],
-        ];
+    $charts = [
+        'Stock overview' => ['In stock' => (int) ($stockGroups['In stock'] ?? 0), 'Sold out' => (int) ($stockGroups['Sold out'] ?? 0)],
+        'Material reusability' => ['Reusable' => (int) ($reusabilityGroups['reusable'] ?? 0), 'Non-reusable' => (int) ($reusabilityGroups['not_reusable'] ?? 0)],
+    ];
         $page = $items;
         ?>
         <div class="inventory-summary">
@@ -110,7 +113,10 @@
             </div>
         </section>
     <?php } else { ?>
-        <?php $page = $companies; ?>
+        <?php
+        $page = $companies;
+        $businessProfileButtonClass = 'admin-outline inventory-link';
+        ?>
         <section class="application-list" aria-labelledby="company-list">
             <h2 id="company-list">Companies</h2>
             <div class="application-table">
@@ -135,7 +141,7 @@
                                 <td>
                                     <div class="inventory-company-actions">
                                         <a class="admin-outline inventory-link" href="<?= e(route('admin.inventory.show', $business)) ?>">View Items</a>
-                                        <a class="admin-outline inventory-link" href="<?= e(route('admin.dashboard', ['profile' => 1])) ?>#business-card-<?= (int) $business->id ?>">View Profile</a>
+                                        <?php include resource_path('views/admin/business-profile-button.php'); ?>
                                     </div>
                                 </td>
                             </tr>
@@ -158,6 +164,12 @@
         </nav>
     <?php } ?>
 </main>
+<?php
+if (! $company) {
+    $businessProfileCloseLabel = 'Back to inventory';
+    include resource_path('views/admin/business-profile-modal.php');
+}
+?>
 <script>
 document.querySelectorAll('[data-removal-confirm]').forEach((form) => {
     form.addEventListener('submit', (event) => {

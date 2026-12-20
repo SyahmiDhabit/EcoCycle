@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\Administrator;
 use App\Models\Invoice;
 use App\Models\Item;
+use App\Models\MarketplaceListing;
+use App\Models\MarketplaceReview;
 use App\Models\MaterialExchange;
 use App\Models\Payment;
 use App\Models\User;
@@ -87,7 +89,7 @@ class AdminReportTest extends TestCase
 
         $this->assertDatabaseHas('item', ['id' => $item->id, 'status' => 'inactive']);
         $this->assertDatabaseHas('material_exchange', ['id' => $order->id, 'item_id' => $item->id]);
-        $this->assertFalse(\App\Models\MarketplaceListing::query()->visibleInMarketplace()->whereKey($item->id)->exists());
+        $this->assertFalse(MarketplaceListing::query()->visibleInMarketplace()->whereKey($item->id)->exists());
     }
 
     public function test_admin_can_rank_buyer_reviews_and_remove_feedback_without_changing_the_rating(): void
@@ -96,7 +98,7 @@ class AdminReportTest extends TestCase
         $buyer = $this->business('Review Buyer');
         $other = $this->business('Unrelated Company');
         $order = $this->order($seller, $buyer);
-        $review = \App\Models\MarketplaceReview::create([
+        $review = MarketplaceReview::create([
             'item_id' => $order->item_id,
             'material_exchange_id' => $order->id,
             'seller_business_id' => $seller->id,
@@ -604,6 +606,151 @@ class AdminReportTest extends TestCase
 
         $response->assertOk()->assertSee(e($unsafe), false)->assertDontSee($unsafe, false);
         $this->assertSame(1, $response['charts']['categories'][$unsafe]);
+    }
+
+    public function test_pdf_download_includes_all_filtered_orders_across_pages(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Selected PDF seller');
+        $buyer = $this->business('PDF buyer');
+        $other = $this->business('Unrelated PDF seller');
+        for ($index = 0; $index < 19; $index++) {
+            $this->order($seller, $buyer, ['order_reference' => sprintf('PDF-ORDER-%02d', $index), 'payment_status' => 'pending',
+                'item_name' => str_repeat('Reclaimed material detail ', 8).sprintf('ROW-TAIL-%02d', $index)]);
+        }
+        $this->order($other, $buyer, ['order_reference' => 'EXCLUDED-COMPANY', 'payment_status' => 'pending']);
+        $this->order($seller, $buyer, ['order_reference' => 'EXCLUDED-DATE', 'payment_status' => 'pending', 'created_at' => '2026-10-01']);
+        $this->order($seller, $buyer, ['order_reference' => 'EXCLUDED-STATUS', 'payment_status' => 'pending', 'delivery_status' => 'preparing']);
+        $this->order($seller, $buyer, ['order_reference' => 'EXCLUDED-PAYMENT']);
+        $filters = ['period' => 'custom', 'from' => '2026-11-01', 'to' => '2026-11-29', 'business_id' => $seller->id,
+            'order_status' => 'completed', 'payment_status' => 'pending', 'page' => 2];
+
+        $response = $this->get(route('admin.reports.pdf', $filters));
+
+        $response->assertOk()->assertHeader('Content-Type', 'application/pdf')
+            ->assertHeader('Content-Disposition', 'attachment; filename="EcoCycle-Admin-Report-2026-11-01-2026-11-29.pdf"');
+        $pdf = $response->getContent();
+        $this->assertStringStartsWith('%PDF-1.4', $pdf);
+        $this->assertStringContainsString('(NEW COMPANIES)', $pdf);
+        $this->assertStringNotContainsString('(Metric)', $pdf);
+        $this->assertStringContainsString('all 19 matching records', $pdf);
+        $this->assertStringContainsString('Selected PDF seller', $pdf);
+        for ($index = 0; $index < 19; $index++) {
+            $this->assertStringContainsString(sprintf('PDF-ORDER-%02d', $index), $pdf);
+        }
+        preg_match_all('/stream\n(.*?)endstream/s', $pdf, $streams);
+        for ($index = 0; $index < 19; $index++) {
+            $reference = sprintf('PDF-ORDER-%02d', $index);
+            $containingPages = array_values(array_filter($streams[1], static fn (string $stream): bool => str_contains($stream, $reference)));
+            $this->assertCount(1, $containingPages);
+            $this->assertStringContainsString(sprintf('ROW-TAIL-%02d', $index), $containingPages[0]);
+        }
+        foreach (['01/11/2026', '29/11/2026'] as $date) {
+            $this->assertStringContainsString($date, $pdf);
+        }
+        foreach (['Transaction activity', 'Waste quantities', 'Most Traded Materials', 'COMPANY APPLICATION STATUS', 'MATERIAL RECORDS'] as $secondaryDetail) {
+            $this->assertStringNotContainsString($secondaryDetail, $pdf);
+        }
+        foreach (['EXCLUDED-COMPANY', 'EXCLUDED-DATE', 'EXCLUDED-STATUS', 'EXCLUDED-PAYMENT'] as $reference) {
+            $this->assertStringNotContainsString($reference, $pdf);
+        }
+        preg_match('/\/Type \/Pages \/Kids \[[^\]]*\] \/Count (\d+)/', $pdf, $pages);
+        $this->assertGreaterThan(1, (int) $pages[1]);
+        $this->assertDatabaseCount('material_exchange', 23);
+    }
+
+    public function test_an_exceptionally_tall_order_stays_on_one_page_without_losing_text_or_shrinking_the_font(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Tall row seller');
+        $buyer = $this->business('Tall row buyer');
+        $this->order($seller, $buyer, ['order_reference' => 'TALL-ROW',
+            'item_name' => str_repeat('Legacy material description ', 90).'END-OF-TALL-ROW']);
+
+        $response = $this->get(route('admin.reports.pdf'));
+
+        $response->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        $pdf = $response->getContent();
+        preg_match_all('/stream\n(.*?)endstream/s', $pdf, $streams);
+        $rowPages = array_values(array_filter($streams[1], static fn (string $stream): bool => str_contains($stream, '(TALL-ROW)')));
+        $this->assertCount(1, $rowPages);
+        $this->assertStringContainsString('END-OF-TALL-ROW', $rowPages[0]);
+        $this->assertStringContainsString('/F1 9.40 Tf', $rowPages[0]);
+        preg_match_all('/\/MediaBox \[0 0 [\d.]+ ([\d.]+)\]/', $pdf, $sizes);
+        $this->assertGreaterThan(595.28, max(array_map(floatval(...), $sizes[1])));
+    }
+
+    public function test_a_typical_nineteen_order_pdf_fits_within_four_pages_and_keeps_the_demo_notice(): void
+    {
+        $this->signInAdmin();
+        config(['demo.enabled' => true]);
+        $seller = $this->business('Melaka Reclaimed Materials Sdn Bhd');
+        $buyer = $this->business('Seremban Sustainable Packaging Sdn Bhd');
+        for ($index = 0; $index < 19; $index++) {
+            $this->order($seller, $buyer, ['order_reference' => sprintf('COMPACT-ORDER-%02d', $index),
+                'item_name' => 'Reclaimed corrugated cardboard offcuts', 'payment_status' => 'pending']);
+        }
+
+        $response = $this->get(route('admin.reports.pdf'));
+
+        $response->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        $pdf = $response->getContent();
+        preg_match('/\/Type \/Pages \/Kids \[[^\]]*\] \/Count (\d+)/', $pdf, $pages);
+        $this->assertLessThanOrEqual(4, (int) $pages[1]);
+        $this->assertStringContainsString('LOCAL DEMO:', $pdf);
+        preg_match_all('/stream\n(.*?)endstream/s', $pdf, $streams);
+        for ($index = 0; $index < 19; $index++) {
+            $this->assertSame(1, substr_count($pdf, sprintf('(COMPACT-ORDER-%02d)', $index)));
+        }
+        foreach (array_slice($streams[1], 1) as $continuation) {
+            $this->assertStringContainsString('/F2 12.50 Tf', $continuation);
+            $this->assertStringNotContainsString('/F2 18.00 Tf', $continuation);
+            $this->assertStringContainsString('/F1 9.40 Tf', $continuation);
+        }
+    }
+
+    public function test_pdf_requires_an_administrator(): void
+    {
+        $this->getJson(route('admin.reports.pdf'))->assertUnauthorized();
+        $this->actingAs($this->business('Ordinary business'), 'web')
+            ->getJson(route('admin.reports.pdf'))->assertUnauthorized();
+    }
+
+    public function test_pdf_uses_the_same_safe_defaults_for_invalid_filters_and_handles_empty_results(): void
+    {
+        $this->signInAdmin();
+
+        $response = $this->get(route('admin.reports.pdf', ['period' => 'invalid', 'business_id' => '-1']));
+
+        $response->assertOk()->assertHeader('Content-Type', 'application/pdf');
+        $this->assertStringContainsString('Invalid filters: showing this month for all companies.', $response->getContent());
+        $this->assertStringContainsString('all 0 matching records', $response->getContent());
+        $this->assertStringContainsString('No records match these filters.', $response->getContent());
+    }
+
+    public function test_free_filter_keeps_borrowing_and_display_formats_preserve_currencies(): void
+    {
+        $this->signInAdmin();
+        $seller = $this->business('Display seller');
+        $buyer = $this->business('Display buyer');
+        $this->order($seller, $buyer, ['order_reference' => 'FREE-CLAIM', 'listing_type' => 'free', 'total_price' => '0.00', 'payment_status' => 'free']);
+        $this->order($seller, $buyer, ['order_reference' => 'BORROW-CLAIM', 'listing_type' => 'lend', 'total_price' => '0.00', 'payment_status' => 'free']);
+        $this->payment($this->order($seller, $buyer, ['order_reference' => 'MYR-PURCHASE', 'total_price' => '1234.50']), ['currency' => 'myr']);
+        $this->payment($this->order($seller, $buyer, ['order_reference' => 'USD-PURCHASE', 'total_price' => '20.00']), ['currency' => 'usd']);
+        $this->order($seller, $buyer, ['order_reference' => 'UNKNOWN-CURRENCY', 'total_price' => '9.50']);
+
+        $response = $this->get(route('admin.reports'));
+
+        $response->assertOk()->assertSee('RM 1,234.50')->assertSee('USD 20.00')->assertSee('RM 0.00')
+            ->assertSee('9.50 (currency not recorded)')->assertSee('Free / Borrow (RM 0.00)')
+            ->assertSee('data-status="paid"', false)->assertSee('data-status="completed"', false);
+        $this->assertSame(['MYR' => 123450, 'USD' => 2000], $response['metrics']['paidByCurrency']);
+        $free = $this->get(route('admin.reports', ['payment_status' => 'free']))->assertOk();
+        $this->assertSame(2, $free['orders']->total());
+        $pdf = $this->get(route('admin.reports.pdf', ['payment_status' => 'free']))->assertOk()->getContent();
+        $this->assertStringContainsString('FREE-CLAIM', $pdf);
+        $this->assertStringContainsString('BORROW-CLAIM', $pdf);
+        $this->assertStringNotContainsString('MYR-PURCHASE', $pdf);
     }
 
     private function signInAdmin(): void

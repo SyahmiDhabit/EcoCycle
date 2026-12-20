@@ -6,14 +6,24 @@ use App\Mail\BusinessApplicationDecision;
 use App\Mail\BusinessApplicationSubmitted;
 use App\Models\Administrator;
 use App\Models\AdminNotification;
+use App\Models\Item;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AdminReviewTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function beforeRefreshingDatabase(): void
+    {
+        if (config('database.default') !== 'sqlite' || config('database.connections.sqlite.database') !== ':memory:') {
+            throw new \LogicException('Admin profile tests require isolated in-memory SQLite.');
+        }
+    }
 
     public function test_settings_require_an_admin_and_current_password_for_account_changes(): void
     {
@@ -28,7 +38,7 @@ class AdminReviewTest extends TestCase
         ];
 
         $this->actingAs($business, 'web')->postJson(route('admin.settings.administrators'), $newAccount)->assertUnauthorized();
-        $this->actingAs($admin, 'admin')->get(route('admin.settings'))->assertOk()->assertSee('Add administrator');
+        $this->actingAs($admin, 'admin')->get(route('admin.settings'))->assertOk()->assertSee('Administrator profile');
 
         $this->post(route('admin.settings.administrators'), [...$newAccount, 'current_password' => 'incorrect'])
             ->assertSessionHasErrorsIn('account', ['current_password']);
@@ -40,12 +50,85 @@ class AdminReviewTest extends TestCase
         $this->post(route('admin.settings.administrators'), $newAccount)->assertRedirect(route('admin.settings'));
         $created = Administrator::query()->where('name', 'new-review-admin')->firstOrFail();
         $this->assertSame('new-review-admin@example.test', $created->email);
-        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('newadmin123', $created->password));
+        $this->assertTrue(Hash::check('newadmin123', $created->password));
 
         $this->patch(route('admin.settings.profile'), [
             'name' => 'renamed-admin', 'email' => $admin->email, 'current_password' => 'existing123',
         ])->assertRedirect(route('admin.settings'));
         $this->assertSame('renamed-admin', $admin->refresh()->name);
+    }
+
+    public function test_admin_back_links_return_to_the_dashboard_or_company_list(): void
+    {
+        $admin = Administrator::create(['name' => 'Navigation admin', 'email' => 'navigation@example.test', 'password' => 'existing123']);
+        $company = User::factory()->create(['account_status' => 'approved']);
+        $this->actingAs($admin, 'admin');
+
+        foreach (['admin.inventory', 'admin.reviews', 'admin.reports', 'admin.settings', 'admin.subscriptions'] as $route) {
+            $this->get(route($route))->assertOk()->assertSee('Back to dashboard')->assertSee('aria-label="Back navigation"', false);
+        }
+        $this->get(route('admin.dashboard'))->assertOk()->assertSee('Back to dashboard');
+        foreach (['admin.inventory.show', 'admin.reviews.show'] as $route) {
+            $this->get(route($route, $company))->assertOk()->assertSee('Back to companies');
+        }
+    }
+
+    public function test_inventory_profile_opens_in_place_on_the_original_inventory_page(): void
+    {
+        $admin = Administrator::create(['name' => 'Inventory navigation admin', 'email' => 'inventory-navigation@example.test', 'password' => 'existing123']);
+        $companies = User::factory()->count(16)->create(['business_name' => 'Inventory navigation company', 'account_status' => 'approved']);
+        $this->actingAs($admin, 'admin');
+
+        $inventory = $this->get(route('admin.inventory', ['page' => 2]));
+
+        $inventory->assertOk()->assertSee('Back to inventory')->assertSee('/js/admin/business-profile.js', false)
+            ->assertDontSee('data-return-url', false);
+        $document = new \DOMDocument;
+        $document->loadHTML($inventory->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+        $xpath = new \DOMXPath($document);
+        $this->assertSame(0, $xpath->query('//a[normalize-space(.)="View Profile"]')->length);
+        $buttons = $xpath->query('//section[@aria-labelledby="company-list"]//button[normalize-space(.)="View Profile"]');
+        $this->assertSame(1, $buttons->length);
+        preg_match('/^openBusinessModal\((.*)\)$/s', $buttons->item(0)->getAttribute('onclick'), $payload);
+        $this->assertSame($companies->last()->id, json_decode($payload[1], true, 512, JSON_THROW_ON_ERROR)['id']);
+        $this->assertSame(1, $xpath->query('//dialog[@id="admin-biz-modal"]')->length);
+        $this->assertSame(1, $xpath->query('//dialog[@id="admin-biz-modal"]//button[@aria-label="Close" and @onclick="closeBusinessModal()"]')->length);
+        $this->assertSame(1, $xpath->query('//dialog[@id="admin-biz-modal"]//button[normalize-space(.)="Back to inventory" and @onclick="closeBusinessModal()"]')->length);
+        $this->assertSame(2, $inventory->viewData('companies')->currentPage());
+    }
+
+    public function test_inventory_and_dashboard_reuse_profile_details_documents_and_review_actions_safely(): void
+    {
+        $admin = Administrator::create(['name' => 'Profile navigation admin', 'email' => 'profile-navigation@example.test', 'password' => 'existing123']);
+        $company = User::factory()->create([
+            'business_name' => 'Eco <script>alert("profile")</script> O\'Reilly', 'account_status' => 'pending',
+            'registered_address' => '12 Jalan Hijau', 'postcode' => '75000', 'city' => 'Melaka', 'state' => 'Melaka',
+        ]);
+        Item::create(['business_id' => $company->id, 'name' => 'Profile stock', 'category' => 'Paper',
+            'quantity' => '10.00', 'unit' => 'kg', 'price' => '12.00', 'status' => 'active', 'listing_type' => 'buy', 'reusability' => 'reusable']);
+        $this->actingAs($admin, 'admin');
+
+        foreach (['admin.inventory', 'admin.dashboard'] as $page) {
+            $response = $this->get(route($page, ['return_to' => 'https://example.test/untrusted']))
+                ->assertOk()->assertDontSee('data-return-url', false)->assertDontSee('<script>alert("profile")</script>', false);
+            $document = new \DOMDocument;
+            $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+            $xpath = new \DOMXPath($document);
+            $button = $xpath->query('//button[normalize-space(.)="View Profile"]')->item(0);
+            preg_match('/^openBusinessModal\((.*)\)$/s', $button->getAttribute('onclick'), $payload);
+            $details = json_decode($payload[1], true, 512, JSON_THROW_ON_ERROR);
+            $this->assertSame($company->business_name, $details['business_name']);
+            $this->assertSame('12 Jalan Hijau, 75000, Melaka, Melaka', $details['address']);
+            $this->assertSame(1, $details['inventory_count']);
+            $this->assertSame(1, $details['listings_count']);
+            $this->assertSame(route('admin.business.document', [$company, 'certificate']), $details['cert_url']);
+            $this->assertSame(route('admin.business.document', [$company, 'profile']), $details['profile_url']);
+            $this->assertSame(route('admin.business.approve', $company), $details['approve_url']);
+            $this->assertSame(route('admin.business.request-changes', $company), $details['request_changes_url']);
+            $this->assertSame(route('admin.business.reject', $company), $details['reject_url']);
+            $this->assertSame(1, $xpath->query('//dialog[@id="admin-review-dialog"]')->length);
+            $this->assertSame(1, $xpath->query('//dialog[@id="admin-biz-modal"]')->length);
+        }
     }
 
     public function test_admin_can_approve_business_and_foreign_key_is_saved(): void
@@ -443,7 +526,7 @@ class AdminReviewTest extends TestCase
 
     public function test_admin_can_preview_both_ssm_documents(): void
     {
-        \Illuminate\Support\Facades\Storage::fake('local');
+        Storage::fake('local');
 
         $admin = Administrator::create([
             'name' => 'Document Reviewer',
@@ -458,7 +541,7 @@ class AdminReviewTest extends TestCase
 
         $this->getJson(route('admin.business.document', [$business, 'certificate']))->assertUnauthorized();
 
-        $disk = \Illuminate\Support\Facades\Storage::disk('local');
+        $disk = Storage::disk('local');
 
         foreach (['certificate', 'profile'] as $document) {
             $disk->put("ssm/{$document}.pdf", "%PDF-1.4\n");
@@ -469,5 +552,4 @@ class AdminReviewTest extends TestCase
                 ->assertHeader('Content-Disposition', "inline; filename={$document}.pdf");
         }
     }
-
 }

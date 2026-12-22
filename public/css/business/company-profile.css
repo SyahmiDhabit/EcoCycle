@@ -1,0 +1,226 @@
+body.company-directory-profile-page {
+    --profile-ink:#183c30;
+    --profile-muted:#687970;
+    --profile-forest:#075039;
+    --profile-border:#dce9e1;
+    --profile-surface:#fff;
+    --profile-soft:#eaf3e8;
+    --profile-shadow:0 12px 32px rgb(30 76 57 / 8%);
+    background:#eaf1f5;
+    color:var(--profile-ink);
+    font-family:Manrope, 'DM Sans', sans-serif;
+}
+
+body.company-directory-profile-page :is(.topbar,.dashboard-main),
+body.company-directory-profile-page .dashboard-main :not(svg):not(svg *) {
+    font-family:Manrope, 'DM Sans', sans-serif !important;
+}
+
+body.company-directory-profile-page .topbar {
+    position:sticky;
+    top:0;
+    background:#d8e879;
+    color:var(--profile-ink);
+    border-bottom:1px solid #c5d661;
+    box-shadow:0 4px 16px rgb(31 69 39 / 8%);
+}
+
+body.company-directory-profile-page .dashboard-main {
+    max-width:1280px;
+    padding:clamp(22px, 4vw, 48px);
+}
+
+body.company-directory-profile-page .company-page-header {
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+    padding:0;
+    margin:0 0 24px;
+    border:0;
+}
+
+.company-eyebrow {
+    color:#387e5d;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:.16em;
+}
+
+body.company-directory-profile-page .company-page-header h1 {
+    margin:5px 0 6px;
+    color:var(--profile-ink);
+    font-size:clamp(28px, 3vw, 42px);
+    font-weight:800;
+    letter-spacing:-.045em;
+    line-height:1.12;
+}
+
+body.company-directory-profile-page :is(.company-page-header,.listings-section-header) p {
+    margin:0;
+    color:var(--profile-muted) !important;
+    font-size:14px;
+    line-height:1.55;
+}
+
+body.company-directory-profile-page .company-profile-hero {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:clamp(18px, 3vw, 30px);
+    margin-bottom:32px;
+    border:1px solid var(--profile-border);
+    border-radius:24px !important;
+    background:radial-gradient(ellipse at 0% 0%, #fff5dc, transparent 65%),
+        radial-gradient(ellipse at 100% 100%, #e5f0df, transparent 70%), var(--profile-surface);
+    box-shadow:var(--profile-shadow);
+}
+
+.company-directory-profile-page .company-profile-main { display:flex; align-items:center; gap:18px; min-width:0; }
+body.company-directory-profile-page .company-profile-avatar {
+    display:grid;
+    place-items:center;
+    flex:none;
+    width:80px;
+    height:80px;
+    border:2px solid #b6d3b6;
+    border-radius:50% !important;
+    background:#fff;
+    color:var(--profile-forest);
+    font-size:24px;
+    font-weight:800;
+    box-shadow:0 4px 12px rgb(30 76 57 / 10%);
+}
+
+body.company-directory-profile-page .company-profile-info h2 {
+    margin:0 0 8px;
+    color:var(--profile-ink);
+    font-size:clamp(20px, 2.2vw, 28px);
+    font-weight:800;
+    letter-spacing:-.035em;
+    overflow-wrap:anywhere;
+}
+
+body.company-directory-profile-page .company-meta-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; color:var(--profile-muted); font-size:12px; }
+body.company-directory-profile-page .company-meta-row .verified-pill {
+    background:#e5f0df !important;
+    color:var(--profile-forest) !important;
+    border:1px solid #c8ddc4 !important;
+    border-radius:999px !important;
+}
+
+body.company-directory-profile-page .company-profile-hero .info-cards-grid {
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    flex:0 0 100%;
+    gap:12px;
+    padding-top:20px;
+    margin:0;
+    border-top:1px solid var(--profile-border);
+}
+
+body.company-directory-profile-page .info-spec-card {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    min-width:0;
+    padding:14px 16px;
+    border:1px solid var(--profile-border);
+    border-radius:14px !important;
+    background:var(--profile-surface);
+    box-shadow:0 4px 12px rgb(30 76 57 / 5%);
+}
+
+body.company-directory-profile-page .info-spec-card small { color:var(--profile-muted); font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+body.company-directory-profile-page .info-spec-card span { color:var(--profile-ink); font-size:13px; font-weight:700; overflow-wrap:anywhere; }
+.company-directory-profile-page .company-address { grid-column:1 / -1; }
+
+body.company-directory-profile-page :is(.company-back,.company-contact,.company-contact-secondary,.company-marketplace-button) {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:42px;
+    padding:9px 18px;
+    border:1px solid var(--profile-forest);
+    border-radius:999px !important;
+    background:var(--profile-forest);
+    color:#fff;
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+    transition:background .2s, box-shadow .2s;
+}
+
+body.company-directory-profile-page .company-back { background:var(--profile-surface); border-color:#b6d3b6; color:var(--profile-forest); }
+body.company-directory-profile-page :is(.company-back,.company-contact,.company-contact-secondary,.company-marketplace-button):hover { background:#286a50; color:#fff; box-shadow:0 5px 14px rgb(7 80 57 / 18%); }
+body.company-directory-profile-page :is(.company-back,.company-contact,.company-contact-secondary,.company-marketplace-button):focus-visible { outline:3px solid #65bb91; outline-offset:3px; }
+
+.company-directory-profile-page .listings-section-header { margin:0 0 16px; }
+body.company-directory-profile-page .listings-section-header h2 { margin:0 0 4px; color:var(--profile-ink); font-size:22px; font-weight:800; letter-spacing:-.035em; }
+.company-directory-profile-page .listings-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:18px; }
+body.company-directory-profile-page .listings-grid .business-card,
+body.company-directory-profile-page .company-empty-listings {
+    overflow:hidden;
+    border:1px solid var(--profile-border);
+    border-radius:20px !important;
+    background:var(--profile-surface);
+    box-shadow:var(--profile-shadow);
+}
+
+body.company-directory-profile-page .listings-grid .card-image-wrap { height:170px; flex:0 0 170px; background:var(--profile-soft); border:0; }
+body.company-directory-profile-page .listings-grid .card-image-wrap img { width:100%; height:100%; object-fit:cover; }
+body.company-directory-profile-page .listings-grid .card-body { display:flex; flex-direction:column; flex:1; padding:18px; background:var(--profile-surface); border:0; }
+body.company-directory-profile-page .listings-grid .card-title { color:var(--profile-ink); font-size:17px; font-weight:800; }
+body.company-directory-profile-page .listings-grid :is(.verified-pill,.category-tag) { background:#e5f0df; border-color:#c8ddc4; color:var(--profile-forest); border-radius:999px; }
+body.company-directory-profile-page :is(.listing-availability,.card-description) { color:var(--profile-muted); font-size:12px; line-height:1.5; }
+body.company-directory-profile-page .listing-availability { margin:8px 0; }
+body.company-directory-profile-page .listing-price { margin-bottom:12px; color:var(--profile-forest); font-weight:800; }
+body.company-directory-profile-page .listings-grid .card-footer { margin-top:auto; }
+body.company-directory-profile-page .company-empty-listings { padding:36px 20px; text-align:center; }
+body.company-directory-profile-page .company-empty-listings h3 { color:var(--profile-ink); }
+body.company-directory-profile-page .company-empty-listings p { color:var(--profile-muted); }
+
+html[data-theme="dark"] body.company-directory-profile-page {
+    --profile-ink:#dce9e0;
+    --profile-muted:#b7c7c0;
+    --profile-forest:#65bb91;
+    --profile-border:#53615d;
+    --profile-surface:#303b40;
+    --profile-soft:#39474a;
+    background:#252d32;
+}
+html[data-theme="dark"] body.company-directory-profile-page .company-profile-hero { background:var(--profile-surface); }
+html[data-theme="dark"] body.company-directory-profile-page :is(.company-back,.company-contact,.company-contact-secondary,.company-marketplace-button) { background:#286a50; color:#fff; border-color:#65bb91; }
+
+@media (max-width:900px) {
+    body.company-directory-profile-page .company-profile-hero .info-cards-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width:600px) {
+    body.company-directory-profile-page .company-page-header { align-items:flex-start; flex-direction:column; }
+    body.company-directory-profile-page .company-profile-hero .info-cards-grid { grid-template-columns:1fr; }
+    .company-directory-profile-page .company-profile-main { gap:12px; }
+    body.company-directory-profile-page .company-profile-avatar { width:60px; height:60px; }
+    body.company-directory-profile-page .company-contact { width:100%; }
+}
+
+body.company-directory-profile-page .company-profile-hero {
+    background:radial-gradient(ellipse at 100% 0%, rgb(101 187 145 / 35%), transparent 60%), #075039;
+    border-color:#39795b;
+}
+body.company-directory-profile-page .company-profile-info h2 { color:#fff; }
+body.company-directory-profile-page .company-meta-row { color:#e0eee3; }
+body.company-directory-profile-page .company-profile-hero .info-cards-grid { border-color:rgb(255 255 255 / 22%); }
+body.company-directory-profile-page .company-profile-hero .info-spec-card { background:#fffdf5; }
+body.company-directory-profile-page .company-profile-hero .info-spec-card small { color:#53695a; }
+body.company-directory-profile-page .company-profile-hero .info-spec-card span { color:#183c30; }
+body.company-directory-profile-page .company-contact { background:#e5f0df; border-color:#d1e6d2; color:#075039; }
+body.company-directory-profile-page .company-contact:hover { background:#fff; color:#075039; }
+body.company-directory-profile-page .listings-grid .business-card { border-radius:24px !important; }
+body.company-directory-profile-page .listings-grid .card-title { letter-spacing:-.025em; }
+html[data-theme="dark"] body.company-directory-profile-page .company-profile-hero { background:#23533e; }
+html[data-theme="dark"] body.company-directory-profile-page .company-profile-hero .info-spec-card { background:#303b40; }
+html[data-theme="dark"] body.company-directory-profile-page .company-profile-hero .info-spec-card :is(small,span) { color:#dce9e0; }

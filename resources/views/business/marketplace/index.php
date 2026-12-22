@@ -1221,6 +1221,61 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
                 max-height: 84vh;
             }
         }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card {
+            overflow:visible;
+            cursor:pointer;
+            background:#fff;
+            border-color:#e4ece6;
+            position:absolute; top:0; left:0; width:100%;
+            transition:box-shadow 300ms ease, border-color 300ms ease;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .marketplace-grid { overflow:visible; }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card-slot { position:relative; min-width:0; min-height:var(--listing-slot-height, 420px); }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-img-container {
+            height:220px;
+            border-radius:15px 15px 0 0;
+            background:#f1f4f0;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-body { gap:7px; padding:15px 17px 17px; }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-heading { display:block; margin:0; }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-title { margin:0; color:#075039; }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .seller-rating-button { color:#e7ae0b; }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-company-row { margin:0; }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-material-meta { color:#687970; font-size:12px; }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-details { margin:0; }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-pricing-box {
+            margin-top:auto; margin-bottom:0; padding:0; border:0;
+            background:transparent; align-items:center;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .price-main { font-weight:800; }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-expand-button {
+            border:0; padding:0; background:transparent; color:inherit; font:inherit;
+            text-align:left; cursor:pointer;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card.is-expanded {
+            z-index:5; border-color:#9bc7aa;
+            box-shadow:0 16px 36px rgb(31 69 39 / 16%);
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card.is-expanded .listing-body { border-radius:0; }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card .listing-card-footer {
+            position:static; min-height:0; max-height:0; overflow:hidden;
+            margin:0; padding:0 17px; justify-content:flex-start; flex-wrap:wrap;
+            border:0; border-radius:0 0 16px 16px; background:#fff;
+            box-shadow:none; opacity:0; visibility:hidden;
+            transition:max-height 300ms ease, opacity 300ms ease, padding 300ms ease, visibility 300ms;
+            cursor:default;
+        }
+        body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card.is-expanded .listing-card-footer {
+            max-height:140px; padding:12px 17px 16px;
+            border-top:1px solid #e7eee6; opacity:1; visibility:visible;
+        }
+        html[data-theme="dark"] body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card .listing-card-footer {
+            background:#303b40; border-color:#53615d;
+        }
+        @media (prefers-reduced-motion:reduce) {
+            body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card,
+            body.business-dashboard-page.marketplace-page .marketplace-workspace .listing-card .listing-card-footer { transition:none; }
+        }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
@@ -1387,9 +1442,7 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
                         $listingRating = $listingRatings[(int) $item->id] ?? null;
                         $pickupAddr = trim((string) ($item->pickup_address ?: implode(', ', array_filter([$item->business?->registered_address, $item->location_city, $item->location_state]))));
                         ?>
-                        <article class="listing-card<?= $isSoldOut ? ' is-sold-out' : '' ?>" id="<?= $cardId ?>"
-                            onclick="openListingDetailModal(<?= $item->id ?>)"
-                            style="cursor: pointer;"
+                        <div class="listing-card-slot"><article class="listing-card<?= $isSoldOut ? ' is-sold-out' : '' ?>" id="<?= $cardId ?>"
                             data-title="<?= e($item->title) ?>"
                             data-category="<?= e($item->category) ?>"
                             data-condition="<?= e($item->condition ?? 'Used') ?>"
@@ -1451,7 +1504,7 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
                             <!-- Card Body -->
                             <div class="listing-body">
                                 <div class="listing-heading">
-                                    <h3 class="listing-title" title="<?= e($item->title) ?>"><?= e($item->title) ?></h3>
+                                    <h3 class="listing-title" title="<?= e($item->title) ?>"><button type="button" class="listing-expand-button" aria-expanded="false" aria-controls="listing-actions-<?= $item->id ?>"><?= e($item->title) ?></button></h3>
                                     <?php if ($listingRating): ?>
                                         <button type="button" class="seller-rating-button" aria-haspopup="dialog"
                                             data-seller-reviews-url="<?= e(route('business.marketplace.seller-reviews', $item)) ?>"
@@ -1461,18 +1514,14 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
                                         </button>
                                     <?php endif; ?>
                                 </div>
-                                <ul class="listing-details">
-                                    <li><?= match ($listingType) { 'free' => 'Free', 'lend' => 'Lend', default => 'Sell' } ?></li>
-                                    <li><?= e($item->category) ?></li>
-                                    <li><?= e($item->condition ?? 'Used') ?></li>
-                                </ul>
-
                                 <div class="listing-company-row" style="justify-content:space-between;flex-wrap:wrap;">
                                     <span style="display:inline-flex;align-items:center;gap:5px;">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                                         <span><?= e($item->location_city) ?>, <?= e($item->location_state) ?> &middot; <strong><?= e($item->business?->business_name ?: ($item->business?->name ?? 'Partner')) ?></strong></span>
                                     </span>
                                 </div>
+
+                                <div class="listing-material-meta"><?= e($item->condition ?? 'Used') ?> · <?= e($item->category) ?></div>
 
                                 <!-- Pricing Box -->
                                 <div class="listing-pricing-box">
@@ -1491,14 +1540,7 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
                                     <span class="qty-badge"><?php if ($isSoldOut) { ?>Sold Out<?php } else { ?><?= (float) $item->quantity ?><?= (float) $item->original_quantity > 0 ? ' / '.(float) $item->original_quantity : '' ?> <?= e($item->unit) ?> left<?php } ?></span>
                                 </div>
 
-                                <?php if (! empty($item->description)) { ?>
-                                    <p class="listing-desc-excerpt"><?= e($item->description) ?></p>
-                                <?php } ?>
-
-                                <div class="listing-card-footer">
-                                    <button type="button" class="btn-view-quick" onclick="event.stopPropagation(); openListingDetailModal(<?= $item->id ?>)">
-                                        Quick View
-                                    </button>
+                                <div class="listing-card-footer" id="listing-actions-<?= $item->id ?>" inert>
 
                                     <?php if ($isSoldOut) { ?>
                                         <button type="button" class="btn-claim-action" disabled>Out of Stock</button>
@@ -1528,7 +1570,7 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
                                     <?php } ?>
                                 </div>
                             </div>
-                        </article>
+                        </article></div>
                     <?php } ?>
                 </div>
             <?php } ?>
@@ -2565,5 +2607,58 @@ $activeNav = $myListingsOnly ? 'listings' : 'marketplace';
     })();
     </script>
 
+    <script>
+        (function () {
+            var selectedCard = null;
+            var grid = document.querySelector('.marketplace-workspace .marketplace-grid');
+
+            function sizeCardSlots() {
+                if (!grid) return;
+                var cards = Array.from(grid.querySelectorAll('.listing-card'));
+                if (!cards.length) return;
+                var height = Math.max.apply(null, cards.map(function (card) {
+                    return card.querySelector('.listing-img-container').offsetHeight + card.querySelector('.listing-body').offsetHeight;
+                }));
+                grid.style.setProperty('--listing-slot-height', height + 'px');
+            }
+            sizeCardSlots();
+            window.addEventListener('load', sizeCardSlots);
+            window.addEventListener('resize', sizeCardSlots);
+
+            function selectCard(card) {
+                if (selectedCard) {
+                    selectedCard.classList.remove('is-expanded');
+                    selectedCard.querySelector('.listing-expand-button').setAttribute('aria-expanded', 'false');
+                    selectedCard.querySelector('.listing-card-footer').inert = true;
+                }
+                selectedCard = card;
+                if (card) {
+                    card.classList.add('is-expanded');
+                    card.querySelector('.listing-expand-button').setAttribute('aria-expanded', 'true');
+                    card.querySelector('.listing-card-footer').inert = false;
+                }
+            }
+
+            document.addEventListener('click', function (event) {
+                var card = event.target.closest('.marketplace-workspace .listing-card');
+                if (!card) {
+                    selectCard(null);
+                    return;
+                }
+                if (event.target.closest('button, a, form, input') && !event.target.closest('.listing-expand-button')) {
+                    return;
+                }
+                selectCard(selectedCard === card ? null : card);
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && selectedCard) {
+                    var trigger = selectedCard.querySelector('.listing-expand-button');
+                    selectCard(null);
+                    trigger.focus();
+                }
+            });
+        })();
+    </script>
 </body>
 </html>

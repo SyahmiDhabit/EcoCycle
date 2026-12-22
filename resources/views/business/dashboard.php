@@ -4,10 +4,6 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 /** @var User|null $business */
-/** @var int $trackedItemsCount */
-/** @var int $materialsListedCount */
-/** @var float $wasteDivertedKg */
-/** @var float $exchangeImpactRm */
 /** @var int $approvedCount */
 /** @var array<int, array<string, mixed>> $businesses */
 /** @var array<int, string> $availableIndustries */
@@ -29,9 +25,11 @@ $activeNav = 'overview';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/business/dashboard.css?v=<?= filemtime(public_path('css/business/dashboard.css')) ?>">
+    <link rel="stylesheet" href="/css/business/overview.css?v=<?= filemtime(public_path('css/business/overview.css')) ?>">
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
     <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
+    <script src="/js/business-overview.js?v=<?= filemtime(public_path('js/business-overview.js')) ?>" defer></script>
 </head>
 <body class="business-dashboard-page">
 
@@ -44,6 +42,7 @@ $activeNav = 'overview';
 
         <!-- MAIN DASHBOARD CONTENT -->
         <main class="dashboard-main business-directory">
+            <?php include resource_path('views/business/partials/overview.php'); ?>
             <!-- Page Title -->
             <div class="directory-header">
                 <div>
@@ -124,7 +123,10 @@ $activeNav = 'overview';
                                 <option value="name">Sort: Company Name (A-Z)</option>
                                 <option value="listings">Sort: Most listings</option>
                             </select>
-                            <a class="btn-reset directory-view-all" href="#company-directory" onclick="resetFilters()">View all businesses</a>
+                            <div class="directory-view-switch" role="group" aria-label="Directory view">
+                                <button type="button" data-directory-view="grid" aria-pressed="true">Grid</button>
+                                <button type="button" data-directory-view="table" aria-pressed="false">Table</button>
+                            </div>
                         </div>
                     <?php } ?>
                 </div>
@@ -164,10 +166,10 @@ $activeNav = 'overview';
                                         </svg>
                                         <span><?= e($biz['location']) ?></span>
                                     </div>
+                                    <span class="available-listings-text"><?= $biz['listings_count'] ?> active listing(s)</span>
                                     <p class="card-description"><?= e($biz['description']) ?></p>
                                     <div class="card-materials"><?= e($biz['materials']) ?></div>
                                     <div class="card-footer">
-                                        <span class="available-listings-text"><?= $biz['listings_count'] ?> active listing(s)</span>
                                         <button type="button"
                                                 class="btn-view-profile"
                                                 onclick='openProfileModal(<?= json_encode($biz, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>)'>
@@ -183,10 +185,7 @@ $activeNav = 'overview';
 
             <!-- SECTION 2: Businesses Directory Table (Pure Database) -->
             <?php if (! empty($businesses)) { ?>
-                <section class="table-section-card" id="company-directory" aria-labelledby="table-heading">
-                    <div class="table-header-title">
-                        <h2 id="table-heading">Company directory</h2>
-                    </div>
+                <section class="table-section-card" id="company-directory" aria-label="Business table" hidden>
 
                     <div style="overflow-x:auto;">
                         <table class="directory-table" id="directory-table">
@@ -199,12 +198,14 @@ $activeNav = 'overview';
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach ($businesses as $biz) { ?>
+                                <?php foreach ($businesses as $position => $biz) { ?>
                                     <tr class="table-biz-row"
+                                        data-directory-position="<?= (int) $position ?>"
                                         data-name="<?= e(strtolower($biz['business_name'])) ?>"
                                         data-industry="<?= e(strtolower($biz['industry'])) ?>"
                                         data-location="<?= e(strtolower($biz['location'])) ?>"
-                                        data-materials="<?= e(strtolower($biz['materials'])) ?>">
+                                        data-materials="<?= e(strtolower($biz['materials'])) ?>"
+                                        data-listings="<?= (int) $biz['listings_count'] ?>">
                                         <td class="company-cell">
                                             <strong><?= e($biz['business_name']) ?></strong>
                                             <small>
@@ -244,7 +245,7 @@ $activeNav = 'overview';
 
     <!-- BUSINESS PROFILE DETAILS MODAL -->
     <div class="modal-backdrop" id="profile-modal" style="display:none;" onclick="if(event.target === this) closeProfileModal()">
-        <div class="modal-dialog">
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-biz-name">
             <div class="modal-header">
                 <div style="display:flex;align-items:center;gap:14px;">
                     <div id="modal-biz-avatar" style="width:46px;height:46px;border-radius:0;overflow:hidden;background:#eef6ec;border:1px solid #285c44;display:grid;place-items:center;flex-shrink:0;">
@@ -294,11 +295,11 @@ $activeNav = 'overview';
                     <span id="modal-biz-materials" style="font-size:12px;color:#284f37;">-</span>
                 </div>
 
-                <div style="margin-top:4px;">
+                <div class="modal-listings-section">
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-                        <strong style="font-size:12px;color:#123321;">List Item<span id="modal-listings-count-badge" hidden>0</span></strong>
+                        <strong class="modal-section-title">Marketplace listings<span id="modal-listings-count-badge" hidden>0</span></strong>
                     </div>
-                    <div id="modal-listings-container" style="display:flex;flex-direction:column;gap:8px;max-height:220px;overflow-y:auto;">
+                    <div id="modal-listings-container">
                     </div>
                 </div>
             </div>
@@ -357,7 +358,7 @@ $activeNav = 'overview';
             countBadge.textContent = biz.listings.length;
             biz.listings.forEach(function(item) {
                 var card = document.createElement('div');
-                card.style.cssText = 'border:1px solid #d4dfd2;border-radius:0;padding:10px 12px;background:#fbfdfa;display:flex;justify-content:space-between;align-items:center;gap:12px;';
+                card.className = 'profile-listing-card';
                 card.innerHTML = '<div>' +
                     '<strong style="display:block;font-size:12px;color:#143324;">' + (item.title || 'Surplus Item') + '</strong>' +
                     '<span style="font-size:11px;color:#526658;">' + (item.quantity || '') + ' ' + (item.unit || '') + ' &middot; ' + (item.category || '') + ' &middot; ' + (item.condition || '') + '</span>' +
@@ -370,7 +371,7 @@ $activeNav = 'overview';
             });
         } else {
             countBadge.textContent = '0';
-            listingsContainer.innerHTML = '<div style="padding:14px;background:#f7faf5;border-radius:0;border:1px dashed #cadbc9;text-align:center;font-size:11px;color:#758a7b;">This business has no active marketplace listings published yet.</div>';
+            listingsContainer.innerHTML = '<div class="profile-listing-empty">This business has no active marketplace listings published yet.</div>';
         }
 
         document.getElementById('profile-modal').style.display = 'flex';
@@ -467,6 +468,8 @@ $activeNav = 'overview';
         if (countText) {
             countText.textContent = visibleCards + ' ' + (visibleCards === 1 ? 'business' : 'businesses') + ' found';
         }
+        var featuredGrid = document.getElementById('featured-grid');
+        if (featuredGrid) featuredGrid.dispatchEvent(new Event('directorychange'));
     }
 
     function sortCards(type) {
@@ -474,17 +477,70 @@ $activeNav = 'overview';
         if (!grid) return;
         var cards = Array.from(grid.querySelectorAll('.business-card'));
 
-        cards.sort(function(a, b) {
+        function compare(a, b) {
             if (type === 'name') {
                 return (a.dataset.name || '').localeCompare(b.dataset.name || '');
             } else if (type === 'listings') {
                 return parseInt(b.dataset.listings || 0, 10) - parseInt(a.dataset.listings || 0, 10);
             }
             return Number(a.dataset.directoryPosition) - Number(b.dataset.directoryPosition);
-        });
+        }
+        cards.sort(compare);
 
         cards.forEach(function(c) { grid.appendChild(c); });
+        var table = document.querySelector('#directory-table tbody');
+        if (table) Array.from(table.querySelectorAll('.table-biz-row')).sort(compare).forEach(function(row) { table.appendChild(row); });
     }
+    document.querySelectorAll('[data-directory-view]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var grid = document.getElementById('featured-grid');
+            var table = document.getElementById('company-directory');
+            if (!grid || !table) return;
+            var showTable = button.dataset.directoryView === 'table';
+            grid.hidden = showTable;
+            table.hidden = !showTable;
+            document.querySelectorAll('[data-directory-view]').forEach(function (item) {
+                item.setAttribute('aria-pressed', String(item === button));
+            });
+        });
+    });
+    (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.querySelectorAll('#featured-grid').forEach(function (grid) {
+            var timer;
+            var visible = !('IntersectionObserver' in window);
+            var interacting = false;
+            function stop() { window.clearInterval(timer); timer = undefined; }
+            function start() {
+                stop();
+                if (!visible || interacting || grid.scrollWidth <= grid.clientWidth + 2) return;
+                timer = window.setInterval(function () {
+                    var card = Array.from(grid.children).find(function (item) { return item.offsetWidth > 0; });
+                    if (!card || grid.scrollWidth <= grid.clientWidth + 2) { stop(); return; }
+                    var gap = parseFloat(window.getComputedStyle(grid).columnGap) || 0;
+                    var atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 3;
+                    grid.scrollTo({ left: atEnd ? 0 : grid.scrollLeft + card.getBoundingClientRect().width + gap, behavior: 'smooth' });
+                }, 5000);
+            }
+            function pause() { interacting = true; stop(); }
+            function resume() { interacting = false; start(); }
+            grid.addEventListener('mouseenter', pause);
+            grid.addEventListener('mouseleave', resume);
+            grid.addEventListener('focusin', pause);
+            grid.addEventListener('focusout', resume);
+            grid.addEventListener('touchstart', pause, { passive: true });
+            grid.addEventListener('touchend', resume, { passive: true });
+            grid.addEventListener('touchcancel', resume, { passive: true });
+            grid.addEventListener('directorychange', start);
+            window.addEventListener('resize', start);
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (entries) {
+                    visible = entries[0].isIntersecting;
+                    start();
+                }).observe(grid);
+            } else { start(); }
+        });
+    })();
     </script>
 </body>
 </html>

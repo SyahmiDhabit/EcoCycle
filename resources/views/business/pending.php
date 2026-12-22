@@ -170,9 +170,17 @@ $hasFormErrors = $errors->any();
             </div>
         <?php } ?>
 
+        <div class="pending-overview">
         <!-- Clear Status & Information Notice -->
-        <div class="approval-notice-card <?= $isRejected ? 'rejected' : '' ?>">
-            <div class="approval-notice-icon">
+        <div class="approval-notice-card <?= $isRejected ? 'rejected' : ($isApproved ? 'approved' : '') ?>">
+            <div class="approval-illustration" aria-hidden="true">
+                <div class="approval-document">
+                    <span class="approval-document-line"></span>
+                    <span class="approval-document-line short"></span>
+                    <span class="approval-document-line"></span>
+                    <span class="approval-scan"></span>
+                </div>
+                <div class="approval-notice-icon">
                 <?php if ($isRejected) { ?>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"></circle>
@@ -185,21 +193,26 @@ $hasFormErrors = $errors->any();
                         <polyline points="12 6 12 12 16 14"></polyline>
                     </svg>
                 <?php } ?>
+                </div>
             </div>
             <div class="approval-notice-body">
                     <p class="status-label"><?= e($statusLabel) ?></p>
                 <h2>
                     <?php if ($isRejected) { ?>
                         Action Required: Changes Requested by Administrator
+                    <?php } elseif ($isApproved) { ?>
+                        Application Approved
                     <?php } else { ?>
-                        Registration Submitted &mdash; Waiting for Admin Approval
+                        Application Under Review
                     <?php } ?>
                 </h2>
                 <p>
                     <?php if ($isRejected) { ?>
                         The administrator reviewed your application and requested revisions before approving your business account. Please review the feedback notes below, update your details or re-upload your SSM documents, and click <strong>"Save"</strong>.
+                    <?php } elseif ($isApproved) { ?>
+                        <strong><?= e($business->business_name) ?></strong> has been approved. Your business dashboard, marketplace, and inventory tools are available.
                     <?php } else { ?>
-                        Thank you for registering <strong><?= e($business->business_name) ?></strong> on EcoCycle. Your registration details and SSM verification documents have been received safely and are currently in the administrator review queue. Once an administrator approves your account, you will automatically have access to the full business dashboard, marketplace, and inventory management tools. We will notify you at <strong><?= e($business->email) ?></strong> once a decision is made.
+                        Your business registration has been successfully submitted. Our team is currently reviewing your application.
                     <?php } ?>
                 </p>
             </div>
@@ -230,26 +243,19 @@ $hasFormErrors = $errors->any();
         <!-- Progress Timeline & Submitted Documents Grid -->
         <div class="review-grid">
             <section class="review-card progress-card">
-                <h2>Verification progress</h2>
+                <h2>Application progress</h2>
                 <ol class="timeline">
                     <li class="timeline-done">
                         <img src="/images/figma/verification/circle-check.svg" alt="">
                         <span>
-                            <strong>Account registered</strong>
-                            <small><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($submittedAt)) ?></small>
+                            <strong>Application Submitted <em>Completed</em></strong>
+                            <small><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($submittedAt)) ?> &middot; SSM documents received</small>
                         </span>
                     </li>
-                    <li class="timeline-done">
-                        <img src="/images/figma/verification/circle-check.svg" alt="">
-                        <span>
-                            <strong>Documents submitted</strong>
-                            <small>SSM Certificate &amp; Profile recorded</small>
-                        </span>
-                    </li>
-                    <li class="<?= $isApproved || $isRejected ? 'timeline-done' : 'timeline-current' ?>">
+                    <li class="<?= $isApproved ? 'timeline-done' : 'timeline-current' ?>">
                         <img src="/images/figma/verification/<?= $isApproved ? 'circle-check.svg' : ($isRejected ? 'circle-alert.svg' : 'clock-pending.svg') ?>" alt="">
                         <span>
-                            <strong>Administrator review</strong>
+                            <strong>Under Review <em><?= $isApproved ? 'Completed' : ($isRejected ? 'Changes required' : 'Current status') ?></em></strong>
                             <small>
                                 <?php if ($isApproved) { ?>
                                     Approved by platform administrator
@@ -261,50 +267,14 @@ $hasFormErrors = $errors->any();
                             </small>
                         </span>
                     </li>
-                    <li class="<?= $isApproved ? 'timeline-done' : 'timeline-waiting' ?>">
+                    <li class="<?= $isApproved || $isRejected ? 'timeline-done' : 'timeline-waiting' ?>">
                         <img src="/images/figma/verification/<?= $isApproved ? 'circle-check.svg' : 'clock-pending.svg' ?>" alt="">
                         <span>
-                            <strong>Business dashboard &amp; marketplace access</strong>
-                            <small><?= $isApproved ? 'Access active' : 'Unlocked automatically upon administrator approval' ?></small>
+                            <strong>Application Decision <em><?= $isApproved ? 'Approved' : ($isRejected ? 'Changes required' : 'Pending') ?></em></strong>
+                            <small><?= $isApproved ? 'Dashboard and marketplace access active' : ($isRejected ? 'Review feedback and update your application' : 'You will receive an email when a decision is made') ?></small>
                         </span>
                     </li>
                 </ol>
-                <p class="detail-line">Registered business <strong><?= e($business->business_name) ?></strong></p>
-                <p class="detail-line">SSM number <strong><?= e($business->business_registration_number) ?></strong></p>
-            </section>
-
-            <section class="review-card documents-card" id="submitted-documents">
-                <h2>Your submitted documents</h2>
-                <div class="document-row">
-                    <img src="/images/figma/verification/file-check.svg" alt="">
-                    <span>
-                        <strong>SSM registration certificate</strong>
-                        <small>Official certificate of incorporation / registration</small>
-                        <em>Uploaded</em>
-                    </span>
-                    <?php if ($business->ssm_certificate_path) { ?>
-                        <a class="outline-button download-link" href="<?= e(route('business.application.document', 'certificate')) ?>">Download</a>
-                    <?php } ?>
-                </div>
-
-                <div class="document-row">
-                    <img src="/images/figma/verification/file-check.svg" alt="">
-                    <span>
-                        <strong>SSM company / business profile</strong>
-                        <small>Full profile including owners, directors and activities</small>
-                        <em>Uploaded</em>
-                    </span>
-                    <?php if ($business->ssm_profile_path) { ?>
-                        <a class="outline-button download-link" href="<?= e(route('business.application.document', 'profile')) ?>">Download</a>
-                    <?php } ?>
-                </div>
-
-                <p class="document-note">Documents are encrypted and stored privately. They are accessible only by you and EcoCycle administrators.</p>
-                <div class="document-actions">
-                    <a class="outline-button inline-button" href="#modify-application" onclick="toggleEditForm(true)">
-                        <span>Modify</span>
-                    </a>
-                </div>
             </section>
         </div>
 
@@ -377,7 +347,39 @@ $hasFormErrors = $errors->any();
                     <dd><?= e($business->registered_address) ?></dd>
                 </div>
             </dl>
+            <div class="application-documents" id="submitted-documents">
+                <h3>Your submitted documents</h3>
+                <div class="document-row">
+                    <img src="/images/figma/verification/file-check.svg" alt="">
+                    <span>
+                        <strong>SSM registration certificate</strong>
+                        <small>Official certificate of incorporation / registration</small>
+                        <em>Uploaded</em>
+                    </span>
+                    <?php if ($business->ssm_certificate_path) { ?>
+                        <div class="document-links">
+                            <a class="outline-button view-link" href="<?= e(route('business.application.document', ['document' => 'certificate', 'view' => 1])) ?>" target="_blank" rel="noopener">View</a>
+                            <a class="outline-button download-link" href="<?= e(route('business.application.document', 'certificate')) ?>">Download</a>
+                        </div>
+                    <?php } ?>
+                </div>
+                <div class="document-row">
+                    <img src="/images/figma/verification/file-check.svg" alt="">
+                    <span>
+                        <strong>SSM company / business profile</strong>
+                        <small>Full profile including owners, directors and activities</small>
+                        <em>Uploaded</em>
+                    </span>
+                    <?php if ($business->ssm_profile_path) { ?>
+                        <div class="document-links">
+                            <a class="outline-button view-link" href="<?= e(route('business.application.document', ['document' => 'profile', 'view' => 1])) ?>" target="_blank" rel="noopener">View</a>
+                            <a class="outline-button download-link" href="<?= e(route('business.application.document', 'profile')) ?>">Download</a>
+                        </div>
+                    <?php } ?>
+                </div>
+            </div>
         </section>
+        </div>
 
         <!-- Modify / Update Application Form -->
         <section class="review-card modify-card <?= $hasFormErrors ? 'form-visible' : '' ?>" id="modify-application">

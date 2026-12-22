@@ -1,5 +1,46 @@
 (() => {
     const translations = {
+        'BUSINESS WORKSPACE': 'RUANG KERJA PERNIAGAAN',
+        'Workspace Overview': 'Gambaran Keseluruhan Ruang Kerja',
+        'Track your materials, completed transactions and business activity in one place.': 'Pantau bahan, transaksi selesai dan aktiviti perniagaan anda di satu tempat.',
+        'Total Sales': 'Jumlah Jualan',
+        'Completed paid sales': 'Jualan berbayar yang selesai',
+        'Total Inventory': 'Jumlah Inventori',
+        'Material records': 'Rekod bahan',
+        'Total Orders': 'Jumlah Pesanan',
+        'Purchases, sales and claims': 'Pembelian, jualan dan tuntutan',
+        'Waste Records': 'Rekod Sisa',
+        'Non-reusable materials': 'Bahan yang tidak boleh digunakan semula',
+        'MATERIAL MIX': 'KOMPOSISI BAHAN',
+        'Material Statistics': 'Statistik Bahan',
+        'Total records': 'Jumlah rekod',
+        'Reusable': 'Boleh guna semula',
+        'Non-reusable': 'Tidak boleh guna semula',
+        'LAST SIX MONTHS': 'ENAM BULAN TERAKHIR',
+        'Transaction Overview': 'Gambaran Keseluruhan Transaksi',
+        'Sales': 'Jualan',
+        'Purchases': 'Pembelian',
+        'Only completed, paid orders are included. Amounts are shown in RM.': 'Hanya pesanan berbayar yang selesai diambil kira. Jumlah dipaparkan dalam RM.',
+        'ORDER FLOW': 'ALIRAN PESANAN',
+        'Order Status': 'Status Pesanan',
+        'No orders yet.': 'Belum ada pesanan.',
+        'CURRENT PLAN': 'PELAN SEMASA',
+        'Subscription Overview': 'Gambaran Keseluruhan Langganan',
+        'Posting quota': 'Kuota siaran',
+        'Postings used': 'Siaran digunakan',
+        'Remaining': 'Baki',
+        'Unlimited': 'Tanpa had',
+        'Subscription information is unavailable.': 'Maklumat langganan tidak tersedia.',
+        'LATEST UPDATES': 'KEMAS KINI TERKINI',
+        'Recent Activities': 'Aktiviti Terkini',
+        'No recent activity yet.': 'Belum ada aktiviti terkini.',
+        'Inventory added': 'Inventori ditambah',
+        'Material published': 'Bahan diterbitkan',
+        'Order updated': 'Pesanan dikemas kini',
+        'Waste record updated': 'Rekod sisa dikemas kini',
+        'BUYER FEEDBACK': 'MAKLUM BALAS PEMBELI',
+        'Customer Feedback': 'Maklum Balas Pelanggan',
+        'No verified buyer reviews yet.': 'Belum ada ulasan pembeli yang disahkan.',
         'Small Actions.': 'Tindakan Kecil.',
         'Big Impact.': 'Impak Besar.',
         'Your materials, connections and opportunities are ready when you are.': 'Bahan, hubungan dan peluang anda sedia menanti.',
@@ -1076,6 +1117,8 @@
                 const marketplaceListings = key.match(/^(\d+) listing\(s\) in this view$/);
                 const scrapLogs = key.match(/^Showing (\d+) scrap logs?$/);
                 const unread = key.match(/^(\d+) unread$/);
+                const verifiedReviews = key.match(/^(\d+) verified reviews$/);
+                const expiresOn = key.match(/^Expires (.+)$/);
 
                 if (businesses) translated = `Memaparkan ${businesses[1]} perniagaan`;
                 else if (directoryCount) translated = `${directoryCount[1]} perniagaan dalam rekod`;
@@ -1084,6 +1127,8 @@
                 else if (marketplaceListings) translated = `${marketplaceListings[1]} penyenaraian dipaparkan`;
                 else if (scrapLogs) translated = `Memaparkan ${scrapLogs[1]} rekod sisa`;
                 else if (unread) translated = `${unread[1]} belum dibaca`;
+                else if (verifiedReviews) translated = `${verifiedReviews[1]} ulasan disahkan`;
+                else if (expiresOn) translated = `Tamat pada ${expiresOn[1]}`;
             }
 
             if (!translated) {

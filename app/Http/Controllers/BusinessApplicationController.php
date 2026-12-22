@@ -227,7 +227,9 @@ class BusinessApplicationController extends Controller
         /** @var FilesystemAdapter $disk */
         $disk = Storage::disk('local');
 
-        return $disk->download($path);
+        return $request->boolean('view')
+            ? $disk->response($path)
+            : $disk->download($path);
     }
 
     public function destroy(Request $request): RedirectResponse

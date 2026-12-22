@@ -1180,6 +1180,7 @@ $activeNav = 'inventory';
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/business/inventory-theme.css?v=<?= filemtime(public_path('css/business/inventory-theme.css')) ?>">
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
     <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
@@ -1209,6 +1210,7 @@ $activeNav = 'inventory';
             <!-- Page Title Header -->
             <div class="page-header">
                 <div>
+                    <span class="inventory-eyebrow">BUSINESS WORKSPACE</span>
                     <h1>Inventory management</h1>
                     <p>Track materials, upload photos, and manage reusable listings or recycling recommendations.</p>
                 </div>
@@ -1341,7 +1343,7 @@ $activeNav = 'inventory';
                                                         <span class="btn-owner-only" title="Permanently Sold Out — create a new submission for new surplus stock">Sold Out</span>
                                                     <?php elseif ($item->isPublishedToMarketplace()): ?>
                                                         <a href="<?= route('business.marketplace', ['q' => $item->name]) ?>" class="btn-market-live" title="View live listing on Marketplace">
-                                                            On Market
+                                                            Market
                                                         </a>
                                                     <?php else: ?>
                                                         <button type="button" class="btn-publish-market" title="Publish reusable item to Marketplace" onclick='openListMarketModal(<?= $item->id ?>, <?= json_encode($item->name) ?>, <?= json_encode($item->category) ?>, <?= json_encode($item->unit) ?>, <?= (float) $item->quantity ?>, <?= json_encode($item->reusability ?? "reusable") ?>, <?= json_encode($item->description ?? "") ?>, <?= json_encode($item->getAllImages()) ?>, <?= json_encode($item->condition ?? "Used") ?>, <?= json_encode($item->listing_type ?? "buy") ?>, <?= json_encode($item->price !== null ? (float) $item->price : null) ?>, <?= json_encode($item->pickup_address ?? "") ?>)'>
@@ -1350,11 +1352,11 @@ $activeNav = 'inventory';
                                                     <?php endif; ?>
                                                 <?php else: ?>
                                                     <a href="<?= route('business.helper', ['item_id' => $item->id]) ?>" class="btn-ai-advisor" title="Open in EcoCycle Helper">
-                                                        EcoCycle Helper
+                                                        Helper
                                                     </a>
                                                 <?php endif; ?>
                                                 <a href="<?= route('business.inventory.edit', $item) ?>" class="btn-edit" title="Update item details">
-                                                    Update Details
+                                                    Edit
                                                 </a>
                                                 <form method="POST" action="<?= route('business.inventory.destroy', $item) ?>" style="display:inline;margin:0;" onsubmit="return confirm('Are you sure you want to delete this inventory item?');">
                                                     <?= csrf_field() ?>
@@ -1371,13 +1373,13 @@ $activeNav = 'inventory';
 
                     <div id="inventory-catalog-container" class="inventory-catalog-grid" style="display: <?= $viewMode === 'catalog' ? 'grid' : 'none' ?>;">
                         <?php foreach ($items as $item): ?>
-                            <div class="catalog-card">
+                            <div class="catalog-card-slot"><div class="catalog-card">
                                 <?php $catalogPhotos = $item->getAllImages(); $catalogSoldOut = $item->isPermanentlySoldOut(); ?>
                                 <div class="catalog-card-header" data-photos="<?= e(json_encode($catalogPhotos, JSON_INVALID_UTF8_SUBSTITUTE)) ?>" data-photo-index="0">
                                     <?php if ($catalogSoldOut): ?>
                                         <span class="listing-sold-out-ribbon">Sold Out</span>
                                     <?php endif; ?>
-                                    <a href="<?= route('business.inventory.edit', $item) ?>" class="catalog-photo-link" title="Open Edit Inventory Details">
+                                    <button type="button" class="catalog-photo-link" aria-expanded="false" aria-controls="catalog-actions-<?= (int) $item->id ?>" aria-label="Show actions for <?= e($item->name) ?>">
                                         <?php if ($catalogPhotos !== []): ?>
                                             <img src="<?= e($catalogPhotos[0]) ?>" alt="<?= e($item->name) ?>" class="catalog-card-img" loading="lazy">
                                         <?php else: ?>
@@ -1385,20 +1387,7 @@ $activeNav = 'inventory';
                                                 NO PHOTO
                                             </div>
                                         <?php endif; ?>
-                                        <div class="catalog-card-badges-top">
-                                            <?php if (($item->reusability ?? 'reusable') === 'reusable'): ?>
-                                                <span class="badge-reusable" style="font-size:11px;padding:3px 8px;">Reusable</span>
-                                            <?php else: ?>
-                                                <span class="badge-not-reusable" style="font-size:11px;padding:3px 8px;">Non-Reusable</span>
-                                            <?php endif; ?>
-
-                                            <?php if (! $catalogSoldOut && ($item->status === 'out_of_stock' || (float) $item->quantity <= 0)): ?>
-                                                <span class="status status-out-of-stock" style="font-size:11px;">Out of stock</span>
-                                            <?php elseif (! $catalogSoldOut): ?>
-                                                <span class="status status-in-stock" style="font-size:11px;">In stock</span>
-                                            <?php endif; ?>
-                                        </div>
-                                    </a>
+                                    </button>
                                     <?php if (count($catalogPhotos) > 1): ?>
                                         <button type="button" class="catalog-photo-arrow prev" aria-label="Previous photo" onclick="slideCatalogPhoto(this, -1)">&lsaquo;</button>
                                         <button type="button" class="catalog-photo-arrow next" aria-label="Next photo" onclick="slideCatalogPhoto(this, 1)">&rsaquo;</button>
@@ -1413,14 +1402,14 @@ $activeNav = 'inventory';
 
                                 <div class="catalog-card-body">
                                     <div class="catalog-card-title-row">
-                                        <a href="<?= route('business.inventory.edit', $item) ?>" style="text-decoration:none;">
-                                            <h4 class="catalog-card-title"><?= e($item->name) ?></h4>
-                                        </a>
+                                        <h4 class="catalog-card-title"><button type="button" class="catalog-title-button" aria-expanded="false" aria-controls="catalog-actions-<?= (int) $item->id ?>"><?= e($item->name) ?></button></h4>
                                     </div>
 
                                     <div class="catalog-meta-row">
-                                        <span class="catalog-cat-pill"><?= e($item->category) ?></span>
-                                        <span class="catalog-condition-pill"><?= e($item->condition ?? 'Used') ?></span>
+                                        <span><?= e($item->category) ?></span>
+                                        <span><?= e($item->condition ?? 'Used') ?></span>
+                                        <span><?= ($item->reusability ?? 'reusable') === 'reusable' ? 'Reusable' : 'Non-Reusable' ?></span>
+                                        <span><?= $catalogSoldOut ? 'Sold Out' : (($item->status === 'out_of_stock' || (float) $item->quantity <= 0) ? 'Out of stock' : 'In stock') ?></span>
                                     </div>
 
                                     <div class="catalog-stock-row">
@@ -1458,6 +1447,7 @@ $activeNav = 'inventory';
                                     </div>
                                 </div>
 
+                                <div class="catalog-actions-reveal" id="catalog-actions-<?= (int) $item->id ?>" inert>
                                 <div class="catalog-card-actions">
                                     <div style="display:inline-flex;gap:5px;align-items:center;">
                                         <?php if (($item->reusability ?? 'reusable') === 'reusable'): ?>
@@ -1465,7 +1455,7 @@ $activeNav = 'inventory';
                                                 <!-- Locked permanently Sold Out -->
                                             <?php elseif ($item->isPublishedToMarketplace()): ?>
                                                 <a href="<?= route('business.marketplace', ['q' => $item->name]) ?>" class="btn-market-live" title="View on Marketplace">
-                                                    On Market
+                                                    Market
                                                 </a>
                                             <?php else: ?>
                                                 <button type="button" class="btn-publish-market" title="Publish reusable item to Marketplace" onclick='openListMarketModal(<?= $item->id ?>, <?= json_encode($item->name) ?>, <?= json_encode($item->category) ?>, <?= json_encode($item->unit) ?>, <?= (float) $item->quantity ?>, <?= json_encode($item->reusability ?? "reusable") ?>, <?= json_encode($item->description ?? "") ?>, <?= json_encode($item->getAllImages()) ?>, <?= json_encode($item->condition ?? "Used") ?>, <?= json_encode($item->listing_type ?? "buy") ?>, <?= json_encode($item->price !== null ? (float) $item->price : null) ?>, <?= json_encode($item->pickup_address ?? "") ?>)'>
@@ -1479,7 +1469,7 @@ $activeNav = 'inventory';
                                         <?php endif; ?>
 
                                         <a href="<?= route('business.inventory.edit', $item) ?>" class="btn-edit" title="Update item details">
-                                            Update Details
+                                            Edit
                                         </a>
 
                                         <form method="POST" action="<?= route('business.inventory.destroy', $item) ?>" style="display:inline;margin:0;" onsubmit="return confirm('Are you sure you want to delete this inventory item?');">
@@ -1489,6 +1479,8 @@ $activeNav = 'inventory';
                                         </form>
                                     </div>
                                 </div>
+                                </div>
+                            </div>
                             </div>
                         <?php endforeach; ?>
                     </div>
@@ -2114,6 +2106,61 @@ $activeNav = 'inventory';
 </div>
 
 <script>
+var expandedInventoryCard = null;
+function sizeInventoryCardSlots() {
+    var grid = document.querySelector('.inventory-catalog-grid');
+    if (!grid || !grid.offsetWidth) return;
+    grid.style.setProperty('--inventory-card-height', '0px');
+    grid.style.setProperty('--inventory-title-height', '0px');
+    grid.style.setProperty('--inventory-meta-height', '0px');
+    var titleHeight = 0;
+    var metaHeight = 0;
+    grid.querySelectorAll('.catalog-card').forEach(function (card) {
+        titleHeight = Math.max(titleHeight, card.querySelector('.catalog-card-title-row').offsetHeight);
+        metaHeight = Math.max(metaHeight, card.querySelector('.catalog-meta-row').offsetHeight);
+    });
+    grid.style.setProperty('--inventory-title-height', titleHeight + 'px');
+    grid.style.setProperty('--inventory-meta-height', metaHeight + 'px');
+    var height = 0;
+    grid.querySelectorAll('.catalog-card').forEach(function (card) {
+        height = Math.max(height, card.querySelector('.catalog-card-header').offsetHeight + card.querySelector('.catalog-card-body').offsetHeight + 2);
+    });
+    if (height) grid.style.setProperty('--inventory-card-height', height + 'px');
+}
+window.addEventListener('load', sizeInventoryCardSlots);
+window.addEventListener('resize', sizeInventoryCardSlots);
+if (document.fonts) document.fonts.ready.then(sizeInventoryCardSlots);
+sizeInventoryCardSlots();
+function setExpandedInventoryCard(card) {
+    if (expandedInventoryCard) {
+        expandedInventoryCard.classList.remove('is-expanded');
+        expandedInventoryCard.querySelector('.catalog-actions-reveal').inert = true;
+        expandedInventoryCard.querySelectorAll('[aria-controls]').forEach(function (button) {
+            button.setAttribute('aria-expanded', 'false');
+        });
+    }
+    expandedInventoryCard = card;
+    if (card) {
+        card.classList.add('is-expanded');
+        card.querySelector('.catalog-actions-reveal').inert = false;
+        card.querySelectorAll('[aria-controls]').forEach(function (button) {
+            button.setAttribute('aria-expanded', 'true');
+        });
+    }
+}
+document.addEventListener('click', function (event) {
+    var card = event.target.closest('.inventory-catalog-grid .catalog-card');
+    if (!card) {
+        setExpandedInventoryCard(null);
+        return;
+    }
+    if (event.target.closest('.catalog-actions-reveal, .catalog-photo-arrow, a, form')) return;
+    setExpandedInventoryCard(expandedInventoryCard === card ? null : card);
+});
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && expandedInventoryCard) setExpandedInventoryCard(null);
+});
+
 function slideCatalogPhoto(button, direction) {
     var gallery = button.closest('.catalog-card-header');
     var photos = JSON.parse(gallery.dataset.photos);

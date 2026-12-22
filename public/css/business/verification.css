@@ -1320,3 +1320,190 @@ html[data-theme="dark"] body.pending-approval-page :is(.approval-notice-body h2,
     body.pending-approval-page .verification-content { width: min(100% - 28px, 560px); padding-block: 22px 40px; }
     body.pending-approval-page .submission-notice { padding: 14px; }
 }
+
+/* Pending approval presentation */
+body.pending-approval-page {
+    background: radial-gradient(circle at 12% 18%, #edf7ff 0, transparent 36%),
+        radial-gradient(circle at 90% 72%, #d5e9f9 0, transparent 42%), #e1effc;
+}
+body.pending-approval-page .verification-content { padding-block: 30px 48px; }
+body.pending-approval-page .approval-notice-card {
+    width: min(100%, 920px);
+    margin: 0 auto 26px;
+    padding: clamp(24px, 4vw, 42px);
+    display: flex;
+    align-items: center;
+    gap: clamp(24px, 4vw, 48px);
+    border: 0;
+    border-radius: 28px !important;
+    background: radial-gradient(circle at 12% 14%, #fff5dc, transparent 66%),
+        radial-gradient(circle at 92% 88%, #e5f0df, transparent 68%), #f7f8eb;
+    box-shadow: 0 22px 54px rgb(39 83 66 / 11%);
+}
+body.pending-approval-page .approval-notice-card.rejected { background: #fff7f4; }
+body.pending-approval-page .approval-notice-card.approved { background: linear-gradient(130deg, #e5f0df, #f8f6e7); }
+body.pending-approval-page .approval-illustration { position: relative; flex: 0 0 126px; height: 150px; display: grid; place-items: center; }
+body.pending-approval-page .approval-document {
+    position: relative; width: 98px; height: 122px; padding: 37px 15px 0;
+    border: 2px solid #91bda0; border-radius: 16px; background: #fffdf6;
+    box-shadow: 0 12px 24px rgb(35 90 65 / 12%); overflow: hidden;
+    animation: pending-document-float 5s ease-in-out infinite;
+}
+body.pending-approval-page .approval-document-line { display: block; height: 6px; margin-bottom: 12px; border-radius: 8px; background: #d7e9dc; }
+body.pending-approval-page .approval-document-line.short { width: 70%; }
+body.pending-approval-page .approval-scan { position: absolute; inset: 30px 0 auto; height: 2px; background: #91bda0; box-shadow: 0 0 12px #91bda0; animation: pending-document-scan 4s ease-in-out infinite; }
+body.pending-approval-page .approval-illustration .approval-notice-icon { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid #fff; border-radius: 50% !important; background: #fff0d8; box-shadow: 0 7px 16px rgb(54 82 60 / 12%); }
+body.pending-approval-page .approval-notice-body { flex: 1; }
+body.pending-approval-page .approval-notice-body h2 { font-size: clamp(26px, 3vw, 38px); }
+body.pending-approval-page .approval-notice-body p { line-height: 1.65; }
+body.pending-approval-page .approval-notice-meta { margin-top: 12px; color: #52685e; font-size: 14px; }
+body.pending-approval-page .review-grid { gap: 20px; }
+body.pending-approval-page .timeline li { border: 0; padding: 15px 16px; }
+body.pending-approval-page .timeline li.timeline-done { background: #edf7ee; }
+body.pending-approval-page .timeline li.timeline-current { background: #fff5dc; }
+body.pending-approval-page .timeline li.timeline-waiting { background: #f4f6f5; }
+body.pending-approval-page .timeline strong { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+body.pending-approval-page .timeline em { font-size: 11px; font-style: normal; font-weight: 700; color: #5f7b68; }
+body.pending-approval-page .timeline-current em { color: #9a712f; }
+body.pending-approval-page .timeline-waiting em { color: #73817b; }
+@keyframes pending-document-float { 50% { transform: translateY(-6px); } }
+@keyframes pending-document-scan { 50% { transform: translateY(57px); opacity: .55; } }
+@media (max-width: 640px) {
+    body.pending-approval-page .approval-notice-card { flex-direction: column; align-items: flex-start; gap: 14px; }
+    body.pending-approval-page .approval-illustration { align-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.pending-approval-page .approval-document,
+    body.pending-approval-page .approval-scan { animation: none; }
+}
+html[data-theme="dark"] body.pending-approval-page { background: #252d32; }
+html[data-theme="dark"] body.pending-approval-page .approval-notice-card,
+html[data-theme="dark"] body.pending-approval-page .approval-notice-card.approved { background: #303b40; }
+html[data-theme="dark"] body.pending-approval-page .approval-document { background: #39474a; }
+html[data-theme="dark"] body.pending-approval-page .approval-notice-meta { color: #b7c7c0; }
+html[data-theme="dark"] body.pending-approval-page .timeline li { background: #39474a; }
+body.pending-approval-page .review-grid { display: block; }
+body.pending-approval-page .progress-card { width: min(100%, 920px); margin: 0 auto; }
+body.pending-approval-page .application-documents { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e2ede0; }
+body.pending-approval-page .application-documents h3 { margin: 0 0 16px; color: #193d2c; font-size: 18px; }
+body.pending-approval-page .application-documents .document-row { display: flex; align-items: center; border-radius: 14px !important; background: #f7faf4; }
+body.pending-approval-page .document-links { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+body.pending-approval-page .document-links a { margin: 0; border-radius: 999px !important; padding: 8px 15px; font-size: 12px; font-weight: 700; text-decoration: none; }
+body.pending-approval-page .document-links .view-link { border: 1px solid #91bda0; background: #fff; color: #246b45; }
+body.pending-approval-page .document-links .download-link { border: 1px solid #246b45; background: #246b45; color: #fff; }
+body.pending-approval-page .document-links a:hover { transform: translateY(-1px); }
+html[data-theme="dark"] body.pending-approval-page .application-documents h3 { color: #dce9e0; }
+html[data-theme="dark"] body.pending-approval-page .application-documents .document-row { background: #39474a; color: #dce9e0; }
+html[data-theme="dark"] body.pending-approval-page .document-links .view-link { background: #39474a; color: #dce9e0; }
+@media (max-width: 640px) {
+    body.pending-approval-page .application-documents .document-row { flex-wrap: wrap; }
+    body.pending-approval-page .document-links { width: 100%; margin-left: 28px; }
+}
+body.pending-approval-page .pending-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 20px;
+}
+body.pending-approval-page .pending-overview > .application-details-card { grid-column: 1; grid-row: 1 / span 2; }
+body.pending-approval-page .pending-overview > .approval-notice-card {
+    grid-column: 2; grid-row: 1;
+    width: 100%; margin: 0; padding: 22px;
+    flex-direction: column; align-items: flex-start; gap: 8px;
+}
+body.pending-approval-page .pending-overview > .review-grid { grid-column: 2; grid-row: 2; }
+body.pending-approval-page .pending-overview > .review-card:not(.application-details-card) { grid-column: 1 / -1; }
+body.pending-approval-page .approval-illustration { flex-basis: auto; width: 92px; height: 95px; align-self: center; }
+body.pending-approval-page .approval-document { transform: scale(.68); transform-origin: center; animation: none; }
+body.pending-approval-page .approval-illustration .approval-notice-icon { width: 37px; height: 37px; right: 2px; bottom: 0; }
+body.pending-approval-page .pending-overview .approval-notice-body h2 { font-size: clamp(23px, 2vw, 29px); }
+body.pending-approval-page .pending-overview .approval-notice-body p { font-size: 13px; }
+body.pending-approval-page .pending-overview .progress-card { width: 100%; }
+body.pending-approval-page .pending-overview .timeline { gap: 13px; }
+body.pending-approval-page .pending-overview .timeline li { position: relative; padding: 13px; }
+body.pending-approval-page .pending-overview .timeline li:not(:last-child)::after {
+    content: '↓'; position: absolute; left: 50%; bottom: -17px; z-index: 1;
+    width: 24px; height: 20px; transform: translateX(-50%);
+    background: transparent; color: #5f8d70;
+    font-size: 19px; font-weight: 700; line-height: 17px; text-align: center;
+    box-shadow: none;
+}
+@media (max-width: 900px) {
+    body.pending-approval-page .pending-overview { display: flex; flex-direction: column; }
+    body.pending-approval-page .pending-overview > :is(.approval-notice-card, .review-grid, .application-details-card) { width: 100%; }
+    body.pending-approval-page .pending-overview > .approval-notice-card { flex-direction: row; align-items: center; }
+}
+@media (max-width: 640px) {
+    body.pending-approval-page .pending-overview > .approval-notice-card { flex-direction: column; align-items: flex-start; }
+}
+body.pending-approval-page .application-documents { padding: 28px 24px 28px; }
+body.pending-approval-page .application-documents h3 { margin-bottom: 24px; }
+body.pending-approval-page .application-documents .document-row {
+    width: min(100%, 620px);
+    margin-left: auto;
+    margin-right: auto;
+}
+body.pending-approval-page .application-documents .document-row + .document-row { margin-top: 16px; }
+@media (max-width: 640px) {
+    body.pending-approval-page .application-documents { padding-inline: 8px; }
+    body.pending-approval-page .application-documents .document-row { width: 100%; }
+}
+body.pending-approval-page .pending-overview > .approval-notice-card {
+    background-image: radial-gradient(circle, rgb(66 123 85 / 10%) 1px, transparent 1.6px),
+        radial-gradient(circle at 12% 14%, #fff5dc, transparent 66%),
+        radial-gradient(circle at 92% 88%, #e5f0df, transparent 68%);
+    background-size: 20px 20px, auto, auto;
+    background-color: #f7f8eb;
+}
+body.pending-approval-page .pending-overview .progress-card {
+    background-image: radial-gradient(circle, rgb(77 139 112 / 8%) 1px, transparent 1.6px);
+    background-size: 20px 20px;
+}
+body.pending-approval-page #modify-application {
+    padding: clamp(24px, 3vw, 36px);
+    background: linear-gradient(145deg, #fffdf7, #f1f8f6 76%, #eaf4fb);
+    border: 1px solid #d9e8db;
+    border-radius: 22px !important;
+}
+body.pending-approval-page #modify-application .section-card-header { align-items: center; margin-bottom: 6px; }
+body.pending-approval-page #modify-application .section-card-header h2 { font-size: clamp(20px, 2vw, 26px); }
+body.pending-approval-page #modify-application .section-card-header p { font-size: 13px; line-height: 1.5; }
+body.pending-approval-page #modify-application .section-card-header .outline-button {
+    flex: none; border: 1px solid #d9c58c; border-radius: 999px !important;
+    background: #fff5dc; color: #6d582d; font-weight: 700;
+}
+body.pending-approval-page #modify-application .section-card-header .outline-button:hover { background: #f8e9bd; }
+body.pending-approval-page #modify-application .field-grid { gap: 20px; }
+body.pending-approval-page #modify-application .form-field { gap: 8px; }
+body.pending-approval-page #modify-application :is(.form-field input, .form-field select) {
+    min-height: 48px; padding-inline: 14px; border: 1px solid #cadbd7;
+    border-radius: 11px; background: #f8fbfc; transition: border-color .2s, box-shadow .2s, background .2s;
+}
+body.pending-approval-page #modify-application :is(.form-field input, .form-field select):focus {
+    border-color: #91bda0; background: #fff; box-shadow: 0 0 0 3px rgb(145 189 160 / 20%);
+}
+body.pending-approval-page #modify-application .doc-upload-box {
+    padding: 20px; border: 1px dashed #a9c9b3; border-radius: 14px !important;
+    background: #f7faf4;
+}
+body.pending-approval-page #modify-application .doc-upload-box:focus-within { border-color: #246b45; box-shadow: 0 0 0 3px rgb(145 189 160 / 18%); }
+body.pending-approval-page #modify-application .form-footer { padding-top: 22px; }
+body.pending-approval-page #modify-application .footer-buttons .outline-button {
+    min-height: 42px; border: 1px solid #a9c9b3; border-radius: 999px !important;
+    background: #f0f7f1; color: #246b45; font-weight: 700;
+}
+body.pending-approval-page #modify-application .footer-buttons .outline-button:hover { background: #e1f0e4; }
+body.pending-approval-page #modify-application .footer-buttons .action-button-primary {
+    min-height: 42px; padding-inline: 28px; border-radius: 999px !important;
+    background: #246b45; color: #fff;
+}
+body.pending-approval-page #modify-application .footer-buttons .action-button-primary:hover { background: #195334; }
+html[data-theme="dark"] body.pending-approval-page .pending-overview > .approval-notice-card,
+html[data-theme="dark"] body.pending-approval-page .pending-overview .progress-card,
+html[data-theme="dark"] body.pending-approval-page #modify-application { background: #303b40; border-color: #53615d; }
+html[data-theme="dark"] body.pending-approval-page #modify-application :is(.form-field input, .form-field select, .doc-upload-box) { background: #39474a; color: #dce9e0; border-color: #53615d; }
+@media (max-width: 640px) {
+    body.pending-approval-page #modify-application .section-card-header,
+    body.pending-approval-page #modify-application .form-footer { flex-direction: column; align-items: stretch; }
+}

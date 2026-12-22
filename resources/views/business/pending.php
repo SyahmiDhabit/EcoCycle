@@ -129,7 +129,7 @@ $hasFormErrors = $errors->any();
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
     <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
 </head>
-<body class="verification-page">
+<body class="verification-page pending-approval-page">
 
     <!-- Standalone Pending Approval Header (No Dashboard Navbar / No Sidebar) -->
     <header class="pending-header" role="banner">

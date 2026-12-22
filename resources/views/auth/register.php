@@ -42,7 +42,7 @@ $industries = \App\Models\User::INDUSTRY_SECTORS;
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/auth/register.css">
 
-    <link rel="stylesheet" href="/css/auth/page-header.css">
+    <link rel="stylesheet" href="/css/auth/page-header.css?v=<?= filemtime(public_path('css/auth/page-header.css')) ?>">
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <link rel="stylesheet" href="/css/auth/eco-auth.css?v=<?= filemtime(public_path('css/auth/eco-auth.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
@@ -51,18 +51,6 @@ $industries = \App\Models\User::INDUSTRY_SECTORS;
 <body class="signup-page">
     <?php $backHref = "/"; include resource_path("views/components/auth-page-header.php"); ?>
     <main class="signup-layout">
-        <aside class="signup-guidance signup-checklist" aria-labelledby="signup-checklist-heading">
-            <a class="auth-intro-brand" href="/" aria-label="EcoCycle home"><span><img src="/images/figma/ecocycle-leaf.svg" alt=""></span>EcoCycle</a>
-            <p class="auth-intro-kicker">JOIN THE CIRCULAR ECONOMY</p>
-            <h1 id="signup-checklist-heading">Build a more resourceful business.</h1>
-            <p class="signup-intro-copy">Connect your business to better material management, less waste, and new reuse opportunities.</p>
-            <ol class="signup-checklist-steps">
-                <li><strong>Gather your business details</strong><span>Have your SSM registration number, contact details, and company logo or photo ready.</span></li>
-                <li><strong>Prepare your SSM documents</strong><span>Upload your registration certificate and current SSM business profile.</span></li>
-                <li><strong>Watch for an email</strong><span>We’ll email you after an administrator reviews your application.</span></li>
-            </ol>
-            <p class="signup-checklist-note">You can access the marketplace and transactions once your business is approved.</p>
-        </aside>
         <section class="signup-form-panel" aria-labelledby="signup-heading">
             <header class="form-heading"><h2 id="signup-heading">Register your business</h2><p>All fields marked <span class="required-marker">*</span> are required. Your documents are private.</p></header>
             <?php if (session('status')): ?><div class="success-notice" role="status" aria-live="polite"><?= e(session('status')) ?></div><?php endif; ?>

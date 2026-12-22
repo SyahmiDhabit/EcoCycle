@@ -80,7 +80,9 @@
     }
 }
 
-body.signup-page:has(> .auth-page-header),
+body.signup-page:has(> .auth-page-header) {
+    background: #e5f1fc;
+}
 .auth-page-header + .signin-shell {
     background: radial-gradient(ellipse at 82% 12%, #d5e8cd, transparent 46%), #e5efe1;
 }

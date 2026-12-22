@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="/css/main/mainpage.css?v=<?= filemtime(public_path('css/main/mainpage.css')) ?>">
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <link rel="stylesheet" href="/css/main/lawncare-inspired.css?v=<?= filemtime(public_path('css/main/lawncare-inspired.css')) ?>">
+    <link rel="stylesheet" href="/css/main/reference-landing.css?v=<?= filemtime(public_path('css/main/reference-landing.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
     <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
 </head>
@@ -20,7 +21,7 @@
 <header class="site-header" id="top">
     <a class="brand" href="/" aria-label="EcoCycle home"><span class="brand-mark"><img src="/images/figma/ecocycle-leaf.svg" alt=""></span><span>EcoCycle</span></a>
     <nav class="main-nav" id="landing-navigation" aria-label="Main navigation">
-        <a class="active" href="#home" aria-current="location">Home</a><a href="#about">About us</a><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#marketplace">Marketplace</a><a href="#contact">Contact us</a>
+        <a class="active" href="#home" aria-current="location">Home</a><a href="#about">About us</a><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#marketplace">Marketplace</a><a href="#contact">Contact us</a>
     </nav>
     <div class="header-actions">
         <?php if (\Illuminate\Support\Facades\Auth::guard('admin')->check()): ?>
@@ -43,27 +44,55 @@
 <main>
     <section class="hero wrap" id="home">
         <div class="hero-copy">
-            <h1>
-                <span>Manage smarter.</span>
-                <span>Waste less.</span>
-                <em>Create more value.</em>
-            </h1>
+            <p class="hero-kicker"><span class="hero-kicker-dot"></span> THE CIRCULAR WORKSPACE FOR MALAYSIAN SMES</p>
+            <h1><span>Less waste.</span><span>More possibility.</span><em>One smarter way to work.</em></h1>
             <div class="hero-summary">
-                <p class="hero-description">EcoCycle helps SMEs manage inventory, monitor waste, and connect with other businesses to turn surplus materials into valuable resources.</p>
-                <div class="hero-actions"><a class="button button-dark button-large" href="/register">Get started</a><a class="button button-outline button-large" href="#features">Explore our features</a></div>
+                <p class="hero-description">Bring inventory, reusable materials and responsible waste management together in one place. Make every resource count with EcoCycle.</p>
+                <div class="hero-actions"><a class="button button-dark button-large" href="/register">Get started</a><a class="button button-outline button-large" href="#marketplace">Explore marketplace</a></div>
             </div>
         </div>
-        <nav class="hero-quick-links" aria-label="Explore EcoCycle features">
-            <a href="#feature-inventory">Inventory Management <span aria-hidden="true">↗</span></a>
-            <a href="#feature-waste">Waste Management <span aria-hidden="true">↗</span></a>
-            <a href="#feature-marketplace">Waste-to-Value Marketplace <span aria-hidden="true">↗</span></a>
-        </nav>
+        <?php
+            $verifiedReviews = \Illuminate\Support\Facades\Schema::connection(config('database.default'))->hasTable('marketplace_review')
+                ? \App\Models\MarketplaceReview::query()->fromItemBuyers()->with('reviewer')
+                    ->whereNotNull('comment')->where('comment', '!=', '')
+                    ->latest()->get()
+                : collect();
+        ?>
+        <div class="hero-showcase testimonial-showcase" aria-label="Customer feedback">
+            <div class="testimonial-heading"><span>VOICES FROM ECOCYCLE</span><h2>What businesses are saying.</h2><p>Verified feedback from businesses using the EcoCycle marketplace.</p></div>
+            <?php if ($verifiedReviews->isEmpty()): ?>
+                <div class="testimonial-empty"><h3>No customer feedback yet</h3><p>Verified buyer reviews will appear here after completed orders.</p></div>
+            <?php else: ?>
+                <div class="testimonial-carousel" data-testimonial-carousel role="region" aria-roledescription="carousel" aria-label="Verified buyer reviews" tabindex="0">
+                    <svg class="testimonial-hanging-line" viewBox="0 0 1000 145" preserveAspectRatio="none" aria-hidden="true"><path d="M -40 20 Q 500 175 1040 20" /></svg>
+                    <?php foreach ($verifiedReviews as $review): ?>
+                        <?php $reviewerName = $review->reviewer?->business_name ?: ($review->reviewer?->name ?: 'Verified buyer'); $reviewerImage = $review->reviewer?->profile_image_url; ?>
+                        <article class="testimonial-card">
+                            <span class="testimonial-clip" aria-hidden="true"></span>
+                            <div class="testimonial-stars" role="img" aria-label="<?= (int) $review->rating ?> out of 5 stars"><?php for ($star = 1; $star <= 5; $star++): ?><span aria-hidden="true"><?= $star <= (int) $review->rating ? '★' : '☆' ?></span><?php endfor; ?></div>
+                            <blockquote><?= e($review->comment) ?></blockquote>
+                            <div class="testimonial-person"><span class="testimonial-avatar"><?php if ($reviewerImage): ?><img src="<?= e($reviewerImage) ?>" alt="" loading="lazy"><?php else: ?><?= e(mb_strtoupper(mb_substr($reviewerName, 0, 1))) ?><?php endif; ?></span><span><strong><?= e($reviewerName) ?></strong><small><?= e(\App\Services\MalaysiaTimeFormatter::date($review->created_at)) ?></small></span></div>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+        <div class="hero-scroll-cue"><span>SCROLL TO EXPLORE</span><span aria-hidden="true">↓</span></div>
+    </section>
+
+    <section class="landing-proof" aria-label="EcoCycle platform benefits">
+        <div class="landing-container landing-proof-grid">
+            <div><span class="proof-number">01</span><span class="proof-label">Connected platform</span><p>Inventory, marketplace and waste in one workspace.</p></div>
+            <div><span class="proof-number">03</span><span class="proof-label">Material pathways</span><p>Reuse, sell or manage non-reusable materials.</p></div>
+            <div><span class="proof-number">100<span class="proof-percent">%</span></span><span class="proof-label">Purposeful</span><p>Clearer decisions for a more circular business.</p></div>
+        </div>
     </section>
 
     <section class="company-map-section" aria-labelledby="company-map-title">
         <div class="landing-container">
             <h2 id="company-map-title">Explore EcoCycle across Malaysia</h2>
             <div class="hero-map" data-company-map>
+                <div class="map-region-labels" aria-hidden="true"><span>PENINSULAR MALAYSIA</span><span>EAST MALAYSIA</span></div>
                 <div class="hero-map-canvas" id="malaysia-company-map" role="region" aria-label="Clickable map of Malaysian states"><p class="map-status" data-map-status>Loading map…</p></div>
                 <div class="map-detail" data-map-detail aria-live="polite" hidden>
                     <button class="map-detail-close" type="button" data-map-close aria-label="Close company list">×</button>
@@ -106,7 +135,7 @@
 
     <section class="landing-section features-section" id="features" data-node-id="32:3039">
         <div class="landing-container">
-            <div class="section-title feature-heading"><p class="eyebrow"><img src="/images/figma/features-sprout.svg" alt=""> Designed for your day-to-day</p><h2>Everything Your Business Needs in One Platform</h2></div>
+            <div class="section-title feature-heading"><p class="eyebrow"><img src="/images/figma/features-sprout.svg" alt=""> BUILT FOR A MORE CIRCULAR BUSINESS</p><h2>Everything your materials need, in one place.</h2><p class="section-subtitle">Practical tools for Malaysian SMEs, from first inventory entry to responsible recovery.</p></div>
             <div class="feature-carousel" data-feature-carousel role="region" aria-roledescription="carousel" aria-label="EcoCycle features">
                 <div class="feature-carousel-viewport" data-feature-viewport tabindex="0" aria-label="Feature cards">
                     <div class="feature-grid" data-feature-track>
@@ -115,6 +144,9 @@
                         <article class="landing-card feature-card feature-card--marketplace" id="feature-marketplace"><span class="feature-card-number" aria-hidden="true">03</span><span class="icon-tile"><img src="/images/figma/feature-store.svg" alt=""></span><div><h3>Waste-to-Value Marketplace</h3><p>Connect with other businesses to sell, buy, request, or borrow surplus and reusable materials.</p></div></article>
                         <article class="landing-card feature-card feature-card--reports"><span class="feature-card-number" aria-hidden="true">04</span><span class="icon-tile"><img src="/images/figma/feature-chart.svg" alt=""></span><div><h3>Dashboard and Reports</h3><p>View stock information, waste trends, and marketplace activities to support better business decisions.</p></div></article>
                         <article class="landing-card feature-card feature-card--business"><span class="feature-card-number" aria-hidden="true">05</span><span class="icon-tile"><img src="/images/figma/feature-business.svg" alt=""></span><div><h3>Business Management</h3><p>Register your business, manage your business profile, and access platform services after administrator approval.</p></div></article>
+                        <article class="landing-card feature-card feature-card--helper"><span class="feature-card-number" aria-hidden="true">06</span><span class="icon-tile"><img src="/images/figma/features-sprout.svg" alt=""></span><div><h3>EcoCycle Helper</h3><p>Get material handling guidance and discover suitable recycling and recovery options.</p></div></article>
+                        <article class="landing-card feature-card feature-card--locator"><span class="feature-card-number" aria-hidden="true">07</span><span class="icon-tile"><img src="/images/figma/market-pin.svg" alt=""></span><div><h3>GPS Facility Locator</h3><p>Find recycling facilities near your business and plan the next step for non-reusable materials.</p></div></article>
+                        <article class="landing-card feature-card feature-card--plans"><span class="feature-card-number" aria-hidden="true">08</span><span class="icon-tile"><img src="/images/figma/feature-chart.svg" alt=""></span><div><h3>Business Subscription Plans</h3><p>Choose a marketplace posting allowance that suits the way your business grows.</p></div></article>
                     </div>
                 </div>
             </div>
@@ -123,12 +155,29 @@
 
     <section class="landing-section how-landing-section" id="how-it-works" data-node-id="32:3083">
         <div class="landing-container">
-            <div class="section-title"><p class="eyebrow"><img src="/images/figma/how-sprout.svg" alt=""> A clear path forward</p><h2>How EcoCycle Works</h2></div>
-            <div class="process-grid">
-                <article class="process-step"><span class="step-number">01</span><h3>Register Your Business</h3><p>Create an account and upload the required business verification documents.</p></article>
-                <article class="process-step"><span class="step-number">02</span><h3>Get Verified</h3><p>Wait for the administrator to review and approve your business registration.</p></article>
-                <article class="process-step"><span class="step-number">03</span><h3>Manage and Exchange Materials</h3><p>Manage your stock, record waste, and list or discover surplus materials through the marketplace.</p></article>
-                <article class="process-step"><span class="step-number">04</span><h3>Track Your Progress</h3><p>Monitor transactions, review stock and waste reports, and identify opportunities to use resources more efficiently.</p></article>
+            <div class="section-title"><p class="eyebrow"><img src="/images/figma/how-sprout.svg" alt=""> A CLEAR PATH FOR EVERY MATERIAL</p><h2>From materials to meaningful outcomes.</h2></div>
+            <div class="process-timeline" data-process-timeline>
+                <svg class="process-journey-lines" aria-hidden="true"><path data-journey-base="main"/><path data-journey-progress="main"/><path data-journey-base="reusable"/><path data-journey-progress="reusable"/><path data-journey-base="waste"/><path data-journey-progress="waste"/><circle data-journey-dot="main" r="6"/><circle data-journey-dot="reusable" r="6"/><circle data-journey-dot="waste" r="6"/></svg>
+                <div class="process-journey-main">
+                    <article class="process-journey-step" data-journey-step="main"><span class="step-number">01</span><div><h3>Record Your Materials</h3><p>Businesses upload material photos, enter descriptions and specify quantities.</p></div></article>
+                    <article class="process-journey-step" data-journey-step="main"><span class="step-number">02</span><div><h3>Material Classification</h3><p>EcoCycle Helper analyses the uploaded material information and suggests whether it is reusable or non-reusable.</p></div></article>
+                </div>
+                <div class="process-journey-branches">
+                    <section class="process-journey-branch process-journey-branch--reusable" aria-label="Reusable Material"><h3 class="process-journey-badge">Reusable Material</h3>
+                        <article class="process-journey-step" data-journey-step="reusable"><span class="step-number">03</span><div><h4>Complete Listing Details</h4><p>Enter price, quantity, material condition and location.</p></div></article>
+                        <article class="process-journey-step" data-journey-step="reusable"><span class="step-number">04</span><div><h4>Publish to Marketplace</h4><p>Make reusable materials available to other registered businesses.</p></div></article>
+                        <article class="process-journey-step" data-journey-step="reusable"><span class="step-number">05</span><div><h4>Purchase or Free Claim</h4><p>Buyers select materials and submit their orders.</p></div></article>
+                        <article class="process-journey-step" data-journey-step="reusable"><span class="step-number">06</span><div><h4>Payment and Order Confirmation</h4><p>Complete the transaction and receive confirmation.</p></div></article>
+                        <article class="process-journey-step" data-journey-step="reusable"><span class="step-number">07</span><div><h4>Collection or Delivery</h4><p>Seller prepares the material and updates the order status.</p></div></article>
+                        <article class="process-journey-step" data-journey-step="reusable"><span class="step-number">08</span><div><h4>Buyer Feedback</h4><p>Buyers submit ratings and verified reviews after completing their orders.</p></div></article>
+                    </section>
+                    <section class="process-journey-branch process-journey-branch--waste" aria-label="Non-Reusable Material"><h3 class="process-journey-badge">Non-Reusable Material</h3>
+                        <article class="process-journey-step" data-journey-step="waste"><span class="step-number">03</span><div><h4>EcoCycle Helper</h4><p>Receive recommendations for handling, recycling and repurposing materials.</p></div></article>
+                        <article class="process-journey-step" data-journey-step="waste"><span class="step-number">04</span><div><h4>Recycling Facility Locator</h4><p>Find suitable nearby facilities using GPS and location information.</p></div></article>
+                        <article class="process-journey-step" data-journey-step="waste"><span class="step-number">05</span><div><h4>Select Planned Facility</h4><p>Choose a suitable facility for the material.</p></div></article>
+                        <article class="process-journey-step" data-journey-step="waste"><span class="step-number">06</span><div><h4>Waste Monitoring</h4><p>Save the waste record and monitor its status.</p></div></article>
+                    </section>
+                </div>
             </div>
         </div>
     </section>
@@ -139,7 +188,7 @@
             <?php if ($marketplacePreview->isEmpty()): ?>
                 <p class="section-subtitle">No marketplace items are available right now.</p>
             <?php else: ?>
-                <div class="market-grid">
+                <div class="market-grid" data-market-scroll role="region" aria-label="Marketplace products" tabindex="0">
                     <?php foreach ($marketplacePreview as $listing): ?>
                         <?php
                         $quantity = rtrim(rtrim(number_format((float) $listing->quantity, 2, '.', ''), '0'), '.');
@@ -148,7 +197,7 @@
                         <article class="material-card">
                             <?php $photos = $listing->getAllImages(); ?>
                             <?php if ($photos): ?>
-                                <div class="market-card-gallery"<?= count($photos) > 1 ? ' data-market-carousel role="group" tabindex="0" aria-label="Listing photos. Swipe or use arrow keys to browse. Press Space to toggle automatic slides."' : '' ?>>
+                                <div class="market-card-gallery" data-lightbox-gallery data-product-name="<?= e($listing->title ?: $listing->name) ?>" tabindex="0" role="button" aria-label="View larger product photo"<?= count($photos) > 1 ? ' data-market-carousel' : '' ?>>
                                     <?php foreach ($photos as $index => $photo): ?>
                                         <img class="material-photo" src="<?= e($photo) ?>" alt="" loading="lazy" draggable="false"<?= $index > 0 ? ' hidden' : '' ?>>
                                     <?php endforeach; ?>
@@ -173,7 +222,9 @@
                         </article>
                     <?php endforeach; ?>
                 </div>
+                <dialog class="market-lightbox" data-market-lightbox aria-label="Product photo preview"><button type="button" class="market-lightbox-close" data-lightbox-close aria-label="Close image preview">×</button><img src="" alt=""></dialog>
             <?php endif; ?>
+            <div class="market-access"><p>Find useful materials from verified Malaysian businesses.</p><a class="button button-dark" href="<?= e(route('business.marketplace')) ?>">Explore marketplace</a></div>
         </div>
     </section>
 
@@ -199,7 +250,11 @@
         <div class="cta-content"><img class="cta-sprout" src="/images/figma/cta-sprout.svg" alt=""><h2>Ready to Make Your Business More Resource-Efficient?</h2><p>Join EcoCycle to manage your resources, reduce unnecessary waste, and explore new opportunities for material reuse.</p><div class="cta-actions"><a class="button cta-primary" href="/register">Register Your Business</a><a class="button cta-secondary" href="/login">Login to EcoCycle</a></div></div>
     </section>
 </main>
-<footer class="site-footer"><a class="brand" href="/"><span class="brand-mark"><img src="/images/figma/ecocycle-leaf.svg" alt=""></span><span>EcoCycle</span></a><div>© 2026 EcoCycle Malaysia</div></footer>
+<footer class="site-footer">
+    <div><a class="brand" href="/"><span class="brand-mark"><img src="/images/figma/ecocycle-leaf.svg" alt=""></span><span>EcoCycle</span></a><p class="footer-contact">A circular workspace for Malaysian SMEs.<br>© 2026 EcoCycle Malaysia</p></div>
+    <nav class="footer-navigation" aria-label="Footer navigation"><a href="#home">Home</a><a href="#about">About us</a><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#marketplace">Marketplace</a><a href="#contact">Contact us</a></nav>
+    <div class="footer-contact">Connect with EcoCycle<br><a href="/register">Register your business</a><br><a href="/login">Log in</a></div>
+</footer>
 <script src="/js/main-nav.js" defer></script>
 <script src="/js/hero-carousel.js?v=<?= filemtime(public_path('js/hero-carousel.js')) ?>" defer></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>

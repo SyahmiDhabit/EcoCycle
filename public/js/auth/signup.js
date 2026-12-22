@@ -301,7 +301,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (!summary.hidden) {
-        window.requestAnimationFrame(() => summary.focus({ preventScroll: true }));
+        window.requestAnimationFrame(() => {
+            const firstInvalid = form.querySelector('[aria-invalid="true"]');
+            firstInvalid?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstInvalid?.focus({ preventScroll: true });
+        });
     }
 
     form.addEventListener('submit', (event) => {
@@ -312,9 +316,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (invalidControls.length) {
             event.preventDefault();
-            summary.focus();
-            summary.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            invalidControls[0].reportValidity();
+            invalidControls[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            invalidControls[0].focus({ preventScroll: true });
             return;
         }
 

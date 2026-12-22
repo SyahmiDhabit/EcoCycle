@@ -1226,14 +1226,6 @@ $hasSelected = $selectedItem !== null && is_array($initialAnalysis);
                             </div>
                         </div>
 
-                        <!-- Address and map controls -->
-                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                            <div class="map-mode-group" role="group" aria-label="Map view">
-                                <button type="button" id="btn-map-roadmap" class="map-mode-btn active" onclick="switchMapType('roadmap')">Map</button>
-                                <button type="button" id="btn-map-satellite" class="map-mode-btn" onclick="switchMapType('satellite')">Satellite</button>
-                            </div>
-                        </div>
-
                         <p class="locator-notice">Facility suggestions use your registered business area. The nearest material matches appear first.</p>
 
                         <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#526658;flex-wrap:wrap;gap:6px;">
@@ -1242,7 +1234,7 @@ $hasSelected = $selectedItem !== null && is_array($initialAnalysis);
                         </div>
                     </div>
 
-                    <!-- Interactive Google Maps Container -->
+                    <!-- Interactive facility map -->
                     <div id="ecocycle-gps-map" aria-label="Interactive map of recycling facilities"></div>
 
                     <!-- Suitable Places List (Filtered by material & prioritised by suitability) -->
@@ -1317,8 +1309,6 @@ var currentCentres = <?= json_encode($nearbyCentres) ?>;
 
 
 var lMap = null;
-var lRoadLayer = null;
-var lSatLayer = null;
 var lMarkers = [];
 var lUserMarker = null;
 
@@ -1353,34 +1343,12 @@ function initInteractiveMap() {
     if (typeof window.L !== 'undefined') {
         lMap = L.map(mapEl).setView([currentLat, currentLng], 12);
 
-        lRoadLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
-            attribution: 'Map data &copy; Google Maps'
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
         }).addTo(lMap);
 
-        lSatLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
-            maxZoom: 20,
-            attribution: 'Imagery &copy; Google Maps'
-        });
-
         updateMapMarkers(currentCentres);
-    }
-}
-
-function switchMapType(mode) {
-    var btnMap = document.getElementById('btn-map-roadmap');
-    var btnSat = document.getElementById('btn-map-satellite');
-    if (btnMap) btnMap.classList.toggle('active', mode === 'roadmap');
-    if (btnSat) btnSat.classList.toggle('active', mode === 'satellite');
-
-    if (lMap) {
-        if (mode === 'satellite') {
-            if (lMap.hasLayer(lRoadLayer)) lMap.removeLayer(lRoadLayer);
-            if (!lMap.hasLayer(lSatLayer)) lSatLayer.addTo(lMap);
-        } else {
-            if (lMap.hasLayer(lSatLayer)) lMap.removeLayer(lSatLayer);
-            if (!lMap.hasLayer(lRoadLayer)) lRoadLayer.addTo(lMap);
-        }
     }
 }
 

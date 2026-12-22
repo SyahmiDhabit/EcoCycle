@@ -566,7 +566,10 @@
 .admin-review-entry header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .admin-review-entry header .admin-muted { margin-bottom: 6px; }
 .admin-review-feedback { white-space: pre-wrap; overflow-wrap: anywhere; }
-.admin-settings-forms { max-width: 620px; margin-bottom: 22px; }
+.admin-settings-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.admin-settings-layout .application-list { min-width: 0; margin: 0; }
+.admin-settings-forms { min-width: 0; }
+@media (max-width: 800px) { .admin-settings-layout { grid-template-columns: 1fr; } }
 .admin-settings-forms h2 { margin: 0; font-size: 18px; color: var(--green); }
 .admin-settings-forms form { display: grid; gap: 6px; margin-top: 14px; }
 .admin-settings-forms label { margin-top: 8px; font-weight: 700; }

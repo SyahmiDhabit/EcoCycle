@@ -74,7 +74,7 @@ $inMalaysia = static fn ($date): string => \App\Services\MalaysiaTimeFormatter::
                         <?php elseif (($plan->code === 'plus' && $subscription->plan_code === 'premium')): ?>
                             <span class="subscription-plan-label">Available after Premium expires</span>
                         <?php else: ?>
-                            <form action="<?= e(route('business.subscription.checkout', $plan)) ?>" method="post">
+                            <form action="<?= e(route('business.subscription.checkout', $plan)) ?>" method="post" class="subscription-checkout-form" data-plan-name="<?= e($plan->name) ?>" data-plan-price="<?= e(number_format((float) $plan->monthly_price, 2)) ?>" data-plan-action="<?= $plan->code === $subscription->plan_code ? 'renew' : 'choose' ?>">
                                 <?= csrf_field() ?>
                                 <button class="subscription-button" type="submit"><?= $plan->code === $subscription->plan_code ? 'Renew for one month' : 'Choose '.e($plan->name) ?></button>
                             </form>
@@ -109,5 +109,16 @@ $inMalaysia = static fn ($date): string => \App\Services\MalaysiaTimeFormatter::
         </section>
     </main>
 </div>
+<script>
+document.querySelectorAll('.subscription-checkout-form').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+        const action = form.dataset.planAction === 'renew' ? 'renew' : 'choose';
+        const message = `Please confirm that you want to ${action} the ${form.dataset.planName} plan for RM ${form.dataset.planPrice} for one month. Continue to Stripe Checkout?`;
+        if (!window.confirm(message)) {
+            event.preventDefault();
+        }
+    });
+});
+</script>
 </body>
 </html>

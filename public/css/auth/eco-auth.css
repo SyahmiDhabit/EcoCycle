@@ -1711,3 +1711,591 @@ body.signin-page.signin-login {
     color:#193d2c;
     stroke:#193d2c;
 }
+
+body.signin-login {
+    background: radial-gradient(ellipse at 12% 20%, #fff4d6, transparent 48%),
+        radial-gradient(ellipse at 90% 80%, #e5efdf, transparent 55%), #e5f1fc;
+}
+.signin-login .signin-shell {
+    background: #faf9f4;
+    border-color: #d5e3d6;
+    box-shadow: 0 18px 48px rgb(36 69 54 / 14%);
+}
+.signin-login .auth-intro-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: radial-gradient(ellipse at 20% 15%, #e5f1fc, transparent 58%),
+        radial-gradient(ellipse at 85% 85%, #fff4d6, transparent 55%), #e5efdf;
+    color: #244536;
+    border-radius: 0 38% 38% 0 / 0 35% 35% 0;
+}
+.signin-login .auth-intro-panel :is(h2, .auth-intro-brand, .auth-intro-kicker, .auth-intro-copy) { color: #244536; }
+.login-cycle-art { display: block; width: min(100%, 400px); margin: 0 auto 20px; color: #538966; overflow: visible; }
+.login-cycle-float { animation: login-cycle-bob 5s ease-in-out infinite; }
+.login-cycle-float--second { animation-delay: -2s; }
+.login-cycle-float--third { animation-delay: -3s; }
+.login-cycle-orbit { animation: login-cycle-dash 18s linear infinite; }
+@keyframes login-cycle-bob { 50% { transform: translateY(-5px); } }
+@keyframes login-cycle-dash { to { stroke-dashoffset: -100; } }
+.signin-login .signin-content { background: #faf9f4; color: #244536; }
+.signin-login .signin-content :is(.signin-welcome h1, .signin-field label, .signin-options, .signin-register-link, .signin-eyebrow, .signin-welcome > p:last-child) { color: #244536; }
+.signin-login .signin-field input { background: #fff; color: #244536; border: 1px solid #c8d9cc; border-radius: 12px; }
+.signin-login .signin-field input:focus { border-color: #246b45; box-shadow: 0 0 0 3px rgb(36 107 69 / 15%); }
+.signin-login .signin-submit { background: #246b45; color: #fff; border-radius: 12px; }
+.signin-login .signin-submit:hover { background: #195334; }
+.signin-login .signin-content a { color: #246b45; }
+.signin-login .signin-content { animation: login-appear .5s ease both; }
+@keyframes login-appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+html[data-theme="dark"] body.signin-login,
+html[data-theme="dark"] .signin-login :is(.signin-shell, .signin-content, .auth-intro-panel) { background: #303b40; color: #dce9e0; }
+html[data-theme="dark"] .signin-login :is(.auth-intro-panel, .signin-content) :is(h1, h2, p, label, a, .auth-intro-brand) { color: #dce9e0; }
+html[data-theme="dark"] .signin-login .signin-field input { background: #39474a; color: #dce9e0; border-color: #53615d; }
+@media (prefers-reduced-motion: reduce) {
+    .signin-login .signin-content, .login-cycle-float, .login-cycle-orbit { animation: none; }
+}
+
+.login-cycle-art { width: min(100%, 460px); }
+.login-orbit-icon {
+    offset-path: path("M 58 120 A 142 91 0 1 1 342 120 A 142 91 0 1 1 58 120");
+    offset-anchor: 0px 0px;
+    offset-rotate: 0deg;
+    animation: login-orbit-travel 24s linear infinite;
+    filter: drop-shadow(0 3px 3px rgb(36 69 54 / 15%));
+}
+.login-orbit-icon--second { animation-delay: -8s; }
+.login-orbit-icon--third { animation-delay: -16s; }
+.login-cycle-core { transform-box: fill-box; transform-origin: center; animation: login-core-breathe 5s ease-in-out infinite; }
+@keyframes login-orbit-travel { to { offset-distance: 100%; } }
+@keyframes login-core-breathe { 50% { transform: scale(1.05); } }
+@media (prefers-reduced-motion: reduce) {
+    .login-orbit-icon, .login-cycle-core { animation: none; }
+    .login-orbit-icon--second { offset-distance: 33.33%; }
+    .login-orbit-icon--third { offset-distance: 66.67%; }
+}
+
+.signin-login .auth-intro-panel {
+    isolation: isolate;
+    border-radius: 0;
+    overflow: hidden;
+    background: linear-gradient(145deg, #e5f1fc, #fff4d6 45%, #e5efdf);
+}
+.login-organic-art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.login-organic-art path {
+    transform-origin: center;
+    animation: login-wave-drift 12s ease-in-out infinite alternate;
+}
+.login-organic-art path:nth-of-type(2) { animation-delay: -4s; }
+.signin-login .auth-intro-panel :is(.auth-intro-brand, .auth-intro-kicker, h2, .auth-intro-copy) {
+    position: relative;
+    color: #fff;
+}
+.signin-login .auth-intro-panel h2 {
+    max-width: 440px;
+    font: 700 clamp(36px, 4.5vw, 68px)/1.08 'DM Sans', sans-serif;
+    letter-spacing: -.055em;
+}
+.signin-login .auth-intro-panel .auth-intro-kicker { color: #d8eab3; }
+.signin-login .login-cycle-art {
+    position: absolute;
+    top: 3%;
+    right: 4%;
+    width: 34%;
+    opacity: .85;
+}
+@keyframes login-wave-drift {
+    from { transform: translateY(0); }
+    to { transform: translateY(-7px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .login-organic-art path { animation: none; }
+}
+
+.signin-login .signin-shell {
+    width: min(1040px, calc(100% - 48px));
+    min-height: 560px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-block: clamp(32px, 6vh, 70px);
+}
+.signin-login .auth-intro-panel { justify-content: center; padding: clamp(32px, 5vw, 62px); }
+.signin-login .login-panel-welcome {
+    display: block;
+    z-index: 2;
+    margin: 0;
+    color: #fff;
+    font: 800 clamp(48px, 5vw, 72px)/1.02 'DM Sans', sans-serif;
+    letter-spacing: -.06em;
+    text-shadow: 0 3px 14px rgb(13 53 34 / 12%);
+}
+.signin-login .auth-intro-panel :is(.auth-intro-kicker, .auth-intro-copy, h2:not(.login-panel-welcome), .login-cycle-art) { display: none; }
+.signin-login .auth-intro-brand { position: absolute; top: 34px; left: clamp(32px, 5vw, 62px); }
+.signin-login .signin-content { justify-content: center; }
+@media (max-width: 760px) {
+    .signin-login .signin-shell { width: min(560px, calc(100% - 32px)); grid-template-columns: 1fr; min-height: 0; }
+    .signin-login .auth-intro-panel { min-height: 210px; padding: 75px 28px 26px; }
+    .signin-login .auth-intro-brand { top: 20px; left: 28px; }
+    .signin-login .login-panel-welcome { font-size: 44px; }
+}
+
+.signin-login .auth-intro-panel {
+    background: radial-gradient(ellipse at 95% 8%, #fff59e, transparent 58%),
+        radial-gradient(ellipse at 5% 70%, #d7ed8d, transparent 55%),
+        linear-gradient(150deg, #e8efa0, #a4e1c3 55%, #83c9ef);
+}
+.signin-login .auth-intro-panel :is(.login-panel-welcome, .auth-intro-brand) { display: none; }
+@media (max-width: 760px) {
+    .signin-login .auth-intro-panel { min-height: 140px; padding: 0; }
+}
+html[data-theme="dark"] .signin-login .auth-intro-panel {
+    background: linear-gradient(150deg, #39474a, #426951);
+}
+html[data-theme="dark"] .signin-login .login-organic-art { opacity: .38; }
+
+.signin-login .auth-intro-panel {
+    background: #d5eaa3 url('/images/figma/login-pastel-waves.svg') center / cover no-repeat;
+}
+.signin-login .login-organic-art { display: none; }
+html[data-theme="dark"] .signin-login .auth-intro-panel {
+    background: linear-gradient(rgb(30 45 39 / 64%), rgb(30 45 39 / 64%)),
+        url('/images/figma/login-pastel-waves.svg') center / cover no-repeat;
+}
+
+/* Login presentation */
+.signin-login .signin-shell {
+    width: min(1100px, calc(100% - 48px));
+    min-height: min(600px, calc(100svh - 140px));
+    margin: clamp(24px, 5vh, 60px) auto;
+    padding: 0;
+    gap: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 24px 65px rgb(36 69 54 / 14%);
+}
+.signin-login .signin-content {
+    max-width: none;
+    padding: clamp(32px, 5vw, 64px);
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+.signin-login .signin-welcome h1 {
+    font-family: 'Manrope', 'DM Sans', sans-serif;
+    font-weight: 700;
+    letter-spacing: -.055em;
+}
+.signin-login .auth-intro-panel {
+    position: relative;
+    isolation: isolate;
+    justify-content: center;
+    padding: clamp(32px, 5vw, 62px);
+}
+.signin-login .auth-intro-panel::before {
+    display: block !important;
+    content: "" !important;
+    position: absolute;
+    inset: -5%;
+    width: auto;
+    aspect-ratio: auto;
+    border: 0;
+    border-radius: 0;
+    background: url('/images/figma/login-pastel-waves.svg') center / cover no-repeat;
+    transform: translate(var(--parallax-x, 0px), var(--parallax-y, 0px)) scale(1.02);
+    animation: login-gradient-drift 14s ease-in-out infinite alternate;
+    transition: transform .5s ease-out;
+    z-index: -1;
+    pointer-events: none;
+}
+.signin-login .login-intro-message {
+    position: relative;
+    z-index: 1;
+    max-width: 440px;
+    color: #173d2a;
+    animation: login-message-enter .7s ease both;
+}
+.signin-login .login-intro-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 22px;
+    color: inherit;
+    font: 700 22px/1.2 'Manrope', 'DM Sans', sans-serif;
+    letter-spacing: -.04em;
+    text-decoration: none;
+}
+.signin-login .login-intro-brand img {
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+    border-radius: 50%;
+    background: #eff6d4;
+}
+.signin-login .auth-intro-panel .login-intro-message h2 {
+    display: block;
+    margin: 0;
+    color: inherit;
+    font: 700 clamp(38px, 4.4vw, 64px)/1.06 'Manrope', 'DM Sans', sans-serif;
+    letter-spacing: -.06em;
+    text-shadow: none;
+}
+.signin-login .auth-intro-panel .login-intro-message p {
+    display: block;
+    margin: 18px 0 0;
+    color: inherit;
+    font: 500 16px/1.6 'DM Sans', Arial, sans-serif;
+}
+@keyframes login-gradient-drift {
+    from { transform: translate(var(--parallax-x, 0px), var(--parallax-y, 0px)) scale(1.02); }
+    to { transform: translate(var(--parallax-x, 0px), calc(var(--parallax-y, 0px) - 1%)) scale(1.05); }
+}
+@keyframes login-message-enter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.signin-login .signin-identifier-wrap,
+.signin-login .signin-password-wrap { position: relative; }
+.signin-login .signin-field-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    width: 20px;
+    height: 20px;
+    transform: translateY(-50%);
+    color: #527961;
+    pointer-events: none;
+}
+.signin-login .signin-field .signin-identifier-wrap input,
+.signin-login .signin-field .signin-password-wrap input { padding-left: 44px; }
+.signin-login .signin-password-wrap input { padding-right: 48px; }
+.signin-login .signin-password-toggle {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #246b45;
+}
+.signin-login .signin-password-toggle[hidden] { display: none; }
+.signin-login .signin-password-toggle svg { width: 21px; height: 21px; }
+.signin-login .signin-password-toggle .eye-slash { display: none; }
+.signin-login .signin-password-toggle[aria-pressed="true"] .eye-slash { display: block; }
+.signin-login .signin-password-toggle:hover { background: #e5efdf; }
+.signin-login .signin-submit {
+    border-radius: 999px;
+    min-height: 48px;
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+.signin-login .signin-button-arrow,
+.signin-login .signin-spinner { width: 19px; height: 19px; }
+.signin-login .signin-button-arrow { transition: transform .2s ease; }
+.signin-login .signin-submit:hover .signin-button-arrow { transform: translateX(4px); }
+.signin-login .signin-spinner {
+    display: none;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: login-spin .8s linear infinite;
+}
+.signin-login .signin-submit.is-loading .signin-spinner { display: block; }
+.signin-login .signin-submit.is-loading .signin-button-arrow { display: none; }
+@keyframes login-spin { to { transform: rotate(360deg); } }
+.signin-login .signin-content :is(.signin-options a, .signin-register-link a) {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color .2s ease;
+}
+.signin-login .signin-content :is(.signin-options a, .signin-register-link a):is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+}
+html[data-theme="dark"] .signin-login .auth-intro-panel::before { opacity: .4; }
+html[data-theme="dark"] .signin-login .login-intro-message { color: #dce9e0; }
+html[data-theme="dark"] .signin-login .signin-field-icon,
+html[data-theme="dark"] .signin-login .signin-password-toggle { color: #b7c7c0; }
+@media (max-width: 760px) {
+    .signin-login .signin-shell { width: min(560px, calc(100% - 32px)); min-height: 0; }
+    .signin-login .auth-intro-panel { min-height: 240px; padding: 26px; }
+    .signin-login .signin-content { padding: 28px 22px; }
+    .signin-login .login-intro-brand { margin-bottom: 12px; }
+    .signin-login .auth-intro-panel .login-intro-message h2 { font-size: clamp(32px, 8vw, 44px); }
+    .signin-login .auth-intro-panel .login-intro-message p { margin-top: 10px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .signin-login .auth-intro-panel::before,
+    .signin-login .login-intro-message { animation: none; transition: none; }
+    .signin-login .signin-button-arrow { transition: none; }
+}
+
+.signin-login .auth-intro-panel .login-intro-message h2 {
+    display: block !important;
+    color: #173d2a;
+}
+.signin-login .auth-intro-panel::before {
+    animation: none;
+    transition: none;
+    transform: none;
+}
+.signin-login .login-intro-message { animation: none; }
+html[data-theme="dark"] .signin-login .auth-intro-panel .login-intro-message h2 { color: #dce9e0; }
+
+body.signin-page.signin-login {
+    background: radial-gradient(ellipse 85% 75% at 50% 45%, #e5f1fc 0%, #edf5fb 58%, #f6f9fb 100%);
+}
+html[data-theme="dark"] body.signin-page.signin-login { background: #252d32; }
+
+.signin-login .signin-content {
+    background-color: #faf9f4;
+    background-image: radial-gradient(circle, rgb(36 107 69 / 12%) 1.2px, transparent 1.5px);
+    background-size: 22px 22px;
+}
+html[data-theme="dark"] .signin-login .signin-content {
+    background-color: #303b40;
+    background-image: radial-gradient(circle, rgb(145 189 160 / 18%) 1.2px, transparent 1.5px);
+}
+
+.signin-login .auth-intro-panel .login-intro-message h2 {
+    font-family: 'Manrope', 'DM Sans', sans-serif;
+    font-size: clamp(48px, 5.2vw, 74px);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -.065em;
+}
+.signin-login .signin-content {
+    background-image: radial-gradient(circle, rgb(36 107 69 / 5%) 1px, transparent 1.4px);
+    background-size: 26px 26px;
+}
+html[data-theme="dark"] .signin-login .signin-content {
+    background-image: radial-gradient(circle, rgb(145 189 160 / 9%) 1px, transparent 1.4px);
+}
+@media (max-width: 760px) {
+    .signin-login .auth-intro-panel .login-intro-message h2 { font-size: clamp(40px, 9vw, 56px); }
+}
+
+.signin-login .signin-welcome h1 {
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: clamp(32px, 3.2vw, 42px);
+    font-weight: 700;
+    letter-spacing: -.04em;
+}
+
+/* Shared pastel treatment for account recovery and registration. */
+body.signin-recovery,
+body.signup-page { background: radial-gradient(ellipse 85% 75% at 50% 45%, #e5f1fc, #edf5fb 58%, #f6f9fb); }
+.signin-recovery .auth-intro-panel::before { display: none !important; }
+.signin-recovery .auth-intro-panel {
+    background: #d5eaa3 url('/images/figma/login-pastel-waves.svg') center / cover no-repeat;
+    color: #173d2a;
+}
+.signin-recovery .auth-intro-panel :is(.auth-intro-brand, .auth-intro-kicker, h2, .auth-intro-copy) {
+    display: block !important;
+    color: #173d2a;
+}
+.signin-recovery .auth-intro-panel h2 {
+    font: 600 clamp(36px, 4.3vw, 58px)/1.07 'Manrope', 'DM Sans', sans-serif;
+    letter-spacing: -.055em;
+}
+.signin-recovery .auth-intro-panel .auth-intro-copy { font-size: 16px; line-height: 1.6; }
+.signin-recovery .signin-content { background-color: #faf9f4; }
+.signin-recovery .signin-field input { background: #e7effc; }
+.signin-recovery .signin-submit { border-radius: 999px; }
+.signin-recovery .signin-content :is(.signin-register-link a, .signin-options a) {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+}
+.signin-recovery .signin-content :is(.signin-register-link a, .signin-options a):hover { text-decoration-color: currentColor; }
+.signup-page .signup-layout {
+    display: grid;
+    width: min(1100px, calc(100% - 48px));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 32px auto;
+    border: 1px solid #d5e3d6;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #faf9f4;
+    box-shadow: 0 24px 65px rgb(36 69 54 / 14%);
+}
+.signup-page .signup-checklist {
+    display: flex !important;
+    flex-direction: column;
+    padding: clamp(32px, 5vw, 62px);
+    background: #d5eaa3 url('/images/figma/login-pastel-waves.svg') center / cover no-repeat;
+    color: #173d2a;
+    border-radius: 0;
+}
+.signup-page .signup-checklist > * { display: revert !important; }
+.signup-page .signup-checklist :is(.auth-intro-brand, h1, .auth-intro-kicker, .signup-intro-copy, .signup-checklist-steps strong, .signup-checklist-steps span, .signup-checklist-note) { color: #173d2a; }
+.signup-page .signup-checklist h1 { font: 600 clamp(36px, 4vw, 56px)/1.08 'Manrope', 'DM Sans', sans-serif; letter-spacing: -.055em; }
+.signup-page .signup-form-panel { background: #faf9f4; color: #244536; }
+.signup-page .signup-form-panel h2 { font-family: 'DM Sans', Arial, sans-serif; }
+.signup-page .signup-form-panel :is(input, select, textarea) { border-radius: 12px; }
+.signup-page .submit-button { border-radius: 999px; }
+html[data-theme="dark"] body.signin-recovery,
+html[data-theme="dark"] body.signup-page { background: #252d32; }
+
+.signup-page .signup-form-panel {
+    background: radial-gradient(ellipse 90% 65% at 8% 0%, #fff4d6 0%, transparent 75%),
+        radial-gradient(ellipse 90% 72% at 96% 100%, #e5efdf 0%, transparent 77%),
+        #faf9f4;
+}
+.signup-page .form-card { background: #fff; border-color: #dce7d8; box-shadow: 0 10px 28px rgb(36 69 54 / 6%); }
+.signup-page .form-field :is(input, select, textarea) {
+    border-color: #cbdacc;
+    background: #fffefa;
+    transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.signup-page .form-field :is(input, select, textarea):focus {
+    border-color: #246b45;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgb(36 107 69 / 12%);
+}
+.signup-page :is(.profile-upload-row, .upload-field) {
+    border-radius: 14px;
+    border-color: #cbdacc;
+    background: #f8faf5;
+    transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.signup-page :is(.profile-upload-row, .upload-field):focus-within {
+    border-color: #246b45;
+    box-shadow: 0 0 0 3px rgb(36 107 69 / 12%);
+}
+.signup-page :is(.form-field, .upload-field, .profile-upload-row)[data-invalid="true"] :is(input, select, textarea),
+.signup-page .form-field :is(input, select, textarea)[aria-invalid="true"],
+.signup-page :is(.upload-field, .profile-upload-row)[data-invalid="true"] {
+    border-color: #c47c68;
+    background: #fff6f3;
+    box-shadow: 0 0 0 3px rgb(196 124 104 / 10%);
+}
+.signup-page .field-error { display: block; margin-top: 6px; color: #9b4939; font-size: 11px; line-height: 1.45; }
+.signup-page .field-error::before { content: "⚠"; display: inline-block; margin-right: 5px; font-size: 11px; }
+.signup-page .registration-form[data-attempted="true"] :is(.form-field, .upload-field, .profile-upload-row)[data-invalid="true"] { animation: signup-invalid-nudge .25s ease; }
+@keyframes signup-invalid-nudge { 50% { transform: translateX(3px); } }
+html[data-theme="dark"] .signup-page .signup-form-panel { background: #303b40; }
+html[data-theme="dark"] .signup-page .form-card { background: #39474a; border-color: #53615d; }
+html[data-theme="dark"] .signup-page .field-error { color: #ffd3c5; }
+@media (prefers-reduced-motion: reduce) {
+    .signup-page .registration-form[data-attempted="true"] :is(.form-field, .upload-field, .profile-upload-row)[data-invalid="true"] { animation: none; }
+}
+
+/* Clear form feedback with a softer registration palette. */
+body.signup-page { background: #e5f1fc; }
+.signup-page .signup-form-panel {
+    background: radial-gradient(ellipse 80% 58% at 5% 0%, rgb(255 244 214 / 82%) 0%, transparent 75%),
+        radial-gradient(ellipse 78% 62% at 100% 100%, rgb(229 239 223 / 88%) 0%, transparent 78%),
+        #faf9f4;
+}
+.signup-page .error-summary,
+.signup-page .cant-use-alert-banner {
+    padding: 18px 20px;
+    border: 1px solid #e7b8ab;
+    border-radius: 14px;
+    background: #fff7f4;
+    color: #883c2e;
+    box-shadow: 0 8px 22px rgb(136 60 46 / 7%);
+}
+.signup-page .error-summary strong { display: block; margin-bottom: 8px; font-size: 14px; }
+.signup-page .error-summary ul { margin: 0; padding-left: 20px; }
+.signup-page .error-summary li + li { margin-top: 4px; }
+.signup-page .error-summary a { color: #883c2e; text-decoration: underline; text-underline-offset: 3px; }
+.signup-page .form-field[data-invalid="true"] :is(input, select),
+.signup-page .form-field :is(input, select)[aria-invalid="true"],
+.signup-page .upload-field[data-invalid="true"] {
+    border-color: #c47c68;
+    background: #fffaf8;
+    box-shadow: 0 0 0 3px rgb(196 124 104 / 10%);
+}
+.signup-page .field-error { margin-top: 6px; color: #9b4939; font-size: 11px; line-height: 1.45; }
+html[data-theme="dark"] .signup-page .signup-form-panel { background: #303b40; }
+html[data-theme="dark"] .signup-page :is(.error-summary, .cant-use-alert-banner) { background: #493b3b; color: #ffe3d9; border-color: #946b61; }
+html[data-theme="dark"] .signup-page .error-summary a { color: #ffe3d9; }
+html[data-theme="dark"] .signin-recovery .auth-intro-panel,
+html[data-theme="dark"] .signup-page .signup-checklist { background: linear-gradient(rgb(30 45 39 / 64%), rgb(30 45 39 / 64%)), url('/images/figma/login-pastel-waves.svg') center / cover no-repeat; }
+html[data-theme="dark"] .signin-recovery .auth-intro-panel :is(.auth-intro-brand, .auth-intro-kicker, h2, .auth-intro-copy),
+html[data-theme="dark"] .signup-page .signup-checklist :is(.auth-intro-brand, h1, .auth-intro-kicker, .signup-intro-copy, .signup-checklist-steps strong, .signup-checklist-steps span, .signup-checklist-note) { color: #dce9e0; }
+@media (max-width: 760px) {
+    .signup-page .signup-layout { width: min(560px, calc(100% - 32px)); grid-template-columns: 1fr; }
+    .signup-page .signup-checklist { min-height: 260px; padding: 28px; }
+    .signin-recovery .auth-intro-panel { min-height: 240px; }
+}
+
+.signin-page .auth-page-back,
+.signup-page .auth-page-back {
+    background: #246b45;
+    border-color: #246b45;
+    color: #fff;
+}
+.signin-page .auth-page-back:is(:hover, :focus-visible),
+.signup-page .auth-page-back:is(:hover, :focus-visible) {
+    background: #195334;
+    border-color: #195334;
+    color: #fff;
+}
+
+/* Registration form after removing the guidance panel. */
+body.signup-page {
+    background: radial-gradient(ellipse 75% 65% at 50% 30%, #e5f1fc 0%, #edf5fc 62%, #f7fafd 100%);
+}
+.signup-page .signup-layout {
+    display: block;
+    width: min(920px, calc(100% - 48px));
+    margin: clamp(24px, 4vw, 48px) auto;
+    border: 1px solid #d6e4df;
+    border-radius: 26px;
+    background: transparent;
+    box-shadow: 0 24px 65px rgb(36 69 54 / 12%);
+}
+.signup-page .signup-form-panel {
+    width: 100%;
+    max-width: none;
+    padding: clamp(24px, 5vw, 58px);
+    background: radial-gradient(ellipse 80% 55% at 100% 0%, rgb(229 241 252 / 75%), transparent 78%),
+        radial-gradient(ellipse 70% 45% at 0% 100%, rgb(229 239 223 / 65%), transparent 75%),
+        #faf9f4;
+}
+.signup-page .form-heading { margin-bottom: 28px; }
+.signup-page .form-heading h2 { font-size: clamp(30px, 3.5vw, 43px); letter-spacing: -.045em; }
+.signup-page .form-heading p { margin-top: 8px; font-size: 14px; }
+.signup-page .form-card { border-radius: 18px; box-shadow: 0 6px 22px rgb(36 69 54 / 5%); }
+html[data-theme="dark"] body.signup-page { background: #252d32; }
+html[data-theme="dark"] .signup-page .signup-form-panel { background: #303b40; }
+@media (max-width: 760px) {
+    .signup-page .signup-layout { width: min(560px, calc(100% - 28px)); }
+    .signup-page .signup-form-panel { padding: 24px 18px; }
+}
+
+body.signup-page { background: #e5f1fc; }
+html[data-theme="dark"] body.signup-page { background: #252d32; }
+
+/* Final registration panel colours. */
+.signup-page .signup-form-panel { background: #faf9f4; }
+html[data-theme="dark"] .signup-page .signup-form-panel { background: #303b40; }
+
+body.signup-page { background: #e5f1fc; background-image: none; }
+html[data-theme="dark"] body.signup-page { background: #252d32; }
+
+.signup-page .registration-signin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 1px solid #246b45;
+    border-radius: 999px;
+    background: transparent;
+    color: #246b45;
+    box-shadow: none;
+    text-decoration: none;
+}
+.signup-page .registration-signin:is(:hover, :focus-visible) {
+    border-color: #195334;
+    border-radius: 999px;
+    background: #e8f2e5;
+    color: #195334;
+}

@@ -28,6 +28,7 @@
 
     <?php if (session('status')) { ?><p class="admin-success" role="status"><?= e(session('status')) ?></p><?php } ?>
 
+    <div class="admin-settings-layout">
     <div class="admin-settings-forms">
             <?php $form = 'profile'; $formErrors = $errors->getBag($form); ?>
             <section class="reports-panel" aria-labelledby="profile-heading">
@@ -73,6 +74,7 @@
             </nav>
         <?php } ?>
     </section>
+    </div>
 </main>
 </body>
 </html>

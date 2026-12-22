@@ -1250,3 +1250,73 @@ body.verification-page .application-details-card .company-profile-header-banner 
         align-items:center;
     }
 }
+
+/* Pending approval page in the public EcoCycle palette. */
+body.pending-approval-page {
+    background: #e5f1fc;
+    color: #244536;
+}
+body.pending-approval-page .pending-header {
+    background: #d8e879;
+    border-bottom: 1px solid #c5d661;
+    box-shadow: 0 6px 22px rgb(36 69 54 / 8%);
+}
+body.pending-approval-page .pending-brand { color: #173d2a; font-weight: 700; }
+body.pending-approval-page .pending-header .pending-logout {
+    border: 1px solid #246b45;
+    border-radius: 999px !important;
+    background: #246b45;
+    color: #fff;
+    box-shadow: none;
+}
+body.pending-approval-page .verification-content { width: min(1200px, calc(100% - 48px)); padding-block: 34px 60px; }
+body.pending-approval-page .submission-notice {
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    padding: 15px 20px;
+    border: 1px solid #bad7c1;
+    border-left: 4px solid #246b45;
+    border-radius: 14px !important;
+    background: #f6fbf6;
+    color: #244536;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 28px rgb(36 69 54 / 7%);
+}
+body.pending-approval-page .submission-notice svg { flex: none; color: #246b45; }
+body.pending-approval-page .approval-notice-card {
+    border: 1px solid #dce7d8;
+    border-left: 4px solid #91bda0;
+    border-radius: 20px !important;
+    background: radial-gradient(ellipse at 0% 0%, #fff4d6, transparent 70%),
+        radial-gradient(ellipse at 100% 100%, #e5efdf, transparent 76%), #faf9f4;
+    box-shadow: 0 16px 38px rgb(36 69 54 / 9%);
+}
+body.pending-approval-page .approval-notice-card.rejected { border-left-color: #c47c68; background: #fff7f4; }
+body.pending-approval-page .approval-notice-icon { border-radius: 12px !important; background: #fff0d8; }
+body.pending-approval-page .approval-notice-body h2 { font-size: clamp(21px, 2.2vw, 28px); line-height: 1.25; }
+body.pending-approval-page .review-card,
+body.pending-approval-page #submitted-documents,
+body.pending-approval-page .application-details-card {
+    border: 1px solid #dce7d8;
+    border-radius: 18px !important;
+    background: #fff;
+    box-shadow: 0 12px 30px rgb(36 69 54 / 7%);
+}
+body.pending-approval-page .timeline li { border-radius: 12px !important; background: #f8faf7; }
+body.pending-approval-page #submitted-documents .document-row {
+    border-radius: 14px !important;
+    background: #f7faf4;
+}
+body.pending-approval-page #submitted-documents .download-link,
+body.pending-approval-page #application-details .action-button-primary,
+body.pending-approval-page .pending-edit-link { border-radius: 999px !important; background: #246b45; border-color: #246b45; color: #fff; }
+html[data-theme="dark"] body.pending-approval-page { background: #252d32; color: #dce9e0; }
+html[data-theme="dark"] body.pending-approval-page .pending-header { background: #29343a; border-color: #53615d; }
+html[data-theme="dark"] body.pending-approval-page :is(.submission-notice, .approval-notice-card, .review-card, #submitted-documents, .application-details-card) { background: #303b40; border-color: #53615d; color: #dce9e0; }
+html[data-theme="dark"] body.pending-approval-page :is(.approval-notice-body h2, .approval-notice-body p, .review-card h2, #submitted-documents h2) { color: #dce9e0; }
+@media (max-width: 768px) {
+    body.pending-approval-page .verification-content { width: min(100% - 28px, 560px); padding-block: 22px 40px; }
+    body.pending-approval-page .submission-notice { padding: 14px; }
+}

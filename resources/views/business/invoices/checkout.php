@@ -283,6 +283,81 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
             outline: 2px solid #C5A66B;
             outline-offset: 3px;
         }
+        body.business-dashboard-page .checkout-workspace {
+            background:#eaf1f5 !important;
+            color:#183c30;
+        }
+        .checkout-workspace .pay-notice {
+            border:1px solid #c8dccb;
+            border-radius:16px !important;
+            background:#e5f0df;
+            color:#183c30;
+        }
+        .checkout-workspace .pay-notice-error {
+            background:#fff5f2; border-color:#e8c7c4; color:#8e2930;
+        }
+        .checkout-workspace .pay-card {
+            border:1px solid #dce9e1;
+            border-radius:24px !important;
+            box-shadow:0 14px 34px rgb(30 76 57 / 8%);
+        }
+        .checkout-workspace .pay-card-header {
+            background:radial-gradient(ellipse at 100% 0%, #39795b, transparent 65%), #075039;
+            padding:19px clamp(18px, 3vw, 28px);
+            border-bottom:1px solid #65bb91;
+        }
+        .checkout-workspace .pay-card-title { font-size:18px; font-weight:800; }
+        .checkout-workspace .pay-card-body {
+            background:#fffdf5;
+            padding:clamp(16px, 3vw, 28px);
+        }
+        .checkout-workspace .checkout-seller-card {
+            background:linear-gradient(120deg,#fff5dc,#e5f0df);
+            border:1px solid #c8ddc4;
+            border-radius:16px !important;
+            padding:16px 18px;
+        }
+        .checkout-workspace .checkout-seller-label { font-size:11px; color:#53695a; }
+        .checkout-workspace .checkout-item-preview {
+            border:1px solid #dce9e1;
+            border-radius:16px !important;
+            padding:16px;
+            box-shadow:0 5px 16px rgb(38 79 48 / 6%);
+        }
+        .checkout-workspace .checkout-item-photo { border-radius:12px !important; }
+        .checkout-workspace .pay-table {
+            border-color:#dce9e1;
+            border-radius:16px !important;
+        }
+        .checkout-workspace .pay-table th {
+            background:#e5f0df; color:#075039; border-color:#dce9e1;
+        }
+        .checkout-workspace .pay-table td {
+            color:#183c30; border-color:#dce9e1;
+        }
+        .checkout-workspace .pay-table .checkout-total-row :is(th,td) {
+            border-top:1px solid #c8ddc4; background:#e5f0df; color:#075039;
+        }
+        .checkout-workspace .pay-table .checkout-total-row td {
+            background:#fff;
+        }
+        .checkout-workspace .btn-pay-secondary {
+            border-color:#cbded4; background:#fff; color:#183c30;
+        }
+        .checkout-workspace .btn-pay-primary { background:#075039; border-color:#075039; }
+        .checkout-workspace .btn-pay-primary:hover { background:#286a50; border-color:#286a50; }
+        html[data-theme="dark"] body.business-dashboard-page .checkout-workspace {
+            background:#252d32 !important; color:#dce9e0;
+        }
+        html[data-theme="dark"] .checkout-workspace :is(.pay-card,.pay-card-body,.checkout-item-preview,.pay-table td) {
+            background:#303b40; color:#dce9e0; border-color:#53615d;
+        }
+        html[data-theme="dark"] .checkout-workspace :is(.checkout-seller-card,.pay-table th,.pay-table .checkout-total-row td,.pay-notice:not(.pay-notice-error)) {
+            background:#394b42; color:#dce9e0; border-color:#53615d;
+        }
+        html[data-theme="dark"] .checkout-workspace :is(.checkout-seller-name,.checkout-seller-label,.checkout-seller-address,.checkout-item-name,.checkout-item-meta) {
+            color:#dce9e0;
+        }
         @media (max-width: 640px) {
             .pay-card-body { padding: 16px; }
             .pay-table,
@@ -387,8 +462,8 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
                                 <th>Material Subtotal (RM)</th>
                                 <td>RM <?= number_format((float) $feeQuote['subtotal'], 2) ?></td>
                             </tr>
-                            <tr>
-                                <th>Platform transaction fee (<?= number_format((float) $feeQuote['rate'], 2) ?>%)</th>
+                            <tr class="checkout-fee-row">
+                                <th>Platform Fee</th>
                                 <td>RM <?= number_format((float) $feeQuote['fee'], 2) ?></td>
                             </tr>
                             <tr class="checkout-total-row">
@@ -412,7 +487,7 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
                                 <form method="POST" action="<?= route('business.payments.stripe.checkout', $exchange) ?>" style="margin:0;">
                                     <?= csrf_field() ?>
                                     <button type="submit" class="btn-pay-primary">
-                                        Proceed to Stripe Checkout (<?= e($totalDisplay) ?>)
+                                        Continue
                                     </button>
                                 </form>
                             <?php elseif ($exchange->invoice): ?>

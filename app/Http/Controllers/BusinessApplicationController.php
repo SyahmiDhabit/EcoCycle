@@ -67,6 +67,10 @@ class BusinessApplicationController extends Controller
         $business = $request->user() ?: Auth::guard('web')->user();
         abort_unless($business, 401);
 
+        if ($business->account_status === 'approved') {
+            return redirect()->route('business.dashboard')->with('status', 'Your business account is already verified and approved.');
+        }
+
         $validated = $request->validate([
             'business_name' => ['required', 'string', 'max:255'],
             'business_registration_number' => [

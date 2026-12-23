@@ -1210,7 +1210,6 @@ $activeNav = 'inventory';
             <!-- Page Title Header -->
             <div class="page-header">
                 <div>
-                    <span class="inventory-eyebrow">BUSINESS WORKSPACE</span>
                     <h1>Inventory management</h1>
                     <p>Track materials, upload photos, and manage reusable listings or recycling recommendations.</p>
                 </div>
@@ -1379,7 +1378,7 @@ $activeNav = 'inventory';
                                     <?php if ($catalogSoldOut): ?>
                                         <span class="listing-sold-out-ribbon">Sold Out</span>
                                     <?php endif; ?>
-                                    <button type="button" class="catalog-photo-link" aria-expanded="false" aria-controls="catalog-actions-<?= (int) $item->id ?>" aria-label="Show actions for <?= e($item->name) ?>">
+                                    <button type="button" class="catalog-photo-link" <?php if ($catalogPhotos !== []): ?>aria-label="View larger photo of <?= e($item->name) ?>" onclick="event.stopPropagation(); openInventoryPhoto(this)"<?php else: ?>aria-expanded="false" aria-controls="catalog-actions-<?= (int) $item->id ?>" aria-label="Show actions for <?= e($item->name) ?>"<?php endif; ?>>
                                         <?php if ($catalogPhotos !== []): ?>
                                             <img src="<?= e($catalogPhotos[0]) ?>" alt="<?= e($item->name) ?>" class="catalog-card-img" loading="lazy">
                                         <?php else: ?>
@@ -3549,6 +3548,61 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     if (urlParams.get('add') === '1') {
         openAddModal();
+    }
+});
+</script>
+<dialog id="inventory-photo-viewer" class="inventory-photo-viewer" aria-label="Inventory photo">
+    <button type="button" class="inventory-photo-close" aria-label="Close photo" onclick="this.closest('dialog').close()">&times;</button>
+    <button type="button" class="inventory-viewer-arrow previous" aria-label="Previous photo">&lsaquo;</button>
+    <img alt="">
+    <button type="button" class="inventory-viewer-arrow next" aria-label="Next photo">&rsaquo;</button>
+</dialog>
+<script>
+let inventoryViewerPhotos = [];
+let inventoryViewerIndex = 0;
+let inventoryViewerTouchStart = null;
+const inventoryViewer = document.getElementById('inventory-photo-viewer');
+
+function showInventoryViewerPhoto(direction) {
+    if (!inventoryViewerPhotos.length) return;
+    inventoryViewerIndex = (inventoryViewerIndex + direction + inventoryViewerPhotos.length) % inventoryViewerPhotos.length;
+    inventoryViewer.querySelector('img').src = inventoryViewerPhotos[inventoryViewerIndex];
+}
+
+function openInventoryPhoto(button) {
+    const photo = button.querySelector('img');
+    const viewer = document.getElementById('inventory-photo-viewer');
+    if (!photo || !viewer) return;
+    const enlargedPhoto = viewer.querySelector('img');
+    const gallery = button.closest('.catalog-card-header');
+    inventoryViewerPhotos = JSON.parse(gallery.dataset.photos);
+    inventoryViewerIndex = Number(gallery.dataset.photoIndex) || 0;
+    viewer.classList.toggle('has-multiple-photos', inventoryViewerPhotos.length > 1);
+    enlargedPhoto.src = photo.currentSrc || photo.src;
+    enlargedPhoto.alt = photo.alt;
+    viewer.showModal();
+}
+inventoryViewer.querySelector('.previous').addEventListener('click', () => showInventoryViewerPhoto(-1));
+inventoryViewer.querySelector('.next').addEventListener('click', () => showInventoryViewerPhoto(1));
+inventoryViewer.addEventListener('keydown', function (event) {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showInventoryViewerPhoto(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+});
+inventoryViewer.addEventListener('touchstart', function (event) {
+    inventoryViewerTouchStart = event.touches[0].clientX;
+}, { passive: true });
+inventoryViewer.addEventListener('touchend', function (event) {
+    if (inventoryViewerTouchStart === null) return;
+    const distance = event.changedTouches[0].clientX - inventoryViewerTouchStart;
+    if (Math.abs(distance) > 45) showInventoryViewerPhoto(distance > 0 ? -1 : 1);
+    inventoryViewerTouchStart = null;
+}, { passive: true });
+document.getElementById('inventory-photo-viewer').addEventListener('click', function (event) {
+    if (event.target === this) {
+        event.stopPropagation();
+        this.close();
     }
 });
 </script>

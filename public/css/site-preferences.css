@@ -64,6 +64,41 @@
 
 .auth-header-actions, .pending-account { display: flex; align-items: center; gap: 8px; }
 .site-header > .site-preferences { gap: 8px; }
+
+/* Shared photo carousel indicators */
+.catalog-photo-indicators,
+.listing-dots-indicator {
+    position:absolute;
+    z-index:4;
+    bottom:10px;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:4px;
+    padding:4px 7px;
+    border-radius:999px;
+    background:rgb(0 0 0 / 35%);
+    pointer-events:none;
+}
+.catalog-photo-indicators span,
+.listing-dots-indicator .listing-dot {
+    display:block;
+    width:6px;
+    height:5px;
+    border-radius:999px;
+    background:rgb(255 255 255 / 55%);
+    transition:width 200ms ease, background-color 200ms ease;
+}
+.catalog-photo-indicators span.active,
+.listing-dots-indicator .listing-dot.active {
+    width:16px;
+    background:#fff;
+}
+@media (prefers-reduced-motion:reduce) {
+    .catalog-photo-indicators span,
+    .listing-dots-indicator .listing-dot { transition:none; }
+}
 @media (max-width: 640px) {
     .auth-page-header { gap: 8px; }
     .auth-header-actions .auth-page-back { padding-inline: 8px; }

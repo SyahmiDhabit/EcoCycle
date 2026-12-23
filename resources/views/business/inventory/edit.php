@@ -596,17 +596,11 @@ $canPublishNow = ! $isPermanentlySoldOut
         }
         .dashboard-main .edit-page-wrap .edit-card-header {
             position: relative;
-            padding-left: 24px;
-            background: linear-gradient(100deg, #f3f2e9 0%, #f7f8f4 68%) !important;
+            padding-left: 20px;
+            background: #e5f0df !important;
         }
         .dashboard-main .edit-page-wrap .edit-card-header::before {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            width: 3px;
-            background: #C5A66B;
-            content: "";
+            content: none;
         }
         .dashboard-main .edit-page-wrap #page_edit_img_counter {
             display: inline-flex !important;
@@ -675,6 +669,7 @@ $canPublishNow = ! $isPermanentlySoldOut
             background: #fbf9f4;
         }
     </style>
+    <link rel="stylesheet" href="/css/business/inventory-theme.css?v=<?= filemtime(public_path('css/business/inventory-theme.css')) ?>">
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
     <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>

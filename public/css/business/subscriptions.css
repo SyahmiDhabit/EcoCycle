@@ -390,3 +390,79 @@ body.business-dashboard-page main.subscription-page .subscription-table a:hover 
         padding: 18px;
     }
 }
+
+body.business-dashboard-page .subscription-page {
+    padding-inline:max(clamp(20px, 4vw, 48px), calc((100% - 1180px) / 2));
+    padding-block:clamp(24px, 3vw, 38px) 52px;
+    background:#eaf1f5;
+}
+
+body.business-dashboard-page main.subscription-page .subscription-panel,
+body.business-dashboard-page main.subscription-page .subscription-plan {
+    border-radius:24px !important;
+    border-color:#cbded1;
+    box-shadow:0 12px 30px rgb(30 76 57 / 10%);
+}
+
+body.business-dashboard-page .subscription-page .subscription-panel:has(#current-plan-title),
+body.business-dashboard-page .subscription-page .subscription-plan.is-current {
+    background:radial-gradient(circle, rgb(45 107 69 / 12%) 1px, transparent 1.8px) 0 0 / 22px 22px, linear-gradient(135deg, #f4f8ef, #dcebdc);
+    color:#214b36;
+    border-color:#bdd5bf;
+}
+
+.subscription-page :is(.subscription-panel:has(#current-plan-title), .subscription-plan.is-current) :is(h2,h3,p,small,strong,.subscription-eyebrow,.subscription-price,.subscription-price span,.subscription-note) {
+    color:#214b36;
+}
+
+body.business-dashboard-page main.subscription-page .subscription-panel:has(#current-plan-title) .subscription-summary > div {
+    background:rgb(255 255 255 / 65%);
+    border:1px solid #cbded0;
+}
+
+.subscription-page .subscription-plan:not(.is-current) {
+    background:radial-gradient(circle, rgb(45 107 69 / 10%) 1px, transparent 1.8px) 0 0 / 22px 22px, linear-gradient(135deg, #fff, #e5f0df);
+}
+
+body.business-dashboard-page main.subscription-page .subscription-status {
+    background:#176b40;
+    border-color:#176b40;
+    color:#fff;
+}
+.subscription-page .subscription-section-title { font:700 22px var(--font-display); color:#18583c; }
+body.business-dashboard-page main.subscription-page .subscription-button { min-height:42px; background:#18583c; }
+body.business-dashboard-page main.subscription-page .subscription-table-scroll { border-radius:20px !important; }
+.subscription-page .subscription-table th { background:#e5f0df; color:#315c46; padding:15px; }
+.subscription-page .subscription-table td { background:#fff; color:#183c30; padding:15px; }
+.subscription-page .subscription-table tbody tr:nth-child(even) td { background:#f2f7f3; }
+.subscription-page .subscription-table tbody tr:hover td { background:#e5f0df; }
+.subscription-page .subscription-table a { min-height:36px; }
+.subscription-payment-status {
+    display:inline-flex;
+    align-items:center;
+    padding:5px 11px;
+    border:1px solid #b9d6c2;
+    border-radius:999px;
+    background:#e5f0df;
+    color:#18583c;
+    font-size:12px;
+    font-weight:700;
+}
+.subscription-payment-status[data-status="paid"] { background:#dcfce7; border-color:#86efac; color:#166534; }
+
+html[data-theme="dark"] body.business-dashboard-page .subscription-page { background:#252d32; }
+html[data-theme="dark"] body.business-dashboard-page .subscription-page :is(.subscription-panel:has(#current-plan-title),.subscription-plan.is-current) {
+    background:radial-gradient(circle, rgb(255 255 255 / 10%) 1px, transparent 1.8px) 0 0 / 22px 22px, linear-gradient(135deg, #34473c, #405849);
+    color:#e0ebe2;
+}
+html[data-theme="dark"] .subscription-page :is(.subscription-panel:has(#current-plan-title),.subscription-plan.is-current) :is(h2,h3,p,small,strong,.subscription-eyebrow,.subscription-price span) { color:#e0ebe2; }
+html[data-theme="dark"] body.business-dashboard-page main.subscription-page .subscription-panel:has(#current-plan-title) .subscription-summary > div { background:#405849; border-color:#58705e; }
+html[data-theme="dark"] body.business-dashboard-page .subscription-page :is(.subscription-panel:not(:has(#current-plan-title)),.subscription-plan:not(.is-current),.subscription-table td) {
+    background:#303b40;
+    color:#dce9e0;
+    border-color:#53615d;
+}
+html[data-theme="dark"] .subscription-page :is(.subscription-table th,.subscription-section-title,.subscription-plan:not(.is-current) h3,.subscription-plan:not(.is-current) .subscription-price) {
+    background:#394b42;
+    color:#dce9e0;
+}

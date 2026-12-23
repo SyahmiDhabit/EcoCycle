@@ -115,25 +115,6 @@
         .transactions-workspace {
             padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1180px) / 2));
         }
-        .transactions-workspace .page-header {
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px 20px;
-            margin-bottom: 22px;
-            padding: 0 0 18px;
-            border: 0;
-            border-bottom: 1px solid #dbe5d8;
-        }
-        .transactions-workspace .page-header h1 {
-            color: #18583c;
-            font-size: clamp(26px, 3vw, 40px);
-            letter-spacing: -.04em;
-        }
-        .transactions-workspace .page-header p {
-            max-width: 860px;
-            color: #756b60;
-            line-height: 1.55;
-        }
         .trx-row-actions {
             display: inline-flex;
             align-items: center;
@@ -190,11 +171,6 @@
             border-color: #c5a66b !important;
             color: #382b23 !important;
         }
-        .transactions-workspace .trx-action-pdf {
-            background: #e8f0e7 !important;
-            border-color: #a9c3a9 !important;
-            color: #18583c !important;
-        }
         .transactions-workspace .trx-type-badge,
         .transactions-workspace .trx-delivery-badge {
             padding: 5px 10px !important;
@@ -244,6 +220,89 @@
             padding: 48px 24px;
             text-align: center;
         }
+        body.business-dashboard-page:has(.transactions-workspace) { background:#eaf1f5; }
+        body.business-dashboard-page .transactions-workspace { background:#eaf1f5; padding-block:clamp(24px, 3vw, 38px) 52px; }
+        .transactions-workspace :not(svg):not(svg *) { font-family:Manrope, 'DM Sans', sans-serif; }
+        .transactions-workspace .trx-kpi-card {
+            --card-gradient:linear-gradient(135deg,#fff,#e1effc);
+            border:1px solid #dce9e1 !important; border-radius:24px; padding:22px;
+            background:radial-gradient(circle,rgb(45 107 69 / 9%) 1.1px,transparent 1.9px) 0 0 / 22px 22px, var(--card-gradient);
+            box-shadow:0 12px 32px rgb(30 76 57 / 7%);
+        }
+        .transactions-workspace .trx-kpi-card--sales { --card-gradient:linear-gradient(135deg,#075039,#256d50); }
+        .transactions-workspace .trx-kpi-card--waste {
+            --card-gradient:linear-gradient(135deg,#063c2c,#18583c 60%,#317b55);
+            background-image:radial-gradient(circle,rgb(255 255 255 / 11%) 1.1px,transparent 1.9px), var(--card-gradient);
+            border-radius:28px; box-shadow:0 14px 30px rgb(0 0 0 / 22%);
+        }
+        .transactions-workspace .trx-kpi-card--waste:hover { box-shadow:0 18px 36px rgb(0 0 0 / 27%); }
+        .transactions-workspace .trx-kpi-card--waste :is(.trx-kpi-title,.trx-kpi-value,.trx-kpi-sub) { color:#fff !important; }
+        .transactions-workspace .trx-kpi-card--purchases { --card-gradient:linear-gradient(135deg,#fffaf0,#fff5dc); }
+        .transactions-workspace .trx-kpi-card--pending { --card-gradient:linear-gradient(135deg,#fff,#e5f0df); }
+        .transactions-workspace .trx-kpi-card--sales {
+            background-image:radial-gradient(circle,rgb(255 255 255 / 11%) 1.1px,transparent 1.9px), var(--card-gradient);
+        }
+        .transactions-workspace .trx-kpi-card--sales :is(.trx-kpi-title,.trx-kpi-value,.trx-kpi-sub) { color:#fff !important; }
+        .transactions-workspace .trx-kpi-title { font-size:11px; font-weight:800; letter-spacing:.06em; }
+        .transactions-workspace .trx-kpi-value { font-size:clamp(23px, 2.4vw, 32px); font-weight:800; }
+        .transactions-workspace .trx-kpi-sub { font-size:12px; color:#687970; }
+        .transactions-workspace .trx-kpi-card {
+            min-height:210px; padding:24px; border-radius:28px; gap:8px;
+            background-size:22px 22px, auto; color:#183c30;
+            box-shadow:0 12px 30px rgb(30 76 57 / 12%);
+        }
+        .transactions-workspace :is(.trx-kpi-card--waste,.trx-kpi-card--sales) { color:#fff; box-shadow:0 14px 30px rgb(0 0 0 / 20%); }
+        .transactions-workspace .trx-kpi-icon {
+            display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px;
+            border-radius:12px; background:rgb(45 107 69 / 10%); color:#18583c; margin-bottom:3px;
+        }
+        .transactions-workspace :is(.trx-kpi-card--waste,.trx-kpi-card--sales) .trx-kpi-icon { background:rgb(255 255 255 / 18%); color:#fff; }
+        .trx-kpi-icon svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+        .transactions-workspace .trx-kpi-title { text-transform:none; letter-spacing:0; font-size:13px; color:inherit; }
+        .transactions-workspace .trx-kpi-value { color:inherit; line-height:1.2; }
+        .transactions-workspace .trx-kpi-sub { margin-top:auto; padding-top:10px; }
+        .transactions-workspace .trx-tabs { background:#e5f0df; border-color:#d5e5da; }
+        .transactions-workspace .trx-table-panel { border-radius:24px; border-color:#dce9e1; box-shadow:0 12px 32px rgb(30 76 57 / 7%); }
+        .transactions-workspace .directory-table th { background:#e5f0df; color:#315c46; font-size:11px; font-weight:800; letter-spacing:.05em; }
+        .transactions-workspace .directory-table td { color:#183c30; font-size:13px; border-color:#dce9e1; }
+        .transactions-workspace .directory-table tbody tr:nth-child(even) { background:#f2f7f3; }
+        .transactions-workspace .directory-table tbody tr:hover { background:#eaf3e8; }
+        .transactions-workspace .btn-action-sm { min-height:38px; padding-inline:15px; font-weight:700; }
+        .transactions-workspace .trx-action-receipt { background:#e5f0df !important; border-color:#b9d6c2 !important; color:#18583c !important; }
+        html[data-theme="dark"] body.business-dashboard-page .transactions-workspace { background:#252d32 !important; }
+        html[data-theme="dark"] .transactions-workspace :is(.trx-kpi-card,.trx-table-panel,.directory-table tbody tr) { background-color:#303b40; color:#dce9e0; border-color:#53615d !important; }
+        html[data-theme="dark"] .transactions-workspace .trx-kpi-card:not(.trx-kpi-card--sales) { --card-gradient:linear-gradient(135deg,#303b40,#39474a); }
+        html[data-theme="dark"] .transactions-workspace :is(.trx-kpi-title,.trx-kpi-value,.trx-kpi-sub,.page-header h1,.page-header p) { color:#dce9e0 !important; }
+        html[data-theme="dark"] .transactions-workspace :is(.directory-table th,.directory-table td) { background:#303b40; color:#dce9e0; border-color:#53615d; }
+        html[data-theme="dark"] .transactions-workspace .directory-table th { background:#39474a; }
+        body.business-dashboard-page .transactions-workspace .trx-kpi-card {
+            border-radius:28px !important; overflow:hidden;
+        }
+        body.business-dashboard-page .transactions-workspace .trx-kpi-icon { border-radius:12px !important; }
+        body.business-dashboard-page .transactions-workspace .trx-table-panel {
+            border:1px solid #dce9e1; border-radius:22px !important;
+            background:#fff; box-shadow:0 12px 32px rgb(30 76 57 / 9%);
+        }
+        body.business-dashboard-page .transactions-workspace .directory-table { width:100%; border-collapse:collapse; }
+        body.business-dashboard-page .transactions-workspace .directory-table th {
+            padding:17px 16px; background:#e5f0df; color:#315c46;
+            font-size:11px; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
+        }
+        body.business-dashboard-page .transactions-workspace .directory-table td {
+            padding:17px 16px; font-size:13px; vertical-align:middle; border-bottom:1px solid #dce9e1;
+        }
+        body.business-dashboard-page .transactions-workspace .directory-table tbody tr { background:#fff; }
+        body.business-dashboard-page .transactions-workspace .directory-table tbody tr:nth-child(even) { background:#f2f7f3; }
+        body.business-dashboard-page .transactions-workspace .directory-table tbody tr:hover { background:#e5f0df; }
+        body.business-dashboard-page .transactions-workspace .trx-tabs { border-radius:999px !important; }
+        body.business-dashboard-page .transactions-workspace :is(.trx-tab-btn,.btn-action-sm,.pay-badge,.trx-type-badge,.trx-delivery-badge) { border-radius:999px !important; }
+        .transactions-workspace .trx-table-panel[aria-busy="true"] { opacity:.65; }
+        .transactions-workspace .trx-table-panel { transition:opacity .18s ease; }
+        .trx-filter-message:empty { display:none; }
+        .trx-filter-message { color:#8b4633; font-size:13px; margin:0 0 12px; }
+        html[data-theme="dark"] body.business-dashboard-page .transactions-workspace .directory-table th { background:#39474a; color:#dce9e0; }
+        html[data-theme="dark"] body.business-dashboard-page .transactions-workspace .directory-table tbody tr { background:#303b40; }
+        html[data-theme="dark"] body.business-dashboard-page .transactions-workspace .directory-table tbody tr:nth-child(even) { background:#39474a; }
         @media (max-width: 640px) {
             .transactions-workspace .page-header {
                 margin-bottom: 18px;
@@ -314,42 +373,49 @@
 
             <!-- KPI Metric Cards -->
             <div class="trx-kpi-grid">
-            <div class="trx-kpi-card" style="border-left:3px solid #0f766e;"><span class="trx-kpi-title" style="color:#0f766e;">Waste Facility Payments</span><span class="trx-kpi-value" style="color:#0f766e;">RM <?= number_format($totalFacilityPayments, 2) ?></span><span class="trx-kpi-sub">Recorded payments to waste facilities</span></div>
+                <div class="trx-kpi-card trx-kpi-card--waste">
+                    <span class="trx-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 5 2-3 4 7m-4-2 4 2 1-5M19 10l3 5-3 4h-6m3-3-3 3 3 3M8 19H4l-2-4 4-7m-4 3 4-3 1 5"/></svg></span>
+                    <span class="trx-kpi-title">Waste Facility Payments</span>
+                    <span class="trx-kpi-value">RM <?= number_format($totalFacilityPayments, 2) ?></span>
+                    <span class="trx-kpi-sub">Recorded payments to waste facilities</span>
+                </div>
                 <?php if ($currentTab !== 'purchases'): ?>
-<div class="trx-kpi-card" style="border-left:3px solid #176b40;">
-                        <span class="trx-kpi-title" style="color:#15803d;">Total Sales</span>
-                        <span class="trx-kpi-value" style="color:#15803d;">RM <?= number_format((float) $totalRevenueRm, 2) ?></span>
+                    <div class="trx-kpi-card trx-kpi-card--sales">
+                        <span class="trx-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-10M15 5h6v6"/></svg></span>
+                        <span class="trx-kpi-title">Total Sales</span>
+                        <span class="trx-kpi-value">RM <?= number_format((float) $totalRevenueRm, 2) ?></span>
                         <span class="trx-kpi-sub">Total received from material sales</span>
                     </div>
                 <?php endif; ?>
                 <?php if ($currentTab !== 'sales'): ?>
-<div class="trx-kpi-card" style="border-left:3px solid #dc2626;">
-                        <span class="trx-kpi-title" style="color:#b91c1c;">Total Purchases</span>
-                        <span class="trx-kpi-value" style="color:#b91c1c;">RM <?= number_format((float) $totalPurchasesRm, 2) ?></span>
+                    <div class="trx-kpi-card trx-kpi-card--purchases">
+                        <span class="trx-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h18m-4-4 4 4-4 4M21 17H3m4-4-4 4 4 4"/></svg></span>
+                        <span class="trx-kpi-title">Total Purchases</span>
+                        <span class="trx-kpi-value">RM <?= number_format((float) $totalPurchasesRm, 2) ?></span>
                         <span class="trx-kpi-sub">Total spent acquiring secondary surplus materials</span>
                     </div>
                 <?php endif; ?>
-                <div class="trx-kpi-card" style="border-left:3px solid #a16207;">
-                    <span class="trx-kpi-title" style="color:#a16207;">Pending Payment Action</span>
-                    <span class="trx-kpi-value" style="color:#a16207;"><?= $pendingPaymentsCount ?></span>
+                <div class="trx-kpi-card trx-kpi-card--pending">
+                    <span class="trx-kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                    <span class="trx-kpi-title">Pending Payment Action</span>
+                    <span class="trx-kpi-value"><?= $pendingPaymentsCount ?></span>
                     <span class="trx-kpi-sub">Orders awaiting invoice payment / verification</span>
                 </div>
             </div>
 
-            <?php if ($currentTab === 'all'): ?>
-                <div class="trx-tabs">
-                    <a href="/business/transactions?tab=all" class="trx-tab-btn <?= $currentTab === 'all' ? 'active' : '' ?>">
+                <div class="trx-tabs" role="group" aria-label="Transaction filters">
+                    <button type="button" data-tab="all" class="trx-tab-btn <?= $currentTab === 'all' ? 'active' : '' ?>" aria-pressed="<?= $currentTab === 'all' ? 'true' : 'false' ?>">
                         All Transactions
-                    </a>
-                    <a href="/business/transactions?tab=sales" class="trx-tab-btn <?= $currentTab === 'sales' ? 'active' : '' ?>">
+                    </button>
+                    <button type="button" data-tab="sales" class="trx-tab-btn <?= $currentTab === 'sales' ? 'active' : '' ?>" aria-pressed="<?= $currentTab === 'sales' ? 'true' : 'false' ?>">
                         Sales
-                    </a>
-                    <a href="/business/transactions?tab=purchases" class="trx-tab-btn <?= $currentTab === 'purchases' ? 'active' : '' ?>">
+                    </button>
+                    <button type="button" data-tab="purchases" class="trx-tab-btn <?= $currentTab === 'purchases' ? 'active' : '' ?>" aria-pressed="<?= $currentTab === 'purchases' ? 'true' : 'false' ?>">
                         Purchases &amp; Free Claims
-                    </a>
+                    </button>
                 </div>
-            <?php endif; ?>
 
+            <p class="trx-filter-message" role="status"></p>
             <!-- Transactions Table -->
             <div class="trx-table-panel" role="region" aria-label="Transaction history" tabindex="0">
                 <?php if ($exchanges->isNotEmpty()): ?>
@@ -452,9 +518,6 @@
                                                 <a href="<?= route('business.invoices.show', $exchange->invoice) ?>" class="btn-action-sm trx-action-receipt" style="background:#f8fafc;border:1px solid #cbd5e1;color:#334155;text-decoration:none;">
                                                     Receipt
                                                 </a>
-                                                <a href="<?= route('business.invoices.pdf', $exchange->invoice) ?>" class="btn-action-sm trx-action-pdf" style="background:#f0fdf4;border:1px solid #86efac;color:#15803d;text-decoration:none;">
-                                                    PDF
-                                                </a>
                                             <?php endif; ?>
                                         </div>
                                     </td>
@@ -480,5 +543,60 @@
             </div>
         </main>
     </div>
+    <script>
+        (() => {
+            const tabs = document.querySelector('.transactions-workspace .trx-tabs');
+            const panel = document.querySelector('.transactions-workspace .trx-table-panel');
+            const message = document.querySelector('.trx-filter-message');
+            if (!tabs || !panel || !message) return;
+
+            let pendingRequest;
+            const updateTabs = (selectedTab) => {
+                tabs.querySelectorAll('button[data-tab]').forEach((button) => {
+                    const active = button.dataset.tab === selectedTab;
+                    button.classList.toggle('active', active);
+                    button.setAttribute('aria-pressed', String(active));
+                });
+            };
+
+            const loadTransactions = async (url, selectedTab) => {
+                pendingRequest?.abort();
+                const request = new AbortController();
+                pendingRequest = request;
+                panel.setAttribute('aria-busy', 'true');
+                message.textContent = '';
+                try {
+                    const response = await fetch(url, { signal: request.signal, headers: { Accept: 'text/html' } });
+                    if (!response.ok) throw new Error('Unable to load transactions');
+                    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+                    const replacement = page.querySelector('.transactions-workspace .trx-table-panel');
+                    if (!replacement) throw new Error('Transaction table unavailable');
+                    panel.innerHTML = replacement.innerHTML;
+                    updateTabs(selectedTab);
+                } catch (error) {
+                    if (error.name !== 'AbortError') message.textContent = 'Unable to load transactions. Please try again.';
+                } finally {
+                    if (pendingRequest === request) panel.removeAttribute('aria-busy');
+                }
+            };
+
+            tabs.addEventListener('click', (event) => {
+                const button = event.target.closest('button[data-tab]');
+                if (!button) return;
+                const url = new URL(window.location.href);
+                url.searchParams.set('tab', button.dataset.tab);
+                url.searchParams.delete('page');
+                loadTransactions(url.href, button.dataset.tab);
+            });
+            panel.addEventListener('click', (event) => {
+                const link = event.target.closest('a[href]');
+                if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                const url = new URL(link.href);
+                if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || !url.searchParams.has('page')) return;
+                event.preventDefault();
+                loadTransactions(link.href, url.searchParams.get('tab') || 'all');
+            });
+        })();
+    </script>
 </body>
 </html>

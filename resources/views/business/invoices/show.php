@@ -52,10 +52,10 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
     <link rel="stylesheet" href="/css/business/dashboard.css?v=<?= filemtime(public_path('css/business/dashboard.css')) ?>">
     <style>
         .receipt-workspace {
-            padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 980px) / 2));
+            padding-block:clamp(24px, 3vw, 38px) 52px;
         }
         .receipt-toolbar {
-            max-width: 860px;
+            max-width: 1080px;
             margin: 0 auto 18px;
             display: flex;
             justify-content: space-between;
@@ -64,7 +64,7 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
             gap: 10px;
         }
         .receipt-paper {
-            max-width: 860px;
+            max-width: 1080px;
             margin: 0 auto;
             background: #ffffff;
             border: 1px solid #dbe5d8;
@@ -256,13 +256,13 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
             box-shadow: 0 5px 12px rgba(24, 88, 60, .1);
         }
         .receipt-toolbar .receipt-action-print {
-            background: #f4ead6;
-            border-color: #c5a66b;
-            color: #382b23;
+            background: #18583c;
+            border-color: #18583c;
+            color: #fff;
         }
         .receipt-toolbar .receipt-action-print:hover {
-            background: #ecdfc2;
-            border-color: #a98b55;
+            background: #12452f;
+            border-color: #12452f;
         }
         .receipt-status-pill {
             padding: 6px 13px !important;
@@ -274,7 +274,85 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
         .receipt-workspace .receipt-flash {
             border-radius: 14px !important;
         }
+        .receipt-workspace .page-header {
+            max-width:1080px; margin:0 auto 20px; padding:0 0 18px;
+            border-bottom:1px solid #dbe5d8;
+        }
+        .receipt-workspace .page-header h1 {
+            color:#18583c; font-size:clamp(27px, 3vw, 38px); letter-spacing:-.035em;
+        }
+        .receipt-workspace .page-header p { margin:7px 0 0; color:#68796d; }
+        .receipt-workspace .receipt-flash { max-width:1080px !important; }
+        body.business-dashboard-page .receipt-workspace { background:#eaf1f5; }
+        .receipt-paper {
+            border:1px solid #dce9e1; border-radius:24px;
+            box-shadow:0 14px 34px rgb(30 76 57 / 8%); color:#183c30;
+        }
+        .receipt-header {
+            background:#fff; color:#075039; border-bottom:1px solid #dce9e1;
+            padding:28px clamp(18px, 4vw, 36px);
+        }
+        .receipt-header .receipt-logo-box { background:#e5f0df; }
+        .receipt-document-title {
+            font:800 clamp(24px, 4vw, 36px)/1.1 Manrope, sans-serif;
+            letter-spacing:.08em; text-transform:uppercase;
+        }
+        .receipt-brand-caption { color:#53695a; font-size:12px; }
+        .receipt-header .receipt-status-pill {
+            background:#e5f0df !important; color:#075039 !important;
+            border:1px solid #c8ddc4 !important;
+        }
+        .receipt-body { padding:clamp(18px, 4vw, 36px); }
+        .receipt-parties {
+            padding:18px; background:linear-gradient(120deg,#fff5dc,#e5f0df);
+            border:1px solid #dce9e1; border-radius:16px; gap:18px;
+        }
+        .receipt-party-card, .receipt-party-card--buyer {
+            background:transparent; border:0; padding:0;
+        }
+        .receipt-party-label { color:#53695a; }
+        .receipt-party-name { color:#075039; font-size:16px; }
+        .receipt-meta {
+            display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:12px 20px; margin:0 0 22px;
+        }
+        .receipt-meta div { min-width:0; }
+        .receipt-meta dt {
+            color:#53695a; font-size:11px; font-weight:700;
+            text-transform:uppercase; letter-spacing:.04em;
+        }
+        .receipt-meta dd { margin:4px 0 0; font-size:14px; overflow-wrap:anywhere; }
+        .receipt-items { width:100%; border-collapse:collapse; margin-bottom:20px; }
+        .receipt-items th {
+            padding:12px 10px; background:#e5f0df; color:#075039;
+            text-align:left; font-size:11px; text-transform:uppercase;
+        }
+        .receipt-items td { padding:15px 10px; border-bottom:1px solid #dce9e1; font-size:14px; }
+        .receipt-items :is(th,td):not(:first-child) { text-align:right; }
+        .receipt-totals { margin:0 0 22px auto; width:min(100%,340px); }
+        .receipt-totals div {
+            display:flex; justify-content:space-between; gap:12px;
+            padding:10px 0; border-bottom:1px solid #dce9e1; font-size:14px;
+        }
+        .receipt-totals dd { margin:0; }
+        .receipt-totals .receipt-grand-total {
+            color:#075039; font-size:19px; font-weight:800;
+            border-bottom:2px solid #65bb91;
+        }
+        .receipt-collection { margin:0; color:#53695a; font-size:13px; overflow-wrap:anywhere; }
+        html[data-theme="dark"] body.business-dashboard-page .receipt-workspace { background:#252d32; }
+        html[data-theme="dark"] .receipt-paper,
+        html[data-theme="dark"] .receipt-header { background:#303b40; color:#dce9e0; border-color:#53615d; }
+        html[data-theme="dark"] .receipt-parties,
+        html[data-theme="dark"] .receipt-items th { background:#394b42; border-color:#53615d; }
+        html[data-theme="dark"] .receipt-paper :is(.receipt-party-label,.receipt-party-name,.receipt-party-detail,.receipt-brand-caption,.receipt-meta dt,.receipt-items th,.receipt-collection,.receipt-grand-total,.receipt-footer) {
+            color:#dce9e0;
+        }
+        html[data-theme="dark"] .receipt-items td,
+        html[data-theme="dark"] .receipt-totals div { border-color:#53615d; }
         @media (max-width: 640px) {
+            .receipt-meta { grid-template-columns:1fr; }
+            .receipt-items :is(th,td) { padding:9px 5px; font-size:12px; }
             .receipt-workspace {
                 padding-inline: 18px;
             }
@@ -314,9 +392,16 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
             outline-offset: 2px;
         }
         @media print {
+            @page { margin:14mm; }
+            html, body.business-dashboard-page {
+                background:#fff !important; color:#183c30 !important;
+                print-color-adjust:exact; -webkit-print-color-adjust:exact;
+            }
+            .topbar,
             .dashboard-topbar,
             .dashboard-sidebar,
             .sidebar-backdrop,
+            .receipt-workspace .page-header,
             .receipt-toolbar,
             .status-banner-screen {
                 display: none !important;
@@ -325,13 +410,23 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
             .dashboard-main-content {
                 margin: 0 !important;
                 padding: 0 !important;
+                display:block !important;
+                width:100% !important;
+                background:#fff !important;
             }
             .receipt-paper {
                 border: none !important;
+                background:#fff !important;
+                color:#183c30 !important;
                 max-width: 100% !important;
                 box-shadow: none !important;
                 border-radius: 0 !important;
             }
+            .receipt-paper .receipt-header { background:#fff !important; color:#075039 !important; }
+            .receipt-paper .receipt-parties { background:#e5f0df !important; }
+            .receipt-paper :is(.receipt-party-label,.receipt-party-name,.receipt-party-detail,.receipt-brand-caption,.receipt-meta dt,.receipt-items th,.receipt-collection,.receipt-grand-total,.receipt-footer) { color:#18583c !important; }
+            .receipt-paper .receipt-items th { background:#e5f0df !important; }
+            .receipt-header, .receipt-parties, .receipt-items, .receipt-totals { break-inside:avoid; }
         }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
@@ -348,6 +443,12 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
         ?>
 
         <main class="dashboard-main-content receipt-workspace">
+            <header class="page-header">
+                <div class="section-header-title">
+                    <h1>Receipt Details</h1>
+                    <p>Review your transaction receipt and payment information.</p>
+                </div>
+            </header>
             <?php if (session('status')): ?>
                 <div class="status-banner-screen receipt-flash" style="max-width:860px;margin:0 auto 16px;background:#eef6ed;border:1px solid #b9dec0;border-left:3px solid #176b40;color:#143825;padding:12px 16px;font-size:13px;font-weight:600;">
                     <?= e(session('status')) ?>
@@ -357,7 +458,7 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
             <div class="receipt-toolbar">
                 <div class="receipt-toolbar-actions">
                     <a href="<?= route('business.invoices.index') ?>" class="btn-rcp-secondary receipt-action-back">
-                        Back to Receipts
+                        Back
                     </a>
                     <?php if ($invoice->exchange): ?>
                         <a href="<?= route('business.orders.show', $invoice->exchange) ?>" class="btn-rcp-primary receipt-action-track">
@@ -366,12 +467,9 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
                     <?php endif; ?>
                 </div>
                 <div class="receipt-toolbar-actions">
-                    <a href="<?= route('business.invoices.pdf', ['invoice' => $invoice, 'inline' => 1]) ?>" class="btn-rcp-secondary receipt-action-print" target="_blank" rel="noopener" aria-label="Print Receipt (opens PDF in a new tab)">
+                    <button type="button" class="btn-rcp-secondary receipt-action-print" onclick="window.print()">
                         Print Receipt
-                    </a>
-                    <a href="<?= route('business.invoices.pdf', $invoice) ?>" class="btn-rcp-primary receipt-action-download">
-                        Download PDF
-                    </a>
+                    </button>
                 </div>
             </div>
 
@@ -382,10 +480,11 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
                             <img src="/images/figma/ecocycle-leaf.svg" alt="EcoCycle Logo">
                         </span>
                         <div>
-                            <div style="font-size:20px;font-weight:800;">EcoCycle Receipt</div>
-                            <div style="font-size:12px;color:#cde0d3;">EcoCycle Malaysia Marketplace</div>
+                            <div style="font-size:20px;font-weight:800;">EcoCycle</div>
+                            <div class="receipt-brand-caption">Malaysia Marketplace</div>
                         </div>
                     </div>
+                    <div class="receipt-document-title">Receipt</div>
                     <span class="receipt-status-pill" style="padding:5px 12px;border:1px solid #86efac;background:#1d4d34;color:#ffffff;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">
                         <?= e($statusLabel) ?>
                     </span>
@@ -413,54 +512,31 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
                         </div>
                     </div>
 
-                    <table class="receipt-table">
+                    <dl class="receipt-meta">
+                        <div><dt>Receipt ID</dt><dd><?= e($invoice->invoice_number) ?></dd></div>
+                        <div><dt>Purchase Date</dt><dd><?= e($dateFormatted) ?></dd></div>
+                        <div><dt>Payment Reference</dt><dd><?= e($paymentRef) ?></dd></div>
+                        <div><dt>Payment Status</dt><dd><?= e($statusLabel) ?></dd></div>
+                    </dl>
+                    <table class="receipt-items">
+                        <thead>
+                            <tr><th>Description</th><th>Unit Price</th><th>Quantity</th><th>Amount</th></tr>
+                        </thead>
                         <tbody>
                             <tr>
-                                <th>Receipt ID</th>
-                                <td style="font-family:monospace;font-weight:700;"><?= e($invoice->invoice_number) ?></td>
-                            </tr>
-                            <tr>
-                                <th>Payment ID / Reference</th>
-                                <td style="font-family:monospace;"><?= e($paymentRef) ?></td>
-                            </tr>
-                            <tr>
-                                <th>Purchase Date</th>
-                                <td><?= e($dateFormatted) ?></td>
-                            </tr>
-                            <tr>
-                                <th>Item Name</th>
-                                <td style="font-weight:700;"><?= e($invoice->item_name) ?></td>
-                            </tr>
-                            <tr>
-                                <th>Quantity and Unit</th>
-                                <td><?= e($qtyFormatted) ?></td>
-                            </tr>
-                            <tr>
-                                <th>Price per Unit (RM)</th>
+                                <td><?= e($invoice->item_name) ?></td>
                                 <td><?= e($unitPriceFormatted) ?></td>
-                            </tr>
-                            <tr class="receipt-total-row">
-                                <th>Material Subtotal (RM)</th>
+                                <td><?= e($qtyFormatted) ?></td>
                                 <td>RM <?= number_format((float) ($invoice->payment?->material_subtotal ?? ((float) $invoice->quantity * (float) $invoice->unit_price)), 2) ?></td>
-                            </tr>
-                            <tr>
-                                <th>Platform transaction fee (<?= number_format((float) ($invoice->payment?->platform_fee_rate ?? 0), 2) ?>%)</th>
-                                <td>RM <?= number_format((float) ($invoice->payment?->platform_fee_amount ?? 0), 2) ?></td>
-                            </tr>
-                            <tr>
-                                <th>Total Amount (RM)</th>
-                                <td><?= e($totalFormatted) ?></td>
-                            </tr>
-                            <tr>
-                                <th>Collection / Pickup Address</th>
-                                <td><?= e($pickupAddress) ?></td>
-                            </tr>
-                            <tr>
-                                <th>Payment Status</th>
-                                <td style="font-weight:700;color:#15803d;"><?= e($statusLabel) ?></td>
                             </tr>
                         </tbody>
                     </table>
+                    <dl class="receipt-totals">
+                        <div><dt>Material Subtotal</dt><dd>RM <?= number_format((float) ($invoice->payment?->material_subtotal ?? ((float) $invoice->quantity * (float) $invoice->unit_price)), 2) ?></dd></div>
+                        <div><dt>Platform Fee</dt><dd>RM <?= number_format((float) ($invoice->payment?->platform_fee_amount ?? 0), 2) ?></dd></div>
+                        <div class="receipt-grand-total"><dt>Total</dt><dd><?= e($totalFormatted) ?></dd></div>
+                    </dl>
+                    <p class="receipt-collection"><strong>Collection / Pickup Address</strong><br><?= e($pickupAddress) ?></p>
 
                     <div class="receipt-footer">
                         <span>EcoCycle Malaysia &middot; Electronic Transaction Receipt</span>
@@ -470,5 +546,18 @@ $paymentRef = trim((string) ($invoice->payment_reference ?: ($invoice->payment?-
             </div>
         </main>
     </div>
+    <script>
+        document.querySelector('.receipt-action-back')?.addEventListener('click', function (event) {
+            if (!document.referrer || window.history.length < 2) {
+                return;
+            }
+
+            const previousPage = new URL(document.referrer);
+            if (previousPage.origin === window.location.origin && previousPage.href !== window.location.href) {
+                event.preventDefault();
+                window.history.back();
+            }
+        });
+    </script>
 </body>
 </html>

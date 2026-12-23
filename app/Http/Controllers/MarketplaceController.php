@@ -168,7 +168,7 @@ class MarketplaceController extends Controller
         abort_unless(MarketplaceListing::visibleInMarketplace()->whereKey($listing->id)->exists(), 404);
 
         $reviews = MarketplaceReview::query()
-            ->with('reviewer:id,business_name')
+            ->with('reviewer:id,business_name,profile_image')
             ->fromItemBuyers()
             ->where('item_id', $listing->id)
             ->where('seller_business_id', $listing->business_id)
@@ -177,6 +177,7 @@ class MarketplaceController extends Controller
             ->simplePaginate(10)
             ->through(static fn (MarketplaceReview $review): array => [
                 'reviewer' => $review->reviewer?->business_name ?: 'EcoCycle business',
+                'reviewer_image' => $review->reviewer?->profile_image_url,
                 'rating' => $review->rating,
                 'comment' => $review->comment,
                 'date' => $review->created_at ? \App\Services\MalaysiaTimeFormatter::date($review->created_at) : null,

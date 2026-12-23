@@ -15,6 +15,7 @@ $sellerName = $exchange->seller_business_name ?: ($exchange->provider?->business
 $buyerName = $exchange->buyer_business_name ?: ($exchange->requester?->business_name ?: 'Buyer Business');
 $qtyFormatted = rtrim(rtrim(number_format((float) $exchange->quantity, 2, '.', ''), '0'), '.').' '.$exchange->unit;
 $isNoPay = in_array($exchange->resolvedListingType(), ['free', 'lend'], true);
+$isFreeClaim = $exchange->resolvedListingType() === 'free';
 $unitPriceDisplay = $isNoPay ? 'RM 0.00' : ('RM '.number_format((float) $exchange->unit_price, 2).' / '.$exchange->unit);
 $totalDisplay = 'RM '.number_format($isNoPay ? 0.00 : (($isBuyer && $exchange->payment) ? (float) $exchange->payment->amount : (float) $exchange->total_price), 2);
 $itemPhoto = $exchange->item?->getPrimaryImage();
@@ -62,7 +63,7 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
         }
         .od-title {
             margin: 4px 0 6px;
-            color: #14532d;
+            color: #18583c;
             font-family: var(--font-display);
             font-size: clamp(24px, 3vw, 38px);
             line-height: 1.25;
@@ -83,6 +84,8 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
         }
         .od-table td, .od-timeline-item { overflow-wrap: anywhere; }
         .order-workspace { padding-block: clamp(24px, 3vw, 38px) 52px; }
+        body.business-dashboard-page:has(.order-workspace) { background:#eaf1f5; }
+        body.business-dashboard-page .order-workspace { background:#eaf1f5; }
         .order-workspace .od-wrap { width: 100%; max-width: 1180px; }
         .order-page-header {
             display: flex;
@@ -122,8 +125,8 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
             overflow: hidden;
             border: 1px solid #dbe5d8 !important;
             border-radius: 18px !important;
-            background: #fffdf8 !important;
-            box-shadow: 0 10px 26px rgba(56, 43, 35, .07);
+            background: #fff !important;
+            box-shadow: 0 12px 30px rgba(31, 69, 39, .08);
         }
         .od-card-head {
             padding: 14px 18px;
@@ -131,7 +134,7 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
             background: #edf3e9 !important;
         }
         .od-card-head h3 { color: #18583C !important; font-size: 14px; }
-        .od-card-body { padding: clamp(16px, 2.5vw, 22px); background: #fffdf8; }
+        .od-card-body { padding: clamp(16px, 2.5vw, 22px); background: #fff; }
         .order-workspace .od-kind-badge {
             padding: 4px 10px;
             border: 1px solid #d9c9aa;
@@ -230,8 +233,46 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
         }
         .order-workspace .od-btn-primary { border-color: #18583C !important; background: #18583C !important; color: #fff !important; }
         .order-workspace .od-btn-primary:hover { border-color: #382B23 !important; background: #382B23 !important; transform: translateY(-1px); }
-        .order-workspace .od-btn-secondary { border-color: #C5A66B !important; background: #fffdf8 !important; color: #382B23 !important; }
-        .order-workspace .od-btn-secondary:hover { background: #f3ead6 !important; }
+        .order-workspace .od-btn-secondary { border-color: #a3bfa6 !important; background: #fff !important; color: #18583c !important; }
+        .order-workspace .od-btn-secondary:hover { background: #edf3e9 !important; }
+        .order-workspace .order-back-button {
+            background:#18583c !important; border-color:#18583c !important; color:#fff !important;
+        }
+        .order-workspace .order-back-button:hover {
+            background:#12452f !important; border-color:#12452f !important;
+        }
+        .order-workspace .od-table .od-total-row :is(th, td) {
+            background:#e5f0df !important; border-top:1px solid #c8ddc4 !important;
+        }
+        .order-workspace .od-kind-badge--free {
+            background:#e5f0df; border-color:#b9d6c2; color:#18583c;
+        }
+        html[data-theme="dark"] body.business-dashboard-page .order-workspace { background:#252d32 !important; }
+        html[data-theme="dark"] .order-workspace :is(.od-card,.od-card-body,.od-table td) { background:#303b40 !important; color:#dce9e0 !important; }
+        html[data-theme="dark"] .order-workspace :is(.od-card-head,.od-table th,.od-total-row :is(th,td)) { background:#394b42 !important; color:#dce9e0 !important; }
+        html[data-theme="dark"] .order-workspace :is(.od-title,.od-card-head h3,.od-item-name,.order-meta strong,.od-party-name) { color:#dce9e0 !important; }
+        .order-workspace .od-history-body {
+            background:radial-gradient(circle, rgb(45 107 69 / 10%) 1px, transparent 1.8px) 0 0 / 22px 22px, #fff;
+        }
+        .order-workspace .od-action-card--review .od-card-body {
+            background:radial-gradient(circle, rgb(45 107 69 / 10%) 1px, transparent 1.8px) 0 0 / 22px 22px, #fff;
+        }
+        .od-rating-field { border:0; padding:0; margin:0 0 12px; min-width:0; }
+        .od-rating-field legend { margin-bottom:5px; color:#18583c; font-size:12px; font-weight:700; }
+        .od-rating-stars { display:inline-flex; flex-direction:row-reverse; gap:3px; }
+        .od-rating-stars input { position:absolute; width:1px; height:1px; opacity:0; }
+        .od-rating-stars label { cursor:pointer; color:#aab8ae; font-size:30px; line-height:1.2; }
+        .od-rating-stars input:checked ~ label,
+        .od-rating-stars label:hover,
+        .od-rating-stars label:hover ~ label { color:#e5a719; }
+        .od-rating-stars input:focus-visible + label { outline:2px solid #176b40; outline-offset:2px; border-radius:4px; }
+        html[data-theme="dark"] .order-workspace .od-action-card--review .od-card-body {
+            background:radial-gradient(circle, rgb(255 255 255 / 12%) 1px, transparent 1.8px) 0 0 / 22px 22px, #303b40 !important;
+        }
+        html[data-theme="dark"] .od-rating-field legend { color:#dce9e0; }
+        html[data-theme="dark"] .order-workspace .od-history-body {
+            background:radial-gradient(circle, rgb(255 255 255 / 12%) 1px, transparent 1.8px) 0 0 / 22px 22px, #303b40 !important;
+        }
         .order-workspace :is(a, button):focus-visible { outline: 2px solid #C5A66B; outline-offset: 3px; }
         .od-timeline-item { border-left-color: #d9c9aa; }
         .order-workspace .od-timeline-dot { border-radius: 50% !important; border-color: #fffdf8; }
@@ -266,9 +307,9 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                 <div class="order-page-header">
                     <div class="order-page-heading">
                         <a href="<?= route('business.orders.index', ['tab' => $isSeller ? 'sales' : 'purchases']) ?>" class="od-btn-secondary order-back-button">
-                            <?= $isSeller ? 'Back to My Sales' : 'Back to My Purchases' ?>
+                            Back
                         </a>
-                        <h1 class="od-title">Order <?= e($exchange->resolvedOrderReference()) ?></h1>
+                        <h1 class="od-title"><?= $isFreeClaim ? 'Free Claim' : 'Order' ?> <?= e($exchange->resolvedOrderReference()) ?></h1>
                         <p class="order-meta">
                             Role: <strong><?= $isSeller ? 'Seller (Fulfillment)' : 'Buyer' ?></strong> &middot; Current Delivery Status: <strong><?= e($exchange->deliveryStatusLabel()) ?></strong>
                         </p>
@@ -278,8 +319,7 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                             <a href="<?= route('business.orders.checkout', $exchange) ?>" class="od-btn-primary">Proceed to Stripe Checkout</a>
                         <?php endif; ?>
                         <?php if ($exchange->invoice): ?>
-                            <a href="<?= route('business.invoices.show', $exchange->invoice) ?>" class="od-btn-secondary">View Receipt</a>
-                            <a href="<?= route('business.invoices.pdf', $exchange->invoice) ?>" class="od-btn-primary">Download PDF</a>
+                            <a href="<?= route('business.invoices.show', $exchange->invoice) ?>" class="od-btn-primary">View Receipt</a>
                         <?php endif; ?>
                     </div>
                 </div>
@@ -301,8 +341,8 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                     <div>
                         <div class="od-card">
                             <div class="od-card-head">
-                                <h3>Order Summary</h3>
-                                <span class="od-kind-badge">
+                                <h3><?= $isFreeClaim ? 'Claim Summary' : 'Order Summary' ?></h3>
+                                <span class="od-kind-badge <?= $isFreeClaim ? 'od-kind-badge--free' : '' ?>">
                                     <?= e($exchange->listingTypeLabel()) ?>
                                 </span>
                             </div>
@@ -322,9 +362,9 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                                         <tr><th>Order Reference</th><td class="od-order-reference"><?= e($exchange->resolvedOrderReference()) ?></td></tr>
                                         <tr><th>Item Name</th><td><strong><?= e($itemTitle) ?></strong></td></tr>
                                         <tr><th>Quantity &amp; Unit</th><td><?= e($qtyFormatted) ?></td></tr>
-                                        <tr><th>Price per Unit</th><td><?= e($unitPriceDisplay) ?></td></tr>
+                                        <tr><th>Price per Unit</th><td><?= $isFreeClaim ? 'Free (RM 0.00)' : e($unitPriceDisplay) ?></td></tr>
                                         <tr class="od-total-row"><th>Total Amount (RM)</th><td><?= e($totalDisplay) ?></td></tr>
-                                        <tr><th>Payment Status</th><td><span class="od-status-chip"><?= e($exchange->paymentStatusLabel()) ?></span></td></tr>
+                                        <tr><th>Payment Status</th><td><span class="od-status-chip <?= $isFreeClaim ? 'od-status-chip--delivery' : '' ?>"><?= $isFreeClaim ? 'No payment required' : e($exchange->paymentStatusLabel()) ?></span></td></tr>
                                         <tr><th>Delivery Status</th><td><span class="od-status-chip od-status-chip--delivery"><?= e($exchange->deliveryStatusLabel()) ?></span></td></tr>
                                         <tr><th>Fulfillment Method</th><td><?= e(ucfirst($exchange->fulfillment_method ?: 'collection')) ?></td></tr>
                                         <tr><th>Collection / Delivery Address</th><td><?= e($pickupAddress) ?></td></tr>
@@ -450,22 +490,21 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                                     <?php else: ?>
                                         <form method="POST" action="<?= route('business.orders.review', $exchange) ?>">
                                             <?= csrf_field() ?>
-                                            <div class="od-form-field">
-                                                <label for="order_review_rating">Rating (1 to 5 Stars)</label>
-                                                <select id="order_review_rating" name="rating" class="od-input" required>
-                                                    <option value="5">5 Stars — Excellent</option>
-                                                    <option value="4">4 Stars — Good</option>
-                                                    <option value="3">3 Stars — Satisfactory</option>
-                                                    <option value="2">2 Stars — Fair</option>
-                                                    <option value="1">1 Star — Poor</option>
-                                                </select>
-                                            </div>
+                                            <fieldset class="od-rating-field">
+                                                <legend>Rating (1 to 5 Stars)</legend>
+                                                <div class="od-rating-stars">
+                                                    <?php foreach ([5 => 'Excellent', 4 => 'Good', 3 => 'Satisfactory', 2 => 'Fair', 1 => 'Poor'] as $rating => $description): ?>
+                                                        <input type="radio" id="order-rating-<?= $rating ?>" name="rating" value="<?= $rating ?>" <?= $rating === 5 ? 'checked' : '' ?> required>
+                                                        <label for="order-rating-<?= $rating ?>" title="<?= $rating ?> — <?= e($description) ?>" aria-label="<?= $rating ?> stars — <?= e($description) ?>">★</label>
+                                                    <?php endforeach; ?>
+                                                </div>
+                                            </fieldset>
                                             <div class="od-form-field">
                                                 <label for="order_review_comment">Review Comment *</label>
                                                 <textarea id="order_review_comment" name="comment" rows="3" class="od-input" required minlength="3" maxlength="1000" placeholder="Share your feedback on material quality, accuracy, and seller communication..."></textarea>
                                             </div>
                                             <button type="submit" class="od-btn-primary" style="width:100%;justify-content:center;">
-                                                Submit Verified Review
+                                                Submit Review
                                             </button>
                                         </form>
                                     <?php endif; ?>
@@ -479,7 +518,7 @@ $itemPhoto = $exchange->item?->getPrimaryImage();
                                 <h3>Delivery Status History</h3>
                                 <span class="od-event-count"><?= $exchange->statusHistory->count() ?> events</span>
                             </div>
-                            <div class="od-card-body">
+                            <div class="od-card-body od-history-body">
                                 <?php if ($exchange->statusHistory->isNotEmpty()): ?>
                                     <ul class="od-timeline">
                                         <?php foreach ($exchange->statusHistory as $event): ?>

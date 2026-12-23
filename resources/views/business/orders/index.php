@@ -217,7 +217,8 @@ $pageDescription = match ($currentTab) {
         }
         .ord-action-group {
             display: inline-flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            white-space: nowrap;
             align-items: center;
             justify-content: flex-end;
             gap: 8px;
@@ -238,6 +239,50 @@ $pageDescription = match ($currentTab) {
             padding: 48px 24px;
             text-align: center;
         }
+        body.business-dashboard-page:has(.orders-workspace),
+        body.business-dashboard-page .orders-workspace { background:#eaf1f5; }
+        body.business-dashboard-page .orders-workspace { padding-block:clamp(24px, 3vw, 38px) 52px; }
+        .orders-workspace :not(svg):not(svg *) { font-family:Manrope, 'DM Sans', sans-serif; }
+        body.business-dashboard-page .orders-workspace .ord-toolbar {
+            padding:0; background:transparent; border:0;
+            border-radius:0; box-shadow:none;
+        }
+        .orders-workspace .ord-toolbar select {
+            min-height:44px; background:#f6faf7 !important; color:#183c30 !important;
+            border-color:#cbded4 !important; font-weight:600 !important;
+        }
+        body.business-dashboard-page .orders-workspace .ord-results {
+            border:1px solid #dce9e1; border-radius:24px !important;
+            background:#fff; box-shadow:0 12px 32px rgb(30 76 57 / 9%);
+        }
+        body.business-dashboard-page .orders-workspace .ord-results .directory-table {
+            min-width:900px; table-layout:auto; border-collapse:collapse;
+        }
+        body.business-dashboard-page .orders-workspace .ord-results .directory-table :is(th,td) {
+            padding:16px; vertical-align:middle; border-bottom:1px solid #dce9e1;
+        }
+        body.business-dashboard-page .orders-workspace .ord-results .directory-table :is(th,td):last-child {
+            width:1%; white-space:nowrap;
+        }
+        body.business-dashboard-page .orders-workspace .ord-results .directory-table th {
+            background:#e5f0df; color:#315c46; font-size:11px; font-weight:800;
+            text-transform:uppercase; letter-spacing:.06em;
+        }
+        body.business-dashboard-page .orders-workspace .ord-results .directory-table td { color:#183c30; font-size:13px; }
+        body.business-dashboard-page .orders-workspace .ord-results tbody tr { background:#fff; }
+        body.business-dashboard-page .orders-workspace .ord-results tbody tr:nth-child(even) { background:#f2f7f3; }
+        body.business-dashboard-page .orders-workspace .ord-results tbody tr:hover { background:#e5f0df; }
+        body.business-dashboard-page .orders-workspace :is(.ord-tab,.ord-btn-sm,.ord-badge,.ord-type-badge) { border-radius:999px !important; }
+        .orders-workspace .ord-tab { min-height:42px; padding-inline:20px; }
+        .orders-workspace .ord-btn-sm { min-height:38px; padding-inline:14px; font-size:12px; }
+        .orders-workspace .ord-action-receipt { background:#e5f0df !important; border-color:#b9d6c2 !important; color:#18583c !important; }
+        html[data-theme="dark"] body.business-dashboard-page .orders-workspace { background:#252d32 !important; }
+        html[data-theme="dark"] body.business-dashboard-page .orders-workspace :is(.ord-toolbar,.ord-results,.ord-results tbody tr) { background:#303b40; border-color:#53615d; }
+        html[data-theme="dark"] body.business-dashboard-page .orders-workspace .ord-results tbody tr:nth-child(even),
+        html[data-theme="dark"] body.business-dashboard-page .orders-workspace .ord-results .directory-table th { background:#39474a; }
+        html[data-theme="dark"] body.business-dashboard-page .orders-workspace .ord-results .directory-table :is(th,td) { color:#dce9e0; border-color:#53615d; }
+        html[data-theme="dark"] body.business-dashboard-page .orders-workspace .ord-results .directory-table :is(td strong,td span) { color:#dce9e0 !important; }
+        html[data-theme="dark"] body.business-dashboard-page .orders-workspace .page-header :is(h1,p) { color:#dce9e0; }
         @media (max-width: 640px) {
             .orders-workspace .page-header {
                 margin-bottom: 18px;

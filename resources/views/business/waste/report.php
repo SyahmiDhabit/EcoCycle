@@ -12,6 +12,9 @@
     <style>
         .waste-report {
             padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1180px) / 2));
+            min-height:calc(100vh - var(--workspace-topbar-height, 82px));
+            width:100%; max-width:none; box-sizing:border-box;
+            background:#eaf1f5; color:#183c30; font-family:Manrope, 'DM Sans', sans-serif;
         }
         .waste-report .page-header {
             align-items: center;
@@ -22,39 +25,39 @@
             border-bottom: 1px solid #dbe5d8;
         }
         .waste-report .page-header h1 {
-            color: #18583C;
-            font-size: clamp(26px, 3vw, 40px);
-            letter-spacing: -.04em;
+            color:#183c30;
+            font:800 clamp(28px, 3vw, 42px)/1.12 Manrope,sans-serif;
+            letter-spacing:-.045em;
         }
         .waste-report .btn-search {
             min-height: 44px;
             padding: 0 20px;
-            border: 1px solid #18583C;
+            border: 1px solid #075039;
             border-radius: 999px !important;
-            background: #18583C;
+            background: #075039;
             color: #fff;
             font-weight: 700;
             text-decoration: none;
         }
         .waste-report .btn-search:hover {
-            border-color: #382B23;
-            background: #382B23;
+            border-color: #286a50;
+            background: #286a50;
             color: #fff;
         }
         body.business-dashboard-page .waste-report .waste-report-panel {
             overflow: hidden;
             background: #fff;
-            border: 1px solid #dbe5d8;
-            border-radius: 16px !important;
-            box-shadow: 0 8px 24px rgba(31, 69, 39, .06);
+            border: 1px solid #dce9e1;
+            border-radius: 22px !important;
+            box-shadow: 0 14px 34px rgb(30 76 57 / 7%);
         }
         .waste-report-panel h2 {
             margin: 0;
             padding: 12px clamp(16px, 2vw, 24px);
             border-bottom: 1px solid #dbe5d8;
-            border-inline-start: 4px solid #C5A66B;
-            background: #eef3e9;
-            color: #18583C;
+            border-inline-start: 0;
+            background: #e5f0df;
+            color: #183c30;
             font-size: 17px;
         }
         .waste-report-fields {
@@ -67,12 +70,12 @@
         body.business-dashboard-page .waste-report .waste-report-fields > div {
             min-width: 0;
             padding: 12px 14px;
-            border: 1px solid #e8e2d6;
+            border: 1px solid #dce9e1;
             border-radius: 12px !important;
-            background: #FBF9F4;
+            background: #f6faf7;
         }
         .waste-report-fields dt {
-            color: #756b60;
+            color: #687970;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: .045em;
@@ -80,7 +83,7 @@
         }
         .waste-report-fields dd {
             margin: 5px 0 0;
-            color: #382B23;
+            color: #183c30;
             font-size: 13.5px;
             font-weight: 600;
             line-height: 1.5;
@@ -94,7 +97,7 @@
         .waste-tracking-item {
             position: relative;
             padding: 0 0 18px 22px;
-            border-left: 2px solid #e2d9c8;
+            border-left: 2px solid #dce9e1;
             overflow-wrap: anywhere;
         }
         .waste-tracking-item:last-child { border-left-color: transparent; padding-bottom: 0; }
@@ -104,18 +107,23 @@
             top: 2px;
             width: 12px;
             height: 12px;
-            border: 2px solid #FBF9F4;
+            border: 2px solid #fff;
             border-radius: 50% !important;
             background: var(--timeline-color, #18583C);
             outline: 1px solid var(--timeline-color, #18583C);
         }
-        .waste-tracking-item[data-status="in_storage"] { --timeline-color: #C5A66B; }
-        .waste-tracking-item[data-status="scheduled_pickup"] { --timeline-color: #8B7250; }
+        .waste-tracking-item[data-status="in_storage"] { --timeline-color: #b39854; }
+        .waste-tracking-item[data-status="scheduled_pickup"] { --timeline-color: #5488a9; }
         .waste-tracking-item[data-status="sent_to_facility"] { --timeline-color: #18583C; }
         .waste-tracking-item:is([data-status="recycled"], [data-status="composted"]) { --timeline-color: #4f8062; }
         .waste-tracking strong { display: block; font-size: 13px; color: #18583C; }
-        .waste-tracking-meta { margin-top: 4px; font-size: 12px; color: #756b60; line-height: 1.5; }
+        .waste-tracking-meta { margin-top: 4px; font-size: 12px; color: #687970; line-height: 1.5; }
         .waste-tracking-panel { margin-top: 16px; }
+        html[data-theme="dark"] .waste-report { background:#252d32; color:#dce9e0; }
+        html[data-theme="dark"] .waste-report :is(.waste-report-panel,.waste-report-fields > div,.waste-report-panel h2) {
+            background:#303b40; border-color:#53615d; color:#dce9e0;
+        }
+        html[data-theme="dark"] .waste-report :is(.page-header h1,.waste-report-fields dd,.waste-tracking strong) { color:#dce9e0; }
         @media (max-width: 560px) {
             .waste-report .page-header { align-items: flex-start; }
             .waste-report .page-header > a { width: 100%; justify-content: center; }
@@ -137,9 +145,8 @@
             <header class="page-header">
                 <div>
                     <h1>Wastage Item Report</h1>
-                    <p><?= e($record->material_name) ?></p>
                 </div>
-                <a class="btn-search" href="<?= e(route('business.waste.index')) ?>">Back to Waste Monitoring</a>
+                <a class="btn-search" href="<?= e(route('business.waste.index')) ?>">Back</a>
             </header>
             <section class="waste-report-panel" aria-labelledby="waste-record-heading">
                 <h2 id="waste-record-heading">Waste record</h2>

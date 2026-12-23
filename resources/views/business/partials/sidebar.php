@@ -82,9 +82,6 @@ $accountActive = in_array($activeNav, ['reports', 'profile', 'subscription'], tr
                     <a href="/business/inventory" class="sidebar-sublink <?= $activeNav === 'inventory' ? 'active' : '' ?>" title="Manage internal materials and stock">
                         <span>Inventory Items</span>
                     </a>
-                    <a href="/business/inventory?add=1" class="sidebar-sublink" title="Add and analyze a new item">
-                        <span>Add New Item</span>
-                    </a>
                     <a href="/business/helper" class="sidebar-sublink <?= $activeNav === 'helper' ? 'active' : '' ?>" title="EcoCycle Helper & Recycling Centre Locator">
                         <span>EcoCycle Helper</span>
                     </a>
@@ -138,9 +135,6 @@ $accountActive = in_array($activeNav, ['reports', 'profile', 'subscription'], tr
                 <div class="sidebar-submenu" id="submenu-transactions">
                     <a href="/business/transactions" class="sidebar-sublink <?= $activeNav === 'transactions' ? 'active' : '' ?>" title="Track payment history and status">
                         <span>Payment History</span>
-                    </a>
-                    <a href="/business/invoices" class="sidebar-sublink <?= $activeNav === 'invoices' ? 'active' : '' ?>" title="View and download transaction receipts">
-                        <span>Receipts</span>
                     </a>
                     <a href="/business/orders?tab=purchases" class="sidebar-sublink <?= $activeNav === 'purchases' ? 'active' : '' ?>">
                         <span>My Purchases</span>

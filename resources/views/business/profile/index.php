@@ -392,6 +392,23 @@ $activeNav = 'profile'; // Note: removed from sidebar as requested, but kept for
         .profile-workspace :is(.btn-upload-logo-pill, .btn-save-profile, .btn-update-pwd, .btn-toggle-pwd):focus-visible {
             outline-color: var(--profile-gold);
         }
+        body.business-dashboard-page .profile-workspace { background:#eaf1f5; padding-block:clamp(24px, 3vw, 38px) 52px; }
+        body.business-dashboard-page .profile-workspace .profile-panel-card {
+            border-radius:24px !important;
+            border:1px solid #cbded1;
+            box-shadow:0 12px 30px rgb(30 76 57 / 9%);
+        }
+        .profile-workspace :is(.branding-hero-banner,.pwd-checklist,.ssm-document) { border-radius:14px !important; }
+        .profile-workspace .prof-field-group :is(input,select) { border-radius:12px !important; background:#f6faf7; }
+        .profile-workspace .ssm-documents { display:grid; gap:12px; }
+        .profile-workspace .ssm-document { padding:14px; border:1px solid #cbded1; background:#f2f7f3; }
+        .profile-workspace .ssm-document summary { cursor:pointer; color:#18583c; font-weight:700; }
+        .profile-workspace .ssm-document-preview { display:block; width:100%; max-height:420px; margin-top:12px; border:1px solid #cbded1; border-radius:10px; background:#fff; }
+        .profile-workspace iframe.ssm-document-preview { height:380px; }
+        .profile-workspace .ssm-document a { display:inline-block; margin-top:10px; color:#18583c; font-weight:700; }
+        html[data-theme="dark"] body.business-dashboard-page .profile-workspace { background:#252d32; }
+        html[data-theme="dark"] body.business-dashboard-page .profile-workspace :is(.profile-panel-card,.ssm-document,.branding-hero-banner,.pwd-checklist) { background:#303b40; border-color:#53615d; color:#dce9e0; }
+        html[data-theme="dark"] .profile-workspace :is(.ssm-document summary,.ssm-document a) { color:#dce9e0; }
         @media (prefers-reduced-motion: reduce) {
             .profile-workspace :is(.btn-upload-logo-pill, .btn-save-profile, .btn-update-pwd, .btn-toggle-pwd) {
                 transition: none;
@@ -559,7 +576,7 @@ $activeNav = 'profile'; // Note: removed from sidebar as requested, but kept for
                         <div style="margin-top:8px;">
                             <button type="submit" class="btn-save-profile">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                                <span>Save Profile Updates</span>
+                                <span>Save Profile</span>
                             </button>
                         </div>
                     </form>
@@ -625,32 +642,41 @@ $activeNav = 'profile'; // Note: removed from sidebar as requested, but kept for
 
                             <button type="submit" class="btn-update-pwd">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                                <span>Update Account Password</span>
+                                <span>Update Password</span>
                             </button>
                         </form>
                     </div>
 
                     <!-- B2B Accreditation & Verification Badge -->
-                    <div class="accreditation-box">
-                        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
-                            <div style="width:34px;height:34px;border-radius:0;background:#143825;color:#fff;display:grid;place-items:center;flex-shrink:0;">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                            </div>
+                    <section class="profile-panel-card" aria-labelledby="ssm-documents-title">
+                        <div class="profile-card-header">
                             <div>
-                                <strong style="font-size:14px;color:#113624;display:block;">Verified Malaysian B2B Enterprise</strong>
-                                <span style="font-size:11.5px;color:#235839;">Companies Commission of Malaysia (SSM)</span>
+                                <h2 id="ssm-documents-title">Approved SSM Documents</h2>
+                                <p>View your approved registration documents.</p>
                             </div>
                         </div>
-                        <p style="margin:0 0 12px;font-size:12px;color:#355340;line-height:1.55;">
-                            Your business is verified to trade on EcoCycle in Malaysia.
-                        </p>
-                        <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #c8ddc4;padding-top:10px;">
-                            <span style="font-size:12px;font-weight:700;color:#185a36;">Status: Active / Approved</span>
-                            <a href="<?= route('business.application') ?>" style="font-size:12px;color:#176b40;font-weight:700;text-decoration:underline;">
-                                View SSM Documents &rarr;
-                            </a>
+                        <div class="ssm-documents">
+                            <?php foreach (['certificate' => ['SSM Registration Certificate', $business->ssm_certificate_path], 'profile' => ['SSM Business Profile', $business->ssm_profile_path]] as $document => [$label, $path]): ?>
+                                <?php if ($path): ?>
+                                    <?php $documentUrl = route('business.application.document', ['document' => $document, 'view' => 1]); ?>
+                                    <div class="ssm-document">
+                                        <details>
+                                            <summary><?= e($label) ?></summary>
+                                            <?php if (strtolower(pathinfo($path, PATHINFO_EXTENSION)) === 'pdf'): ?>
+                                                <iframe class="ssm-document-preview" src="<?= e($documentUrl) ?>" title="<?= e($label) ?> preview" loading="lazy"></iframe>
+                                            <?php else: ?>
+                                                <img class="ssm-document-preview" src="<?= e($documentUrl) ?>" alt="<?= e($label) ?>" loading="lazy">
+                                            <?php endif; ?>
+                                        </details>
+                                        <a href="<?= e($documentUrl) ?>" target="_blank" rel="noopener">View document &rarr;</a>
+                                    </div>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                            <?php if (! $business->ssm_certificate_path && ! $business->ssm_profile_path): ?>
+                                <p>No SSM documents available.</p>
+                            <?php endif; ?>
                         </div>
-                    </div>
+                    </section>
                 </div>
             </div>
         </main>

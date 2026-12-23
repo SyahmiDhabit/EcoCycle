@@ -107,7 +107,8 @@ class InvoicePdfGenerator
         $headerH = 68.0;
         $headerTopY = self::PAGE_HEIGHT - 40.0;
         $headerBottomY = $headerTopY - $headerH;
-        $ops[] = $this->rect(self::MARGIN, $headerBottomY, $contentWidth, $headerH, [0.078, 0.220, 0.145], [0.078, 0.220, 0.145]);
+        $ops[] = $this->rect(self::MARGIN, $headerBottomY, $contentWidth, $headerH, [1.0, 1.0, 1.0], [0.80, 0.88, 0.82]);
+        $ops[] = $this->rect(self::MARGIN, $headerBottomY, $contentWidth, 3.0, [0.086, 0.396, 0.204], [0.086, 0.396, 0.204]);
 
         // Vector EcoCycle Leaf Logo Box
         $logoX = self::MARGIN + 16.0;
@@ -115,11 +116,12 @@ class InvoicePdfGenerator
         $ops[] = $this->rect($logoX, $logoY, 36.0, 36.0, [1.0, 1.0, 1.0], [0.80, 0.88, 0.82], 0.8);
         $ops[] = $this->drawEcoCycleLeaf($logoX + 5.4, $logoY + 30.6, 25.2);
 
-        $ops[] = $this->text(self::MARGIN + 64.0, $headerBottomY + 38.0, 'EcoCycle Receipt', 'F2', 17.0, [1.0, 1.0, 1.0]);
-        $ops[] = $this->text(self::MARGIN + 64.0, $headerBottomY + 21.0, 'EcoCycle Malaysia Marketplace Transaction Receipt', 'F1', 9.0, [0.82, 0.90, 0.84]);
+        $ops[] = $this->text(self::MARGIN + 64.0, $headerBottomY + 38.0, 'EcoCycle', 'F2', 17.0, [0.078, 0.220, 0.145]);
+        $ops[] = $this->text(self::MARGIN + 64.0, $headerBottomY + 21.0, 'Malaysia Marketplace', 'F1', 9.0, [0.32, 0.41, 0.35]);
 
         // Status label on top right
-        $ops[] = $this->textRight(self::PAGE_WIDTH - self::MARGIN - 16.0, $headerBottomY + 30.0, strtoupper($statusLabel), 'F2', 11.5, [1.0, 1.0, 1.0]);
+        $ops[] = $this->textRight(self::PAGE_WIDTH - self::MARGIN - 16.0, $headerBottomY + 36.0, 'RECEIPT', 'F2', 18.0, [0.078, 0.220, 0.145]);
+        $ops[] = $this->textRight(self::PAGE_WIDTH - self::MARGIN - 16.0, $headerBottomY + 20.0, strtoupper($statusLabel), 'F2', 9.0, [0.086, 0.396, 0.204]);
 
         // 2. Seller & Buyer Information Side-by-Side Boxes
         $infoTopY = $headerBottomY - 16.0;
@@ -129,7 +131,7 @@ class InvoicePdfGenerator
         $infoBottomY = $infoTopY - $infoBoxH;
 
         // Seller Box
-        $ops[] = $this->rect(self::MARGIN, $infoBottomY, $halfW, $infoBoxH, [0.980, 0.988, 0.980], [0.796, 0.835, 0.882], 0.8);
+        $ops[] = $this->rect(self::MARGIN, $infoBottomY, $halfW, $infoBoxH, [0.97, 0.95, 0.87], [0.80, 0.88, 0.82], 0.8);
         $ops[] = $this->text(self::MARGIN + 12.0, $infoTopY - 16.0, 'SELLER INFORMATION', 'F2', 8.5, [0.078, 0.220, 0.145]);
         $ops[] = $this->text(self::MARGIN + 12.0, $infoTopY - 31.0, $this->truncate($sellerName, 36), 'F2', 10.0, [0.059, 0.090, 0.165]);
         $sY = $infoTopY - 45.0;
@@ -143,7 +145,7 @@ class InvoicePdfGenerator
 
         // Buyer Box
         $buyerBoxX = self::MARGIN + $halfW + 12.0;
-        $ops[] = $this->rect($buyerBoxX, $infoBottomY, $halfW, $infoBoxH, [1.0, 1.0, 1.0], [0.796, 0.835, 0.882], 0.8);
+        $ops[] = $this->rect($buyerBoxX, $infoBottomY, $halfW, $infoBoxH, [0.90, 0.94, 0.87], [0.80, 0.88, 0.82], 0.8);
         $ops[] = $this->text($buyerBoxX + 12.0, $infoTopY - 16.0, 'BUYER INFORMATION', 'F2', 8.5, [0.078, 0.220, 0.145]);
         $ops[] = $this->text($buyerBoxX + 12.0, $infoTopY - 31.0, $this->truncate($buyerName, 36), 'F2', 10.0, [0.059, 0.090, 0.165]);
         if ($buyerContact !== '') {
@@ -173,8 +175,8 @@ class InvoicePdfGenerator
             $rowBottomY = $currentTopY - $rowH;
             $isTotalRow = ($label === 'Total Amount (RM)');
 
-            $bg = $isTotalRow ? [0.929, 0.969, 0.933] : ($idx % 2 === 0 ? [1.0, 1.0, 1.0] : [0.980, 0.988, 0.980]);
-            $borderColor = [0.796, 0.835, 0.882];
+            $bg = $isTotalRow ? [0.90, 0.94, 0.87] : [1.0, 1.0, 1.0];
+            $borderColor = [0.80, 0.88, 0.82];
 
             $ops[] = $this->rect(self::MARGIN, $rowBottomY, $labelColW, $rowH, $bg, $borderColor, 0.8);
             $ops[] = $this->rect(self::MARGIN + $labelColW, $rowBottomY, $valColW, $rowH, $bg, $borderColor, 0.8);

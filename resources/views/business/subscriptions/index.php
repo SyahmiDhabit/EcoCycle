@@ -58,7 +58,6 @@ $inMalaysia = static fn ($date): string => \App\Services\MalaysiaTimeFormatter::
             <?php if ($remaining === 0): ?>
                 <p class="subscription-limit" role="status">Your posting allowance is used for this cycle. Existing listings remain visible. Choose a higher plan below to publish another material.</p>
             <?php endif; ?>
-            <p class="subscription-note">Only a reusable material’s first successful marketplace publication uses one posting. Inventory entries, scans, edits, and republishing the same material do not use another posting.</p>
         </section>
 
         <section aria-labelledby="plans-title">
@@ -82,7 +81,6 @@ $inMalaysia = static fn ($date): string => \App\Services\MalaysiaTimeFormatter::
                     </article>
                 <?php endforeach; ?>
             </div>
-            <p class="subscription-note">Payments are manual through Stripe. Renewing early extends your paid period without resetting current posting usage. Upgrading carries your current usage into the new plan.</p>
         </section>
 
         <section class="subscription-panel" aria-labelledby="payment-history-title">
@@ -96,9 +94,9 @@ $inMalaysia = static fn ($date): string => \App\Services\MalaysiaTimeFormatter::
                             <td><?= e($inMalaysia($payment->created_at)) ?></td>
                             <td><?= e($payment->plan?->name ?? ucfirst($payment->plan_code)) ?></td>
                             <td>RM <?= number_format((float) $payment->amount, 2) ?></td>
-                            <td><?= e(ucfirst($payment->status)) ?></td>
+                            <td><span class="subscription-payment-status" data-status="<?= e($payment->status) ?>"><?= e(ucfirst($payment->status)) ?></span></td>
                             <td><?= $payment->billing_starts_at ? e($inMalaysia($payment->billing_starts_at)).' – '.e($inMalaysia($payment->billing_ends_at)) : '—' ?></td>
-                            <td><?php if ($payment->status === 'paid'): ?><a href="<?= e(route('business.subscription.receipt', $payment)) ?>" target="_blank" rel="noopener">View</a> · <a href="<?= e(route('business.subscription.receipt', [$payment, 'download' => 1])) ?>">Download</a><?php else: ?>—<?php endif; ?></td>
+                            <td><?php if ($payment->status === 'paid'): ?><a href="<?= e(route('business.subscription.receipt', $payment)) ?>" target="_blank" rel="noopener">View</a><?php else: ?>—<?php endif; ?></td>
                         </tr>
                     <?php endforeach; ?>
                     <?php if ($payments->isEmpty()): ?><tr><td colspan="6">No subscription payments yet.</td></tr><?php endif; ?>

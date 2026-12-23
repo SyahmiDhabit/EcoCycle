@@ -166,7 +166,66 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
             width: 100%;
             height: 100%;
             object-fit: cover;
+            border-radius:50% !important;
+            clip-path:circle(50%);
         }
+        body.business-dashboard-page .reviews-workspace {
+            background:#eaf1f5;
+            width:100%;
+            max-width:none;
+            min-height:calc(100vh - var(--workspace-topbar-height));
+            min-height:calc(100dvh - var(--workspace-topbar-height));
+            padding-inline:max(clamp(20px, 4vw, 48px), calc((100% - 1180px) / 2));
+            padding-block:clamp(24px, 3vw, 38px) 52px;
+        }
+        .reviews-workspace .rev-kpi-card {
+            border:1px solid #cbded1 !important;
+            border-radius:24px;
+            padding:clamp(20px, 3vw, 30px);
+            background:radial-gradient(circle, rgb(255 255 255 / 16%) 1px, transparent 1.8px) 0 0 / 22px 22px, linear-gradient(135deg, #0b4833, #286b50);
+            box-shadow:0 14px 30px rgb(0 0 0 / 18%);
+            color:#fff;
+        }
+        .reviews-workspace .rev-kpi-card :is(.rev-kpi-label,.rev-kpi-val,span[style]) { color:#fff !important; }
+        .reviews-workspace .rev-kpi-val { font-size:clamp(25px, 3vw, 34px); }
+        .reviews-workspace .rev-rating-summary { align-items:center; }
+        .reviews-workspace .rev-rating-track { background:rgb(255 255 255 / 20%); border-radius:999px; }
+        .reviews-workspace .rev-rating-fill { background:#b7e28a; border-radius:999px; }
+        .reviews-workspace .rev-card {
+            border:1px solid #d4e3d8;
+            border-radius:22px;
+            background:#fff;
+            padding:clamp(18px, 2.5vw, 26px);
+            box-shadow:0 12px 30px rgb(30 76 57 / 9%);
+        }
+        .reviews-workspace .rev-stars {
+            color:#e9a900;
+            font-size:22px;
+            line-height:1.25;
+            letter-spacing:2px;
+        }
+        .reviews-workspace .page-header > .rev-tab {
+            background:#18583c;
+            border-color:#18583c;
+            color:#fff;
+        }
+        .reviews-workspace .page-header > .rev-tab:hover { background:#12452f; color:#fff; }
+        html[data-theme="dark"] body.business-dashboard-page .reviews-workspace { background:#252d32; }
+        html[data-theme="dark"] .reviews-workspace .rev-card { background:#303b40; border-color:#53615d; color:#dce9e0; }
+        html[data-theme="dark"] .reviews-workspace .rev-card :is(p,strong,div,span) { color:#dce9e0 !important; }
+        html[data-theme="dark"] .reviews-workspace .rev-card .rev-stars { color:#f1bb42 !important; }
+        body.business-dashboard-page .reviews-workspace :is(.rev-kpi-card,.rev-card) {
+            border-radius:24px !important;
+            overflow:hidden;
+        }
+        .reviews-workspace :is(.rev-rating-track,.rev-rating-fill) { border-radius:999px !important; }
+        .reviews-workspace .rev-rating-bars li[data-stars="5"] { --rating-color:#f6ca48; }
+        .reviews-workspace .rev-rating-bars li[data-stars="4"] { --rating-color:#eeb632; }
+        .reviews-workspace .rev-rating-bars li[data-stars="3"] { --rating-color:#e4a526; }
+        .reviews-workspace .rev-rating-bars li[data-stars="2"] { --rating-color:#d8921c; }
+        .reviews-workspace .rev-rating-bars li[data-stars="1"] { --rating-color:#c77c14; }
+        .reviews-workspace .rev-rating-bars li[data-stars="0"] { --rating-color:#a8b7aa; }
+        .reviews-workspace .rev-rating-fill { background:var(--rating-color); }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
@@ -225,7 +284,7 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
                         <ul class="rev-rating-bars" aria-labelledby="seller-rating-breakdown">
                             <?php for ($stars = 5; $stars >= 0; $stars--): ?>
                                 <?php $count = $ratingCounts[$stars] ?? 0; ?>
-                                <li>
+                                <li data-stars="<?= $stars ?>">
                                     <span><?= $stars ?> <?= $stars === 1 ? 'star' : 'stars' ?></span>
                                     <span class="rev-rating-track" aria-hidden="true">
                                         <span class="rev-rating-fill" style="width:<?= $reviewCount > 0 ? 100 * $count / $reviewCount : 0 ?>%;"></span>
@@ -309,16 +368,26 @@ $pageTitle = $isSellerView ? 'Received Reviews' : 'Given Reviews';
                     <?php foreach ($submittedReviews as $rev):
                         $itemTitle = $rev->exchange?->item_name ?: ($rev->listing?->name ?: 'Material');
                         $sellerName = $rev->exchange?->seller_business_name ?: ($rev->seller?->business_name ?: 'Seller Business');
+                        $sellerImage = $rev->seller?->profile_image_url;
                         $buyerName = $business->business_name ?: $business->name;
                         $purchaseDate = $rev->exchange?->created_at ? \App\Services\MalaysiaTimeFormatter::date($rev->exchange->created_at) : 'N/A';
                         $stars = str_repeat('★', (int) $rev->rating).str_repeat('☆', max(0, 5 - (int) $rev->rating));
                     ?>
                         <div class="rev-card">
                             <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
-                                <div>
-                                    <strong style="font-size:15px;color:#143825;"><?= e($itemTitle) ?></strong>
-                                    <div style="font-size:12px;color:#475569;margin-top:2px;">
-                                        Seller: <strong><?= e($sellerName) ?></strong> &middot; Buyer: <?= e($buyerName) ?> &middot; Purchase Date: <?= e($purchaseDate) ?>
+                                <div class="rev-buyer-heading">
+                                    <span class="rev-buyer-avatar" aria-hidden="true">
+                                        <?php if ($sellerImage): ?>
+                                            <img src="<?= e($sellerImage) ?>" alt="" loading="lazy">
+                                        <?php else: ?>
+                                            <?= e(mb_strtoupper(mb_substr($sellerName, 0, 1))) ?>
+                                        <?php endif; ?>
+                                    </span>
+                                    <div>
+                                        <strong style="font-size:15px;color:#143825;"><?= e($itemTitle) ?></strong>
+                                        <div style="font-size:12px;color:#475569;margin-top:2px;">
+                                            Seller: <strong><?= e($sellerName) ?></strong> &middot; Buyer: <?= e($buyerName) ?> &middot; Purchase Date: <?= e($purchaseDate) ?>
+                                        </div>
                                     </div>
                                 </div>
                                 <div style="text-align:right;">

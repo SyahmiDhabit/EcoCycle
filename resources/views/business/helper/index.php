@@ -458,14 +458,6 @@ $hasSelected = $selectedItem !== null && is_array($initialAnalysis);
         .helper-workspace {
             padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1180px) / 2));
         }
-        .helper-workspace .page-header {
-            padding: 0;
-            border: 0;
-        }
-        .helper-workspace .page-header h1 {
-            color: #14532d;
-            font-size: clamp(26px, 3vw, 40px);
-        }
         .helper-workspace .helper-card {
             min-width: 0;
             border-radius: 14px;
@@ -683,24 +675,6 @@ $hasSelected = $selectedItem !== null && is_array($initialAnalysis);
         body.business-dashboard-page .helper-workspace {
             padding-top: 30px;
             padding-bottom: 48px;
-        }
-        body.business-dashboard-page .helper-workspace .page-header {
-            margin-bottom: 22px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid #dbe5d8;
-        }
-        body.business-dashboard-page .helper-workspace .page-header h1 {
-            margin-bottom: 6px;
-            color: #18583C;
-            font-size: clamp(28px, 3vw, 38px);
-            letter-spacing: -.04em;
-        }
-        body.business-dashboard-page .helper-workspace .page-header p {
-            max-width: 900px;
-            margin: 0;
-            color: #756b60;
-            font-size: 14px;
-            line-height: 1.55;
         }
         body.business-dashboard-page .helper-workspace > [role="status"] {
             margin-bottom: 18px !important;
@@ -989,6 +963,113 @@ $hasSelected = $selectedItem !== null && is_array($initialAnalysis);
                 height: 280px;
             }
         }
+        body.business-dashboard-page .dashboard-main.helper-workspace {
+            --helper-ink:#183c30;
+            --helper-muted:#687970;
+            --helper-surface:#fff;
+            --helper-border:#dce9e1;
+            --helper-soft:#e5f0df;
+            --helper-blue:#e1effc;
+            --helper-yellow:#fff5dc;
+            --helper-input:#f6faf7;
+            --helper-green:#075039;
+            background:#eaf1f5 !important;
+            color:var(--helper-ink);
+            font-family:Manrope, 'DM Sans', sans-serif;
+        }
+        body.business-dashboard-page .helper-workspace .page-header {
+            border-color:var(--helper-border);
+            margin-bottom:22px;
+            padding-bottom:0;
+            border-bottom:0;
+        }
+        body.business-dashboard-page .helper-workspace .inventory-eyebrow {
+            display:block;
+            color:#387e5d;
+            font:800 11px/1.4 Manrope, sans-serif;
+            letter-spacing:.17em;
+        }
+        body.business-dashboard-page .helper-workspace .page-header h1 {
+            font:800 clamp(28px,3vw,42px)/1.12 Manrope,sans-serif;
+            letter-spacing:-.045em;
+            margin:5px 0 6px;
+            color:#18583C;
+        }
+        body.business-dashboard-page .helper-workspace .page-header p {
+            color:var(--helper-muted);
+            font-size:14px;
+        }
+        body.business-dashboard-page .helper-workspace .helper-card {
+            min-width:0;
+            border:1px solid var(--helper-border);
+            border-radius:22px;
+            background:var(--helper-surface);
+            box-shadow:0 14px 34px rgb(30 76 57 / 7%);
+            overflow:hidden;
+        }
+        body.business-dashboard-page .helper-workspace .helper-card-header {
+            background:var(--helper-soft);
+            border-bottom:1px solid var(--helper-border);
+        }
+        body.business-dashboard-page .helper-workspace :is(.helper-card-title,.guidance-section-title,.facility-name,.helper-welcome-box h3) {
+            color:var(--helper-ink);
+            font-weight:800;
+            letter-spacing:-.025em;
+        }
+        body.business-dashboard-page .helper-workspace :is(.item-select-bar,.selected-item-strip,.guidance-body,.gps-controls,.helper-welcome-box) {
+            background:var(--helper-surface);
+            border-color:var(--helper-border);
+            color:var(--helper-ink);
+        }
+        body.business-dashboard-page .helper-workspace :is(.item-select-bar select,.waste-report-facility-form select) {
+            background:var(--helper-input);
+            border:1px solid var(--helper-border);
+            border-radius:12px !important;
+            color:var(--helper-ink);
+        }
+        body.business-dashboard-page .helper-workspace :is(.btn-directions,.btn-location-ref.active,.map-mode-group .map-mode-btn.active) {
+            background:var(--helper-green);
+            border-color:var(--helper-green);
+            color:#fff;
+            border-radius:999px !important;
+        }
+        body.business-dashboard-page .helper-workspace :is(.btn-directions,.btn-location-ref):enabled:hover {
+            background:#286a50;
+            color:#fff;
+            border-color:#286a50;
+        }
+        body.business-dashboard-page .helper-workspace :is(.guidance-section,.reference-address-box,.facility-card,.waste-report-preview-fields div) {
+            background:var(--helper-input);
+            border:1px solid var(--helper-border) !important;
+            border-radius:14px !important;
+            color:var(--helper-ink);
+        }
+        body.business-dashboard-page .helper-workspace :is(.risk-warning-card,.locator-notice,.suitability-reason-text,.waste-report-preview-header) {
+            background:var(--helper-yellow);
+            border:1px solid var(--helper-border);
+            border-radius:14px;
+            color:var(--helper-ink);
+        }
+        body.business-dashboard-page .helper-workspace .impact-card.blue { background:var(--helper-blue); color:var(--helper-ink); }
+        body.business-dashboard-page .helper-workspace .impact-card.green { background:var(--helper-soft); color:var(--helper-ink); }
+        body.business-dashboard-page .helper-workspace .facility-list { background:var(--helper-input); }
+        body.business-dashboard-page .helper-workspace .facility-card { background:var(--helper-surface); }
+        body.business-dashboard-page .helper-workspace .facility-card.highlighted { background:var(--helper-soft); box-shadow:none; }
+        body.business-dashboard-page .helper-workspace :is(.selected-item-details,.reference-address-text,.guidance-list,.helper-welcome-box p) { color:var(--helper-muted); }
+        body.business-dashboard-page .helper-workspace :is(select,button,a):focus-visible { outline:2px solid #65bb91; outline-offset:3px; }
+        html[data-theme="dark"] body.business-dashboard-page .dashboard-main.helper-workspace {
+            --helper-ink:#dce9e0;
+            --helper-muted:#b7c7c0;
+            --helper-surface:#303b40;
+            --helper-border:#53615d;
+            --helper-soft:#394b42;
+            --helper-blue:#344956;
+            --helper-yellow:#4b4535;
+            --helper-input:#39474a;
+            background:#252d32 !important;
+        }
+        html[data-theme="dark"] body.business-dashboard-page .helper-workspace :is(.guidance-list,.guidance-section-title,.helper-card-title,.facility-name,.reference-address-text) { color:var(--helper-ink); }
+        html[data-theme="dark"] body.business-dashboard-page .helper-workspace .page-header h1 { color:var(--helper-ink); }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
@@ -1087,10 +1168,6 @@ $hasSelected = $selectedItem !== null && is_array($initialAnalysis);
                     <!-- Carried-Forward Analysis & Guidance Details (Direct display, NO CHATBOT) -->
                     <div id="guidance-display-panel" class="guidance-body" style="<?= $hasSelected ? '' : 'display:none;' ?>">
                         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                            <form method="POST" data-helper-action="<?= e(route('business.helper.reanalyze', ['item' => '__item__'])) ?>" action="<?= e(route('business.helper.reanalyze', ['item' => $selectedItem?->id ?? '__item__'])) ?>">
-                                <?= csrf_field() ?>
-                                <button class="btn-directions" type="submit" data-pending-label="Analyzing…">Reanalyze</button>
-                            </form>
                             <form method="POST" data-helper-action="<?= e(route('business.helper.waste-suggestion', ['item' => '__item__'])) ?>" action="<?= e(route('business.helper.waste-suggestion', ['item' => $selectedItem?->id ?? '__item__'])) ?>">
                                 <?= csrf_field() ?>
                                 <button id="helper-generate-waste-report" class="btn-directions" type="submit" data-pending-label="Preparing report…" <?= $hasWasteRecord ? 'disabled' : '' ?>>Generate Waste Report</button>

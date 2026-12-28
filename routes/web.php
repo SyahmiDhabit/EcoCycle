@@ -40,7 +40,7 @@ Route::get('/', function (): View {
         ->visibleInMarketplace()
         ->where('quantity', '>', 0)
         ->whereHas('business', fn ($query) => $query->where('account_status', 'approved'))
-        ->latest()->orderByDesc('id')->limit(6)->get() : collect();
+        ->latest()->orderByDesc('id')->get() : collect();
 
     $mapStates = ['Johor', 'Kedah', 'Kelantan', 'Kuala Lumpur', 'Labuan', 'Melaka', 'Negeri Sembilan', 'Pahang', 'Penang', 'Perak', 'Perlis', 'Putrajaya', 'Sabah', 'Sarawak', 'Selangor', 'Terengganu'];
     $stateNames = array_combine(array_map('strtolower', $mapStates), $mapStates);

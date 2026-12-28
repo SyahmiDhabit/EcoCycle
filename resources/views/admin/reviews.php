@@ -19,9 +19,11 @@
 <?php include resource_path('views/admin/workspace-header.php'); ?>
 <main class="admin-content admin-workspace admin-reviews">
     <?php
-    $adminBackUrl = $company ? route('admin.reviews') : route('admin.dashboard');
-    $adminBackLabel = $company ? 'Back to companies' : 'Back to dashboard';
-    include resource_path('views/admin/back-link.php');
+    if ($company) {
+        $adminBackUrl = route('admin.reviews');
+        $adminBackLabel = 'Back to companies';
+        include resource_path('views/admin/back-link.php');
+    }
     ?>
     <header class="admin-title admin-page-heading">
         <div>

@@ -29,7 +29,6 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
 <body class="admin-page">
 <?php include resource_path('views/admin/workspace-header.php'); ?>
 <main class="admin-content admin-workspace admin-reports">
-    <?php include resource_path('views/admin/back-link.php'); ?>
     <header class="admin-title admin-page-heading">
         <div>
             <h1>Reports &amp; Analytics</h1>
@@ -154,7 +153,7 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
     <section class="reports-panel" aria-labelledby="report-waste-title">
         <div class="reports-section-heading"><h2 id="report-waste-title">Waste quantities</h2><span class="reports-tag">Separated by unit</span></div>
         <p class="reports-help">Recycled / composted is based on the current recorded status. Units are preserved and never added together.</p>
-        <div class="reports-table-scroll"><table class="reports-table">
+        <div class="reports-table-scroll"><table class="reports-table reports-waste-table">
             <caption class="visually-hidden">Waste recorded during the selected period, grouped by unit</caption>
             <thead><tr><th scope="col">Unit</th><th scope="col">Records</th><th scope="col">Recorded quantity</th><th scope="col">Recycled / composted quantity</th></tr></thead>
             <tbody><?php foreach ($wasteByUnit as $unit => $totals) { ?><tr><th scope="row"><?= e($unit) ?></th><td><?= $totals['records'] ?></td><td><?= $formatQuantity($totals['quantity']) ?></td><td><?= $formatQuantity($totals['finalized']) ?></td></tr><?php } ?>
@@ -182,7 +181,7 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
         <p class="reports-print-note">Orders table: page <?= $orders->currentPage() ?> of <?= $orders->lastPage() ?>; <?= $orders->count() ?> of <?= $orders->total() ?> matching orders. Summary totals cover all matching records.</p>
         <div class="reports-table-scroll"><table class="reports-table reports-orders-table">
             <caption class="visually-hidden">Material exchange orders matching the report filters</caption>
-            <thead><tr><th scope="col">Order / created</th><th scope="col">Material</th><th scope="col">Seller / buyer</th><th scope="col">Quantity</th><th scope="col">Order total</th><th scope="col">Order status</th><th scope="col">Payment</th></tr></thead>
+            <thead><tr><th scope="col">Order / created</th><th scope="col">Material</th><th scope="col">Seller / buyer</th><th scope="col">Quantity</th><th scope="col">Order total</th><th scope="col">Order status</th><th scope="col">Payment</th><th scope="col">Receipt</th></tr></thead>
             <tbody><?php foreach ($orders as $order) { ?>
                 <tr>
                     <th scope="row"><?= e($order->resolvedOrderReference()) ?><small><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($order->created_at)) ?></small></th>
@@ -192,9 +191,34 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
                     <td class="reports-nowrap"><?= e(\App\Services\AdminReportDisplay::orderTotal($order)) ?></td>
                     <td><span class="reports-status" data-status="<?= e(\App\Services\AdminReportDisplay::orderStatusKey($order)) ?>"><?= e($order->deliveryStatusLabel()) ?></span></td>
                     <td><span class="reports-status" data-status="<?= e($order->normalizedPaymentStatus()) ?>"><?= e($order->paymentStatusLabel()) ?></span><small><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($order->payment?->paid_at)) ?></small></td>
+                    <td>
+                        <?php if ($receipt = $order->invoice) { ?>
+                            <button type="button" class="reports-receipt-link" aria-haspopup="dialog" aria-label="View receipt <?= e($receipt->invoice_number) ?>" onclick="this.nextElementSibling.showModal()"><?= e($receipt->invoice_number) ?></button>
+                            <dialog class="reports-receipt" aria-labelledby="receipt-title-<?= (int) $receipt->id ?>">
+                                <h2 id="receipt-title-<?= (int) $receipt->id ?>">Receipt <?= e($receipt->invoice_number) ?></h2>
+                                <p><?= e($order->resolvedOrderReference()) ?> · <?= e(\App\Services\MalaysiaTimeFormatter::dateTime($receipt->issued_at)) ?></p>
+                                <dl>
+                                    <?php foreach ([
+                                        'Seller' => $receipt->seller_business_name,
+                                        'Buyer' => $receipt->buyer_business_name,
+                                        'Material' => $receipt->item_name,
+                                        'Quantity' => $receipt->formattedQuantity(),
+                                        'Unit price' => $receipt->formattedUnitPrice(),
+                                        'Platform fee' => 'RM '.number_format((float) $receipt->platform_fee_amount, 2),
+                                        'Total' => $receipt->formattedTotal(),
+                                        'Payment status' => $receipt->statusLabel(),
+                                        'Payment reference' => $receipt->payment_reference,
+                                    ] as $label => $value) { ?>
+                                        <dt><?= e($label) ?></dt><dd><?= e($value ?: '—') ?></dd>
+                                    <?php } ?>
+                                </dl>
+                                <form method="dialog"><button type="submit" class="admin-primary">Close</button></form>
+                            </dialog>
+                        <?php } else { ?>—<?php } ?>
+                    </td>
                 </tr>
             <?php } ?>
-            <?php if ($orders->isEmpty()) { ?><tr><td colspan="7" class="reports-empty">No orders match these filters. Try another period or company.</td></tr><?php } ?></tbody>
+            <?php if ($orders->isEmpty()) { ?><tr><td colspan="8" class="reports-empty">No orders match these filters. Try another period or company.</td></tr><?php } ?></tbody>
         </table></div>
         <?php if ($orders->hasPages()) { ?>
             <nav class="reports-pagination" aria-label="Orders report pages">

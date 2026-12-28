@@ -123,7 +123,6 @@ $unreadNotificationsCount = $unreadNotificationsCount ?? 0;
     </div>
 
     <div id="admin-applications">
-        <?php include resource_path('views/admin/back-link.php'); ?>
         <header class="admin-title admin-page-heading">
             <div>
                 <h1>Business Management</h1>

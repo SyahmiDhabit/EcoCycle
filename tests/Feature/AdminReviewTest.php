@@ -58,19 +58,18 @@ class AdminReviewTest extends TestCase
         $this->assertSame('renamed-admin', $admin->refresh()->name);
     }
 
-    public function test_admin_back_links_return_to_the_dashboard_or_company_list(): void
+    public function test_only_company_detail_pages_show_back_navigation(): void
     {
         $admin = Administrator::create(['name' => 'Navigation admin', 'email' => 'navigation@example.test', 'password' => 'existing123']);
         $company = User::factory()->create(['account_status' => 'approved']);
         $this->actingAs($admin, 'admin');
 
         foreach (['admin.inventory', 'admin.reviews', 'admin.reports', 'admin.settings', 'admin.subscriptions'] as $route) {
-            $this->get(route($route))->assertOk()->assertSee('Back to dashboard')->assertSee('aria-label="Back navigation"', false);
+            $this->get(route($route))->assertOk()->assertDontSee('Back to dashboard')->assertDontSee('aria-label="Back navigation"', false);
         }
-        $this->get(route('admin.dashboard'))->assertOk()->assertSee('Back to dashboard');
-        foreach (['admin.inventory.show', 'admin.reviews.show'] as $route) {
-            $this->get(route($route, $company))->assertOk()->assertSee('Back to companies');
-        }
+        $this->get(route('admin.dashboard'))->assertOk()->assertDontSee('Back to dashboard');
+        $this->get(route('admin.inventory.show', $company))->assertOk()->assertSee('Back to companies');
+        $this->get(route('admin.reviews.show', $company))->assertOk()->assertSee('Back to companies');
     }
 
     public function test_inventory_profile_opens_in_place_on_the_original_inventory_page(): void

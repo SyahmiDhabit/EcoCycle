@@ -19,16 +19,17 @@
 <body class="admin-page">
 <?php include resource_path('views/admin/workspace-header.php'); ?>
 <main class="admin-content admin-workspace admin-inventory">
-    <?php
-    $adminBackUrl = $company ? route('admin.inventory') : route('admin.dashboard');
-$adminBackLabel = $company ? 'Back to companies' : 'Back to dashboard';
-include resource_path('views/admin/back-link.php');
-?>
     <header class="admin-title admin-page-heading">
         <div>
             <h1><?= $company ? e($company->business_name ?: $company->name) : 'Inventory Management' ?></h1>
             <p class="admin-muted"><?= $company ? 'Review stock, purchases and marketplace visibility.' : 'Choose a company to view its inventory.' ?></p>
         </div>
+        <?php if ($company) { ?>
+            <a class="admin-outline admin-back-link" href="<?= e(route('admin.inventory')) ?>">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>
+                Back to companies
+            </a>
+        <?php } ?>
     </header>
 
     <?php if (session('status')) { ?>

@@ -118,3 +118,10 @@
     .admin-reports .reports-orders-table th:nth-child(7) { width: 16%; }
     .admin-reports .reports-status { padding: 2px 4px; font-size: 7pt; }
 }
+
+.reports-receipt-link { padding: 0; background: transparent; border: 0; color: var(--green); font: inherit; text-align: start; text-decoration: underline; cursor: pointer; }
+.reports-receipt { width: min(30rem, 92vw); max-height: 85vh; overflow: auto; padding: 24px; text-align: start; }
+.reports-receipt h2 { margin: 0; }
+.reports-receipt dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; margin: 18px 0; }
+.reports-receipt dt { font-weight: 700; }
+.reports-receipt dd { margin: 0; overflow-wrap: anywhere; }

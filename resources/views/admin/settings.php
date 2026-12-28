@@ -18,7 +18,6 @@
 <body class="admin-page">
 <?php include resource_path('views/admin/workspace-header.php'); ?>
 <main class="admin-content admin-workspace">
-    <?php include resource_path('views/admin/back-link.php'); ?>
     <header class="admin-title admin-page-heading">
         <div>
             <h1>Settings</h1>

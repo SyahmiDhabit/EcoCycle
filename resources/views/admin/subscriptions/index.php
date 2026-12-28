@@ -16,7 +16,6 @@
 <body class="admin-page">
 <?php include resource_path('views/admin/workspace-header.php'); ?>
 <main class="admin-content admin-workspace admin-subscriptions">
-    <?php include resource_path('views/admin/back-link.php'); ?>
     <header class="admin-title admin-page-heading"><div><h1>Subscriptions</h1><p class="admin-muted">Verified subscription revenue, plans and payment history.</p></div></header>
     <div class="subscription-stat-grid">
         <section class="reports-panel subscription-stat"><span>Platform transaction fee revenue</span><strong>RM <?= number_format($platformFeeRevenue, 2) ?></strong></section>
@@ -58,7 +57,7 @@
             <label>To <input type="date" name="to" value="<?= e($filters['to'] ?? '') ?>"></label>
             <button type="submit">Filter</button><a href="<?= e(route('admin.subscriptions')) ?>">Clear</a>
         </form>
-        <div class="subscription-table-wrap"><table class="subscription-table"><thead><tr><th>Business</th><th>Plan</th><th>Amount</th><th>Paid at</th><th>Expiry</th><th>Term</th><th>Payment</th><th>Receipt</th></tr></thead><tbody>
+        <div class="subscription-table-wrap"><table class="subscription-table subscription-payment-table"><thead><tr><th>Business</th><th>Plan</th><th>Amount</th><th>Paid at</th><th>Expiry</th><th>Term</th><th>Payment</th><th>Receipt</th></tr></thead><tbody>
         <?php foreach ($payments as $payment): ?>
             <tr><td><?= e($payment->business?->business_name ?? 'Deleted business') ?></td><td><?= e($payment->plan?->name ?? ucfirst($payment->plan_code)) ?></td><td>RM <?= number_format((float) $payment->amount, 2) ?></td><td><?= e($formatDate($payment->paid_at)) ?></td><td><?= e($formatDate($payment->billing_ends_at)) ?></td><td><?php if ($payment->billing_ends_at): ?><span class="reports-status" data-status="<?= $payment->billing_ends_at->lte($now) ? 'expired' : 'active' ?>"><?= $payment->billing_ends_at->lte($now) ? 'Expired' : 'Active' ?></span><?php else: ?>-<?php endif; ?></td><td><span class="reports-status" data-status="<?= e($payment->status) ?>"><?= e(ucfirst($payment->status)) ?></span></td><td><?php if ($payment->status === 'paid'): ?><a href="<?= e(route('admin.subscriptions.receipt', $payment)) ?>" target="_blank" rel="noopener">View</a> · <a href="<?= e(route('admin.subscriptions.receipt', [$payment, 'download' => 1])) ?>">Download</a><?php else: ?>-<?php endif; ?></td></tr>
         <?php endforeach; ?>

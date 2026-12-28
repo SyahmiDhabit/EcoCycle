@@ -162,7 +162,7 @@ class AdminReportService
     {
         return $this->scopeOrders(MaterialExchange::query(), $filters)
             ->where('created_at', '>=', $start)->where('created_at', '<', $end->addDay())
-            ->with(['provider:id,business_name,name', 'requester:id,business_name,name', 'item:id,name', 'payment'])
+            ->with(['provider:id,business_name,name', 'requester:id,business_name,name', 'item:id,name', 'payment', 'invoice'])
             ->latest()->orderByDesc('id');
     }
 

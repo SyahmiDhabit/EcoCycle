@@ -1,9 +1,16 @@
 <?php
-/** @var \App\Models\User $business */
-/** @var \Illuminate\Pagination\LengthAwarePaginator $orders */
+
+use App\Models\MaterialExchange;
+use App\Models\User;
+use App\Services\MalaysiaTimeFormatter;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\ViewErrorBag;
+
+/** @var User $business */
+/** @var LengthAwarePaginator $orders */
 /** @var string $currentTab */
 /** @var string $selectedDeliveryStatus */
-$errors = $errors ?? session('errors', new \Illuminate\Support\ViewErrorBag());
+$errors = $errors ?? session('errors', new ViewErrorBag);
 $activeNav = $currentTab === 'all' ? 'orders' : $currentTab;
 $pageTitle = match ($currentTab) {
     'sales' => 'My Sales',
@@ -301,6 +308,12 @@ $pageDescription = match ($currentTab) {
                 width: 100%;
             }
         }
+        .orders-workspace .orders-pagination { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:16px 20px; color:var(--text-secondary); font-size:13px; }
+        .orders-workspace .orders-pagination-links { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+        .orders-workspace .orders-page-link { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:36px; min-height:36px; padding:6px 10px; border:1px solid var(--card-border,#d4dfd2); border-radius:10px; color:var(--text-primary); background:var(--surface-white,#fff); text-decoration:none; }
+        .orders-workspace .orders-page-link[aria-current="page"] { background:var(--brand-green,#176b40); color:#fff; border-color:var(--brand-green,#176b40); }
+        .orders-workspace .orders-page-link[aria-disabled="true"] { opacity:.55; }
+        .orders-workspace .orders-page-link svg { width:16px; height:16px; flex:none; }
     </style>
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
@@ -324,32 +337,32 @@ $pageDescription = match ($currentTab) {
                 </div>
             </header>
 
-            <?php if (session('status')): ?>
+            <?php if (session('status')) { ?>
                 <div class="ord-flash-message" style="background:#eef6ed;border:1px solid #b9dec0;border-left:3px solid #176b40;color:#143825;padding:12px 16px;font-size:13px;margin-bottom:18px;font-weight:600;">
                     <?= e(session('status')) ?>
                 </div>
-            <?php endif; ?>
+            <?php } ?>
 
-            <?php if ($errors->any()): ?>
+            <?php if ($errors->any()) { ?>
                 <div class="ord-error-message" style="background:#fff5f4;border:1px solid #fed7d2;border-left:3px solid #b91c1c;color:#b91c1c;padding:12px 16px;font-size:13px;margin-bottom:18px;font-weight:600;">
                     <?= e($errors->first()) ?>
                 </div>
-            <?php endif; ?>
+            <?php } ?>
 
             <div class="ord-toolbar">
                 <form method="GET" action="<?= route('business.orders.index') ?>" style="display:flex;gap:8px;align-items:center;margin:0;">
                     <input type="hidden" name="tab" value="<?= e($currentTab) ?>">
                     <select aria-label="Delivery status" name="delivery_status" onchange="this.form.submit()" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:0;font-size:12.5px;background:#ffffff;color:#0f172a;">
                         <option value="">All Delivery Statuses</option>
-                        <?php foreach (\App\Models\MaterialExchange::DELIVERY_STATUS_LABELS as $statusKey => $statusText): ?>
+                        <?php foreach (MaterialExchange::DELIVERY_STATUS_LABELS as $statusKey => $statusText) { ?>
                             <option value="<?= e($statusKey) ?>" <?= $selectedDeliveryStatus === $statusKey ? 'selected' : '' ?>><?= e($statusText) ?></option>
-                        <?php endforeach; ?>
+                        <?php } ?>
                     </select>
                 </form>
             </div>
 
             <div class="ord-results" role="region" aria-label="Orders" tabindex="0">
-                <?php if ($orders->isNotEmpty()): ?>
+                <?php if ($orders->isNotEmpty()) { ?>
                     <table class="directory-table" style="margin-bottom:0;">
                         <thead>
                             <tr>
@@ -363,7 +376,7 @@ $pageDescription = match ($currentTab) {
                             </tr>
                         </thead>
                         <tbody>
-                            <?php foreach ($orders as $order):
+                            <?php foreach ($orders as $order) {
                                 $isSeller = $order->provider_business_id === $business->id;
                                 $itemTitle = $order->item_name ?: ($order->item?->name ?: ($order->item?->title ?: 'Material #'.$order->item_id));
                                 $sellerName = $order->seller_business_name ?: ($order->provider?->business_name ?: 'Seller');
@@ -390,11 +403,11 @@ $pageDescription = match ($currentTab) {
                                     default => 'ord-type-badge--sell',
                                 };
                                 $isNoPay = in_array($order->resolvedListingType(), ['free', 'lend'], true);
-                            ?>
+                                ?>
                                 <tr>
                                     <td>
                                         <strong style="color:#143825;display:block;"><?= e($itemTitle) ?></strong>
-                                        <span style="font-size:11px;color:#64748b;font-family:monospace;"><?= e($order->resolvedOrderReference()) ?> &middot; <?= $order->created_at ? e(\App\Services\MalaysiaTimeFormatter::date($order->created_at)) : '' ?></span>
+                                        <span style="font-size:11px;color:#64748b;font-family:monospace;"><?= e($order->resolvedOrderReference()) ?> &middot; <?= $order->created_at ? e(MalaysiaTimeFormatter::date($order->created_at)) : '' ?></span>
                                     </td>
                                     <td style="font-size:12.5px;color:#334155;">
                                         <strong><?= $isSeller ? 'Seller' : 'Buyer' ?></strong>
@@ -422,27 +435,27 @@ $pageDescription = match ($currentTab) {
                                             <a href="<?= route('business.orders.show', $order) ?>" class="ord-btn-sm ord-action-manage" style="background:#176b40;border:1px solid #176b40;color:#ffffff;">
                                                 <?= $isSeller ? 'Manage Order' : 'Track Order' ?>
                                             </a>
-                                            <?php if (! $isSeller && $order->isReviewable() && ! $order->review): ?>
+                                            <?php if (! $isSeller && $order->isReviewable() && ! $order->review) { ?>
                                                 <a href="<?= route('business.reviews.index', ['tab' => 'eligible']) ?>" class="ord-btn-sm ord-action-review" style="background:#fef3c7;border:1px solid #f59e0b;color:#92400e;">
                                                     Leave Review
                                                 </a>
-                                            <?php endif; ?>
-                                            <?php if ($order->invoice): ?>
+                                            <?php } ?>
+                                            <?php if ($order->invoice) { ?>
                                                 <a href="<?= route('business.invoices.show', $order->invoice) ?>" class="ord-btn-sm ord-action-receipt" style="background:#ffffff;border:1px solid #cbd5e1;color:#334155;">
                                                     Receipt
                                                 </a>
-                                            <?php endif; ?>
+                                            <?php } ?>
                                         </div>
                                     </td>
                                 </tr>
-                            <?php endforeach; ?>
+                            <?php } ?>
                         </tbody>
                     </table>
 
                     <div style="padding:14px 18px;">
-                        <?= $orders->links()?->toHtml() ?>
+                        <?= $orders->links('business.orders.pagination')?->toHtml() ?>
                     </div>
-                <?php else: ?>
+                <?php } else { ?>
                     <div class="ord-empty-state">
                         <h4 style="margin:0 0 6px;color:#143825;font-size:16px;">No Orders Found</h4>
                         <p style="margin:0 0 18px;color:#64748b;font-size:13px;">
@@ -450,7 +463,7 @@ $pageDescription = match ($currentTab) {
                         </p>
                         <a href="<?= route('business.marketplace') ?>" class="ord-tab active">Browse Marketplace</a>
                     </div>
-                <?php endif; ?>
+                <?php } ?>
             </div>
         </main>
     </div>

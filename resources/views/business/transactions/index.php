@@ -298,6 +298,12 @@
         body.business-dashboard-page .transactions-workspace :is(.trx-tab-btn,.btn-action-sm,.pay-badge,.trx-type-badge,.trx-delivery-badge) { border-radius:999px !important; }
         .transactions-workspace .trx-table-panel[aria-busy="true"] { opacity:.65; }
         .transactions-workspace .trx-table-panel { transition:opacity .18s ease; }
+        .transactions-workspace .orders-pagination { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:16px 20px; color:var(--text-secondary); font-size:13px; }
+        .transactions-workspace .orders-pagination-links { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+        .transactions-workspace .orders-page-link { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:36px; min-height:36px; padding:6px 10px; border:1px solid var(--card-border,#d4dfd2); border-radius:10px; color:var(--text-primary); background:var(--surface-white,#fff); text-decoration:none; }
+        .transactions-workspace .orders-page-link[aria-current="page"] { background:var(--brand-green,#176b40); color:#fff; border-color:var(--brand-green,#176b40); }
+        .transactions-workspace .orders-page-link[aria-disabled="true"] { opacity:.55; }
+        .transactions-workspace .orders-page-link svg { width:16px; height:16px; flex:none; }
         .trx-filter-message:empty { display:none; }
         .trx-filter-message { color:#8b4633; font-size:13px; margin:0 0 12px; }
         html[data-theme="dark"] body.business-dashboard-page .transactions-workspace .directory-table th { background:#39474a; color:#dce9e0; }
@@ -526,9 +532,7 @@
                         </tbody>
                     </table>
 
-                    <div style="padding:16px 20px;">
-                        <?= $exchanges->links()?->toHtml() ?>
-                    </div>
+                    <?= $exchanges->links('business.orders.pagination')?->toHtml() ?>
                 <?php else: ?>
                     <div class="trx-empty-state">
                         <h4 style="margin:0 0 6px;color:#143825;font-size:16px;">No Transactions Yet</h4>

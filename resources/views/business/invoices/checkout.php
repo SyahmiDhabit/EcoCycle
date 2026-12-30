@@ -1,5 +1,9 @@
 <?php
-$errors = $errors ?? session('errors', new \Illuminate\Support\ViewErrorBag());
+
+use App\Services\InvoiceService;
+use Illuminate\Support\ViewErrorBag;
+
+$errors = $errors ?? session('errors', new ViewErrorBag);
 $item = $exchange->item;
 $listingType = $exchange->resolvedListingType();
 $isFree = in_array($listingType, ['free', 'lend'], true) || (float) $exchange->total_price <= 0;
@@ -8,7 +12,7 @@ $qtyFormatted = rtrim(rtrim(number_format((float) $exchange->quantity, 2, '.', '
 $itemName = $exchange->item_name ?: ($exchange->invoice?->item_name ?: ($item?->name ?: ($item?->title ?: 'Material')));
 $itemPhoto = $item ? $item->getPrimaryImage() : null;
 $sellerName = trim((string) ($exchange->seller_business_name ?: ($exchange->provider?->business_name ?: ($exchange->provider?->name ?? 'Seller Business'))));
-$sellerAddressDisplay = trim((string) ($sellerAddress ?? '')) ?: app(\App\Services\InvoiceService::class)->resolveSellerAddress($exchange);
+$sellerAddressDisplay = trim((string) ($sellerAddress ?? '')) ?: app(InvoiceService::class)->resolveSellerAddress($exchange);
 $unitPriceDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $unitPrice, 2).' / '.$exchange->unit;
 
 $rawStatus = $exchange->normalizedPaymentStatus();
@@ -393,8 +397,8 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
     <div class="dashboard-layout">
         <?php
             $activeNav = 'invoices';
-            include resource_path('views/business/partials/sidebar.php');
-        ?>
+include resource_path('views/business/partials/sidebar.php');
+?>
 
         <main class="dashboard-main-content checkout-workspace">
             <header class="page-header">
@@ -404,17 +408,17 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
                 </div>
             </header>
 
-            <?php if (session('status')): ?>
+            <?php if (session('status')) { ?>
                 <div class="pay-notice" role="status">
                     <?= e(session('status')) ?>
                 </div>
-            <?php endif; ?>
+            <?php } ?>
 
-            <?php if ($errors->any()): ?>
+            <?php if ($errors->any()) { ?>
                 <div class="pay-notice pay-notice-error" role="alert">
                     <?= e($errors->first()) ?>
                 </div>
-            <?php endif; ?>
+            <?php } ?>
 
             <div class="pay-card">
                 <div class="pay-card-header">
@@ -430,7 +434,7 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
                         <div class="checkout-seller-address"><?= e($sellerAddressDisplay) ?></div>
                     </div>
 
-                    <?php if ($itemPhoto): ?>
+                    <?php if ($itemPhoto) { ?>
                         <div class="checkout-item-preview">
                             <img class="checkout-item-photo" src="<?= e($itemPhoto) ?>" alt="<?= e($itemName) ?>" loading="lazy">
                             <div>
@@ -438,7 +442,7 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
                                 <div class="checkout-item-meta">Quantity Selected: <strong><?= e($qtyFormatted) ?></strong> &middot; <?= e($unitPriceDisplay) ?></div>
                             </div>
                         </div>
-                    <?php endif; ?>
+                    <?php } ?>
 
                     <table class="pay-table">
                         <tbody>
@@ -483,21 +487,24 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
                         </a>
 
                         <div class="checkout-payment-actions">
-                            <?php if (! $isFree && $exchange->requiresStripePayment() && ! in_array($rawStatus, ['paid', 'refunded'], true)): ?>
+                            <?php if (! $isFree && $exchange->requiresStripePayment() && ! in_array($rawStatus, ['paid', 'refunded'], true)) { ?>
                                 <form method="POST" action="<?= route('business.payments.stripe.checkout', $exchange) ?>" style="margin:0;">
                                     <?= csrf_field() ?>
+                                    <?php if (config('demo.enabled')) { ?>
+                                        <p class="pay-notice">LOCAL DEMO: Simulate this payment locally. No card details, Stripe charge or external email.</p>
+                                    <?php } ?>
                                     <button type="submit" class="btn-pay-primary">
-                                        Continue
+                                        <?= config('demo.enabled') ? 'Simulate payment (Local Demo)' : 'Continue' ?>
                                     </button>
                                 </form>
-                            <?php elseif ($exchange->invoice): ?>
+                            <?php } elseif ($exchange->invoice) { ?>
                                 <a href="<?= route('business.invoices.show', $exchange->invoice) ?>" class="btn-pay-secondary">
                                     View Receipt
                                 </a>
                                 <a href="<?= route('business.invoices.pdf', $exchange->invoice) ?>" class="btn-pay-primary">
                                     Download PDF
                                 </a>
-                            <?php endif; ?>
+                            <?php } ?>
                         </div>
                     </div>
                 </div>

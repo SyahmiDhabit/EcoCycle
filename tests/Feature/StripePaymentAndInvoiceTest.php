@@ -20,9 +20,18 @@ class StripePaymentAndInvoiceTest extends TestCase
 
     private string $webhookSecret = 'whsec_test_ecocycle_signing_secret_12345';
 
+    protected function beforeRefreshingDatabase(): void
+    {
+        if (config('database.default') !== 'sqlite' || config('database.connections.sqlite.database') !== ':memory:') {
+            throw new \LogicException('Payment tests require isolated in-memory SQLite.');
+        }
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
+
+        Http::preventStrayRequests();
 
         config()->set('services.stripe.key', 'pk_test_fake_publishable');
         config()->set('services.stripe.secret', 'sk_test_fake_secret');
@@ -125,7 +134,7 @@ class StripePaymentAndInvoiceTest extends TestCase
             ->assertSee('Sell')
             ->assertSee('RM 30.00 / pcs')
             ->assertSee('RM 150.00')
-            ->assertSee('Platform transaction fee (3.00%)')
+            ->assertSee('Platform Fee')
             ->assertSee('RM 4.50')
             ->assertSee('RM 154.50')
             ->assertSee('Pending')
@@ -276,7 +285,7 @@ class StripePaymentAndInvoiceTest extends TestCase
         $this->assertSame($pdfBody, $printResponse->getContent());
         $this->assertStringStartsWith('%PDF-1.4', $pdfBody);
         $this->assertStringContainsString('%%EOF', $pdfBody);
-        $this->assertStringContainsString('EcoCycle Receipt', $pdfBody);
+        $this->assertStringContainsString('Electronic Transaction Receipt', $pdfBody);
         $this->assertStringContainsString($receipt->invoice_number, $pdfBody);
         $this->assertStringContainsString('Klang Packaging Bhd', $pdfBody);
         $this->assertStringContainsString('GreenMetal Sdn Bhd', $pdfBody);

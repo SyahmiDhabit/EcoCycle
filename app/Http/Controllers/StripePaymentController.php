@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\MaterialExchange;
 use App\Models\Payment;
 use App\Models\User;
+use App\Services\DemoPaymentService;
 use App\Services\InvoiceService;
 use App\Services\PlatformTransactionFeeService;
 use App\Services\StripePaymentService;
@@ -51,8 +52,7 @@ class StripePaymentController extends Controller
 
         $totals = $this->invoiceService->calculateTotals((float) $exchange->quantity, $unitPrice);
         $feeQuote = $this->fees->quote($exchange, $unitPrice, $exchange->created_at);
-        $feeSnapshot = $exchange->payments->first(fn (Payment $payment): bool =>
-            $payment->platform_fee_rate !== null
+        $feeSnapshot = $exchange->payments->first(fn (Payment $payment): bool => $payment->platform_fee_rate !== null
             && $payment->material_subtotal !== null
             && $payment->platform_fee_amount !== null
         );
@@ -81,7 +81,7 @@ class StripePaymentController extends Controller
     /**
      * Initiate a server-side Stripe Checkout Session and redirect buyer to Stripe.
      */
-    public function checkout(Request $request, MaterialExchange $exchange): RedirectResponse
+    public function checkout(Request $request, MaterialExchange $exchange, DemoPaymentService $demoPayments): RedirectResponse
     {
         $this->checkApproved();
         /** @var User $business */
@@ -103,6 +103,12 @@ class StripePaymentController extends Controller
         $cancelUrl = route('business.payments.stripe.cancel', $exchange);
 
         try {
+            if (config('demo.enabled')) {
+                $invoice = $demoPayments->simulate($exchange, $business);
+
+                return redirect()->route('business.invoices.show', $invoice)
+                    ->with('status', 'LOCAL DEMO: Payment simulated. No Stripe charge was made. Your Demo receipt is ready.');
+            }
             $result = $this->stripeService->createCheckoutSession($exchange, $business, $successUrl, $cancelUrl);
         } catch (RuntimeException $e) {
             return back()->withErrors(['payment' => $e->getMessage()]);

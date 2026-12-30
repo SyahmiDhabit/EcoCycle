@@ -1183,7 +1183,6 @@ $activeNav = 'inventory';
     <link rel="stylesheet" href="/css/business/inventory-theme.css?v=<?= filemtime(public_path('css/business/inventory-theme.css')) ?>">
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
-    <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
 </head>
 <body class="business-dashboard-page">
 

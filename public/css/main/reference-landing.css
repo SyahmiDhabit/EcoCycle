@@ -36,7 +36,10 @@ body { background: var(--reference-cream); }
 .site-header .button { min-height: 34px; padding: 8px 14px; font-size: 11px; }
 .site-header .button-quiet { border-color: rgba(255,255,255,.38); color: #fff; }
 .site-header .button-dark { border-color: #d8eb93; background: #d8eb93; color: #173323; }
-.site-header > .site-preferences :is(.site-theme-toggle, summary) { width: 35px; height: 35px; background: #e7f0d4; }
+.site-header > .site-preferences .site-theme-toggle { width: 35px; height: 35px; background: #e7f0d4; }
+@media (min-width: 1161px) {
+    .site-header > .site-preferences { position: relative; right: 8px; }
+}
 
 .hero.wrap {
     background-image: radial-gradient(circle, rgb(198 155 40 / 25%) 1.5px, transparent 2px),

@@ -15,7 +15,6 @@
     <link rel="stylesheet" href="/css/main/lawncare-inspired.css?v=<?= filemtime(public_path('css/main/lawncare-inspired.css')) ?>">
     <link rel="stylesheet" href="/css/main/reference-landing.css?v=<?= filemtime(public_path('css/main/reference-landing.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
-    <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
 </head>
 <body>
 <header class="site-header" id="top">

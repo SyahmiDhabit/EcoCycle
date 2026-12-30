@@ -18,7 +18,6 @@ $emailError = $errors->first('email');
     <link rel="stylesheet" href="/css/site-preferences.css?v=<?= filemtime(public_path('css/site-preferences.css')) ?>">
     <link rel="stylesheet" href="/css/auth/eco-auth.css?v=<?= filemtime(public_path('css/auth/eco-auth.css')) ?>">
     <script src="/js/site-theme.js?v=<?= filemtime(public_path('js/site-theme.js')) ?>"></script>
-    <script src="/js/language-switcher.js?v=<?= filemtime(public_path('js/language-switcher.js')) ?>" defer></script>
 </head>
 <body class="signin-page signin-login signin-recovery">
     <?php $backHref = "/login"; include resource_path("views/components/auth-page-header.php"); ?>

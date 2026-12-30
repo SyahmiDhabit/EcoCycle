@@ -2823,13 +2823,13 @@ body.business-dashboard-page .dashboard-brand .signin-brand-mark {
     border-color:#247247;
     background:#eff6c9;
 }
-body.business-dashboard-page .topbar :is(.sidebar-toggle-btn,.topbar-icon-btn,.site-theme-toggle,.site-language summary) {
+body.business-dashboard-page .topbar :is(.sidebar-toggle-btn,.topbar-icon-btn,.site-theme-toggle) {
     border:1px solid #aac05e;
     border-radius:50%;
     background:#eff6c9;
     color:#173d2a;
 }
-body.business-dashboard-page .topbar :is(.sidebar-toggle-btn,.topbar-icon-btn,.site-theme-toggle,.site-language summary):hover {
+body.business-dashboard-page .topbar :is(.sidebar-toggle-btn,.topbar-icon-btn,.site-theme-toggle):hover {
     border-color:#799c32;
     background:#fff;
     color:#14532d;
@@ -3771,7 +3771,7 @@ body.business-dashboard-page .sidebar-header {
     margin:-1px -1px 0;
     border-radius:0 22px 0 0;
 }
-body.business-dashboard-page .topbar :is(.topbar-icon-btn, .site-theme-toggle, .site-language summary) {
+body.business-dashboard-page .topbar :is(.topbar-icon-btn, .site-theme-toggle) {
     box-sizing:border-box;
     width:38px;
     min-width:38px;

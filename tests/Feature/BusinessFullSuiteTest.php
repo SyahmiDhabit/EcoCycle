@@ -463,7 +463,7 @@ class BusinessFullSuiteTest extends TestCase
             ->assertViewHas('pendingPaymentsCount', 1)->assertViewHas('completedExchangesCount', 1);
     }
 
-    public function test_language_preferences_follow_the_business_and_public_pages(): void
+    public function test_legacy_language_preferences_keep_business_and_public_pages_in_english(): void
     {
         $business = $this->createApprovedBusiness();
         $profile = route('business.profile');
@@ -477,12 +477,18 @@ class BusinessFullSuiteTest extends TestCase
             ->assertSessionHas('locale', 'ms')
             ->assertCookie('ecocycle_locale', 'ms');
 
-        $this->get(route('home'))->assertOk()->assertSee('<html lang="ms">', false);
-        $this->get($profile)->assertOk()->assertSee('<html lang="ms">', false);
+        $this->get(route('home'))->assertOk()->assertSee('<html lang="en">', false)
+            ->assertDontSee('site-language', false)
+            ->assertDontSee('language-switcher.js', false);
+        $this->get($profile)->assertOk()->assertSee('<html lang="en">', false)
+            ->assertDontSee('site-language', false)
+            ->assertDontSee('language-switcher.js', false);
 
         $this->app['session']->forget('locale');
         $this->withCookie('ecocycle_locale', 'ms')->get(route('home'))->assertOk()
-            ->assertSee('<html lang="ms">', false);
+            ->assertSee('<html lang="en">', false)
+            ->assertDontSee('site-language', false)
+            ->assertDontSee('language-switcher.js', false);
     }
 
     public function test_profile_update_and_password_change(): void

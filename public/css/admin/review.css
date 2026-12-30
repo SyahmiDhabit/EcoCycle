@@ -425,13 +425,11 @@
     html[data-theme-scope="admin"][data-theme="dark"] .admin-workspace .admin-stats article:nth-child(1) { --status-accent: #e2bd70; }
     html[data-theme-scope="admin"][data-theme="dark"] .admin-workspace .admin-stats article:nth-child(2) { --status-accent: #85d7a3; }
     html[data-theme-scope="admin"][data-theme="dark"] .admin-workspace .admin-stats article:nth-child(3) { --status-accent: #ffb4ac; }
-    html[data-theme-scope="admin"][data-theme="dark"] .site-preferences :is(.site-theme-toggle, summary, .site-language form) {
+    html[data-theme-scope="admin"][data-theme="dark"] .site-preferences :is(.site-theme-toggle, summary) {
         background: var(--white);
         color: var(--green);
         border-color: var(--line);
     }
-    html[data-theme-scope="admin"][data-theme="dark"] .site-language form button { color: var(--ink); }
-    html[data-theme-scope="admin"][data-theme="dark"] .site-language form button:is(:hover, [aria-current="true"]) { background: var(--surface-subtle); }
     html[data-theme-scope="admin"][data-theme="dark"] .admin-page :is(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid #93ddb0; outline-offset: 3px; }
 }
 

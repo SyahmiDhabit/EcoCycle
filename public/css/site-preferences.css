@@ -1,5 +1,5 @@
 .site-preferences { display: inline-flex; gap: 6px; align-items: center; flex-shrink: 0; }
-.site-preferences :is(.site-theme-toggle, summary) {
+.site-preferences .site-theme-toggle {
     display: grid;
     place-items: center;
     min-width: 36px;
@@ -13,7 +13,7 @@
     cursor: pointer;
     list-style: none;
 }
-.admin-workspace-header .site-preferences :is(.site-theme-toggle, .site-language > summary) {
+.admin-workspace-header .site-preferences .site-theme-toggle {
     width: 42px;
     height: 42px;
     min-width: 42px;
@@ -21,45 +21,14 @@
     border-radius: 50% !important;
 }
 .topbar-right > .site-preferences { gap: inherit; }
-.topbar-right .site-preferences :is(.site-theme-toggle, summary) {
+.topbar-right .site-preferences .site-theme-toggle {
     box-sizing: border-box;
     width: 36px;
 }
-.site-preferences summary::-webkit-details-marker { display: none; }
 .site-theme-toggle svg { display: block; }
 .site-theme-toggle .site-theme-sun, [data-theme="dark"] .site-theme-moon { display: none; }
 [data-theme="dark"] .site-theme-toggle .site-theme-sun { display: block; }
-.site-language { position: relative; }
-.site-language form {
-    position: absolute;
-    z-index: 20;
-    inset: calc(100% + 6px) 0 auto auto;
-    min-width: max-content;
-    display: grid;
-    padding: 4px;
-    margin: 0;
-    background: #fff;
-    border: 1px solid #c5d4c3;
-    box-shadow: 0 6px 16px #14382529;
-}
-.site-language form button {
-    padding: 8px 12px;
-    background: transparent;
-    color: #123020;
-    border: 0;
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-}
-.site-language form button:is(:hover, [aria-current="true"]) { background: #e8f1e7; }
-.site-preferences :is(button, summary):focus-visible { outline: 2px solid #168250; outline-offset: 2px; }
-@media screen {
-    html[data-theme="dark"]:where(:not([data-theme-scope="admin"])):not(:has(> body.business-dashboard-page, > body .hero.wrap)) { filter: invert(1) hue-rotate(180deg); background: #fff; }
-    html[data-theme="dark"]:where(:not([data-theme-scope="admin"])):not(:has(> body.business-dashboard-page, > body .hero.wrap)) :is(img, video, canvas, iframe):not(.leaflet-container *, .gm-style *) {
-        filter: invert(1) hue-rotate(180deg);
-    }
-    html[data-theme="dark"]:where(:not([data-theme-scope="admin"])):not(:has(> body.business-dashboard-page, > body .hero.wrap)) :is(.leaflet-container, .gm-style) { filter: invert(1) hue-rotate(180deg); }
-}
+.site-preferences button:focus-visible { outline: 2px solid #168250; outline-offset: 2px; }
 @media print { .site-preferences { display: none !important; } }
 
 .auth-header-actions, .pending-account { display: flex; align-items: center; gap: 8px; }
@@ -102,4 +71,243 @@
 @media (max-width: 640px) {
     .auth-page-header { gap: 8px; }
     .auth-header-actions .auth-page-back { padding-inline: 8px; }
+}
+
+@media screen {
+    html[data-theme="dark"] {
+        color-scheme: dark;
+        --night-page: #252d32;
+        --night-nav: #29343a;
+        --night-card: #303b40;
+        --night-field: #39474a;
+        --night-text: #e5ede8;
+        --night-muted: #b7c7c0;
+        --night-line: #53615d;
+        --night-green: #91bda0;
+        --night-blue: #9fc5df;
+        --night-gold: #d9c58c;
+    }
+
+    html[data-theme="dark"] body:is(.business-dashboard-page,.admin-page,.signin-page,.signup-page) {
+        --sage-bg: var(--night-page);
+        --sage-card: var(--night-card);
+        --surface-white: var(--night-card);
+        --surface-subtle: var(--night-field);
+        --card-border: var(--night-line);
+        --input-border: var(--night-line);
+        --text-primary: var(--night-text);
+        --text-secondary: var(--night-muted);
+        --text-muted: var(--night-muted);
+        --tag-bg: #304d40;
+        --tag-text: #b3e2c3;
+        color: var(--night-text);
+    }
+
+    html[data-theme="dark"] body :is(.dashboard-layout,.dashboard-main,.dashboard-main-content,.admin-content,.admin-dashboard-overview,.signin-shell,.signup-shell) {
+        color: var(--night-text);
+    }
+
+    html[data-theme="dark"] body :is(.topbar,.sidebar,.admin-workspace-header,.admin-navigation,.auth-page-header,.site-header) {
+        background: var(--night-nav) !important;
+        border-color: var(--night-line) !important;
+        color: var(--night-text) !important;
+    }
+
+    html[data-theme="dark"] body :is(.dashboard-brand,.dashboard-brand-name,.admin-brand,.auth-page-brand,.sidebar-link,.sidebar-group-toggle,.sidebar-sublink,.sidebar-account-wrap) {
+        color: var(--night-text) !important;
+    }
+
+    html[data-theme="dark"] body :is(.site-theme-toggle,.topbar-icon-btn,.sidebar-toggle-btn,.admin-menu-button,.admin-notif-btn,.auth-page-back,.admin-outline,.modal-close,.admin-modal-close) {
+        background: var(--night-field) !important;
+        color: var(--night-text) !important;
+        border-color: var(--night-line) !important;
+    }
+
+    html[data-theme="dark"] body :is(dialog,.modal-dialog,.modal-card,.modal-body,.modal-footer,.modal-content,.admin-modal-body,.admin-modal-footer,.topbar-dropdown,.admin-notif-dropdown,.notification-item,.notification-header,.seller-reviews-content,.application-list,.application-card,.reports-panel,.admin-pending-panel,.admin-stats article,.overview-card,.profile-panel-card,.subscription-panel,.subscription-plan,.report-section-card,.table-section-card,.filter-card,.edit-card,.prep-card,.helper-card,.facility-card,.listing-card,.my-listing-card,.rev-card,.od-card,.pay-card,.trx-kpi-card,.inventory-toolbar,.review-card,.signin-content,.signup-form,.signin-form,.auth-intro-panel) {
+        background-color: var(--night-card) !important;
+        color: var(--night-text) !important;
+        border-color: var(--night-line) !important;
+    }
+
+    html[data-theme="dark"] body :is(.admin-stats article,.admin-pending-panel h2,.subscription-plan.is-current,.subscription-page .subscription-panel:first-of-type,.admin-review-entry,.admin-review-ranking,.admin-pending-panel li,.admin-pending-panel ul,.application-list > h2,.report-section-card,.overview-card,.rev-card,.seller-reviews-content) {
+        background-image: none !important;
+        background-color: var(--night-card) !important;
+        color: var(--night-text) !important;
+    }
+
+    html[data-theme="dark"] body :is(.dashboard-main,.dashboard-main-content,.admin-content,.signin-page,.signup-page,dialog,.modal-body,.signin-content,.signup-form,.auth-intro-panel) :is(h1,h2,h3,h4,label,legend,.card-title,.form-label,.listing-title,.rev-title,.admin-stats strong,.overview-card strong) {
+        color: var(--night-text) !important;
+    }
+    html[data-theme="dark"] body :is(.admin-stats article > span,.page-subtitle,.section-subtitle,.form-hint,.text-muted,.rev-meta,.listing-meta,.report-note,.reports-note,.signin-welcome p,.signin-access-note,.notification-time,.profile-panel-card p,.overview-card small,.admin-content p) {
+        color: var(--night-muted) !important;
+    }
+    html[data-theme="dark"] body :is(input:not([type="submit"],[type="button"],[type="checkbox"],[type="radio"],[type="range"],[type="hidden"],[type="image"]),textarea,select,option) {
+        background-color: var(--night-field) !important;
+        color: var(--night-text) !important;
+        border-color: #70837d !important;
+        accent-color: var(--night-green);
+    }
+    html[data-theme="dark"] body :is(input,textarea)::placeholder { color: var(--night-muted) !important; opacity: 1; }
+    html[data-theme="dark"] body :focus-visible { outline: 2px solid var(--night-blue); outline-offset: 2px; }
+    html[data-theme="dark"] body :is(input,select,textarea,button):disabled { opacity: .72; cursor: not-allowed; }
+    html[data-theme="dark"] body :is(.admin-content,.dashboard-layout,dialog) table :is(th,td) {
+        background: var(--night-card) !important;
+        color: var(--night-text) !important;
+        border-color: var(--night-line) !important;
+    }
+    html[data-theme="dark"] body :is(.admin-content,.dashboard-layout,dialog) table thead th,
+    html[data-theme="dark"] body :is(.admin-content,.dashboard-layout,dialog) table tbody tr:hover > :is(th,td) {
+        background: var(--night-field) !important;
+    }
+    html[data-theme="dark"] body :is(.btn-save-profile,.btn-update-pwd,.subscription-button) {
+        background: var(--night-green) !important;
+        color: #142d21 !important;
+        border-color: transparent !important;
+    }
+    html[data-theme="dark"] body :is(.admin-primary,.site-theme-toggle,.admin-outline,.signin-submit,.btn-primary):enabled:hover { filter: brightness(1.12); }
+    html[data-theme="dark"] body :is(.alert-danger,.alert-error,.signin-error-summary,.admin-danger,.validation-errors,.error-message) {
+        background: #53383e !important;
+        color: #ffd5d5 !important;
+        border-color: #96636b !important;
+    }
+    html[data-theme="dark"] body :is(.signin-field-error,.field-error,.invalid-feedback,[role="alert"] li) { color: #ffc2c2 !important; }
+    html[data-theme="dark"] body :is(.alert-success,.reports-status[data-status="paid"],.reports-status[data-status="approved"],.subscription-status) { background: #294d40 !important; color: #bce6cb !important; }
+    html[data-theme="dark"] body :is(.reports-status[data-status="pending"],.alert-warning,.admin-warning) { background: #504731 !important; color: var(--night-gold) !important; }
+    html[data-theme="dark"] body :is(.sidebar-link,.sidebar-sublink,.sidebar-group-toggle):is(:hover,.active,[aria-current="page"]) { background: #375749 !important; }
+    html[data-theme="dark"] body :is(.signin-register-link,.signin-form,.admin-content td,.dashboard-layout td) a:not([class]) { color: var(--night-blue) !important; }
+}
+
+
+/* One canvas behind the centred layouts. Layered important rules take
+   precedence over legacy page styles, including inline stylesheet overrides. */
+@layer page-canvas {
+    @media screen {
+        html {
+            --page-canvas: #eaf1f5;
+            background: var(--page-canvas) !important;
+        }
+        html[data-theme="dark"] {
+            --page-canvas: var(--night-page);
+        }
+        body {
+            margin: 0;
+            min-height: 100vh !important;
+            min-height: 100dvh !important;
+            background: var(--page-canvas) !important;
+        }
+        html:not([data-theme="dark"]) body {
+            background-image: radial-gradient(ellipse 100% 55vh at 50% 0, rgb(255 255 255 / 24%), transparent) !important;
+        }
+        body > .dashboard-layout,
+        .dashboard-layout > main,
+        body > main,
+        .admin-content > .admin-dashboard-overview,
+        .admin-content > #admin-applications {
+            background: transparent !important;
+        }
+    }
+}
+
+@media screen {
+    :where(main,.dashboard-layout,.admin-content,form,fieldset,section,article,header,dialog) > :where(div,section,article,main,form,fieldset,label) {
+        min-inline-size: 0;
+    }
+    :where(main,dialog,form) :where(h1,h2,h3,h4,p,dd,label,li) { overflow-wrap: anywhere; }
+    :where(main,dialog,form) :where(input,select,textarea,video,canvas) { max-width: 100%; box-sizing: border-box; }
+    :where(main,dialog) img:not(.leaflet-container *, .gm-style *) { max-width: 100%; }
+    body :is(dialog:not(.admin-navigation),.modal-dialog,.admin-modal-dialog,.preview-modal-dialog) {
+        box-sizing: border-box;
+        max-width: min(100%, 96vw) !important;
+        max-height: 92dvh !important;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+    body :is(.modal-body,.admin-modal-body,.seller-reviews-content) { min-height: 0; overflow-y: auto; }
+    :is(.modal-footer,.admin-modal-footer,.filter-actions,.form-actions,.order-actions,.listing-actions,.report-filter-actions,.edit-form-actions,.receipt-toolbar-actions,.pagination-wrap,.admin-actions,.inventory-toolbar,.listing-toolbar,.ord-toolbar,.pay-actions) { flex-wrap: wrap; }
+    :is(.history-table-wrap,.reports-table-scroll,.subscription-table-scroll,.subscription-table-wrap,.table-responsive,.table-scroll,.table-wrapper) {
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-x: auto;
+    }
+    :is(.notification-dropdown,.admin-notif-dropdown) { max-width: calc(100vw - 24px) !important; }
+}
+@media screen and (max-width: 1100px) {
+    body :is(.inventory-catalog-grid,.listing-manage-grid,.listings-grid,.marketplace-grid,.application-catalog,.report-chart-grid,.profile-page-grid,.admin-stats,.subscription-plans,.subscription-stat-grid,.trx-kpi-grid,.info-cards-grid) {
+        grid-template-columns: repeat(auto-fit,minmax(min(100%, 260px),1fr)) !important;
+    }
+    main :where(div,section,article):has(> table) { min-width: 0; max-width: 100%; overflow-x: auto; box-sizing: border-box; }
+    main table :is(button,a.admin-outline) { white-space: nowrap; }
+}
+@media screen and (max-width: 700px) {
+    body :is(.add-grid,.edit-grid,.field-grid,.prof-grid,.business-info-grid,.documents-upload-grid,.filter-grid,.helper-grid,.modal-detail-grid,.od-grid,.od-party-grid,.prep-grid,.publish-summary-grid,.rev-kpi-grid,.rev-review-form-grid,.review-grid,.profile-page-grid,.signup-layout,.admin-stats,.subscription-plans,.report-chart-grid,.form-row,.subscription-stat-grid) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    body :is(.add-grid,.edit-grid,.field-grid,.prof-grid,.modal-detail-grid,.filter-grid,.form-row) > * { grid-column: auto !important; min-width: 0; }
+    body :is(.admin-workspace-header,.topbar,.auth-page-header) { padding-inline: 12px !important; gap: 6px !important; }
+    body :is(.admin-header-start,.admin-header-actions,.topbar-left,.topbar-right,.auth-header-actions,.admin-brand,.dashboard-brand) { gap: 6px !important; }
+    body :is(.admin-brand,.dashboard-brand-name,.auth-page-brand) { font-size: 18px !important; }
+    body :is(.topbar,.admin-workspace-header,.auth-page-header) :is(.brand-mark,.admin-menu-button,.admin-notif-btn,.site-theme-toggle,.topbar-icon-btn,.sidebar-toggle-btn) {
+        width: 38px !important;
+        min-width: 38px !important;
+        height: 38px !important;
+    }
+    body :is(.notification-dropdown,.admin-notif-dropdown) {
+        position: fixed !important;
+        inset: 78px 12px auto auto !important;
+        max-height: calc(100dvh - 94px);
+        overflow-y: auto;
+    }
+    body :is(.admin-workspace,.dashboard-main,.dashboard-main-content) { padding-inline: 14px !important; min-width: 0; box-sizing: border-box; }
+    body :is(.admin-page-heading,.page-header,.receipt-toolbar,.report-header,.form-row,.profile-panel-header) { flex-wrap: wrap; gap: 12px; }
+    body :is(.modal-footer,.admin-modal-footer,.form-actions,.filter-actions) > :is(button,a) { min-height: 42px; max-width: 100%; white-space: normal; }
+}
+
+@media screen {
+    html[data-theme="dark"] body :is(.profile-upload-row,.upload-field,.btn-select-avatar,.company-profile-avatar-circle,.document-row,.outline-button,.prep-analysis-box,.inv-slot-preview-area,.prep-choice-card,.edit-choice-card,.sidebar-scroll-body,.sidebar-nav,.sidebar-group-toggle,.sidebar-link,.pending-header,.auth-page-header,.marketplace-tabs,.map-status,.process-journey-badge,.branding-hero-banner,.pwd-checklist,.btn-upload-logo-pill,.od-card-head,.od-card-body,.review-delivery-tag,.approval-notice-card,.timeline-done,.timeline-current,.timeline-waiting,.prep-card-header,.inv-slot-header,.publish-summary-cell,.selected-item-strip,.impact-card,.risk-warning-card,.reference-address-box,.gps-controls,.history-table-wrap,.waste-report-panel,.activity-status,.plan-name,.mkt-tab-badge,.verified-pill,.company-profile-avatar),
+    html[data-theme="dark"] body.business-dashboard-page main :is(div,section)[style*="background:#fff"] {
+        background: var(--night-field) !important;
+        color: var(--night-text) !important;
+        border-color: var(--night-line) !important;
+    }
+    html[data-theme="dark"] body :is(.signup-form-panel,.form-card,.review-card,.approval-notice-card,.branding-hero-banner,.edit-card,.prep-card,.waste-report-panel,.listing-card,.my-listing-card,.material-card,.od-party-card,.facility-card,.sidebar-scroll-body,.hero-copy,.dashboard-layout td,.admin-content td) :is(h2,h3,h4,label,dt,dd,p,small,em,strong,span:not([class],[style*="background"]),.field-hint,.registration-signin,.edit-hint,.od-party-name,.listing-material-meta,.price-main),
+    html[data-theme="dark"] body :is(.sidebar-group-label,.pending-brand,.signin-field small,.section-header-title p,.report-section-card > p,.review-delivery-tag,.pwd-checklist-title,.od-review-copy,.od-review-date,.od-event-count,.od-timeline-item > div,.impact-card-title,.facility-meta,.overview-eyebrow,.card-description,.card-location,.listing-price,.receipt-empty-state p,.hero-scroll-cue span,.company-map-section h2,.feature-card-number,.admin-marketplace-chart strong,.guidance-section p,.waste-tracking-meta,.mkt-tab-btn span,.inv-slot-header span,.prep-field label,.edit-field label,.edit-card-body > div,.form-card .password-wrap button) {
+        color: var(--night-text) !important;
+    }
+    html[data-theme="dark"] body :is(.required-marker,.form-card .required-marker,.edit-field .required-marker) { color: #ffbaba !important; }
+    html[data-theme="dark"] body :is(.admin-review-star,.od-review-rating,.od-event-count) { color: var(--night-gold) !important; }
+    html[data-theme="dark"] body :is(.admin-marketplace-chart:first-child strong,.hero-copy em,.listing-card .price-main) { color: var(--night-green) !important; }
+    html[data-theme="dark"] body :is(.edit-btn-primary,.admin-primary,.signin-submit,.btn-primary) {
+        background: #246b45 !important;
+        color: white !important;
+    }
+    html[data-theme="dark"] body .sidebar-nav :is(.sidebar-link,.sidebar-group-toggle,.sidebar-sublink):is(:hover,.active,[aria-current="page"]) {
+        background: #375749 !important;
+    }
+
+    html[data-theme="dark"] body.business-dashboard-page main :is(.prep-choice-card,.edit-choice-card):has(input:checked) {
+        background: #305345 !important;
+        border-color: var(--night-green) !important;
+    }
+    html[data-theme="dark"] body.business-dashboard-page main :is(.selected-item-strip strong,.reference-address-box strong,.gps-controls span,.risk-warning-card strong,.facility-card .facility-meta,.od-party-card .od-party-name,.verified-pill,.card-body .listing-price,.edit-field label,.prep-field label,.edit-hint,.prep-hint,.prep-field > span,.prep-analysis-box strong,.prep-analysis-box p,.prep-choice-card strong,.prep-choice-card span,.edit-choice-card strong,.edit-choice-card span,.inv-slot-preview-area span,p[style*="color:#5"],p[style*="color:#5"] strong,div[style*="background:#fff"] > div[style*="font-size:26px"],div[style*="background:#fff"] small),
+    html[data-theme="dark"] body :is(.testimonial-heading span,.btn-select-avatar,.outline-button,.document-row strong,.document-row small,.document-row em,.company-profile-avatar-circle) {
+        color: var(--night-text) !important;
+    }
+    html[data-theme="dark"] body.business-dashboard-page main :is(.ord-badge,.ord-type-badge,.listing-card span[style*="font-size:11px"],.my-listing-card span[style*="background:#dcfce7"]) {
+        background: #304d40 !important;
+        color: #c5ecd3 !important;
+    }
+    html[data-theme="dark"] body.business-dashboard-page main :is(.ord-status-pending,.ord-type-badge--lend) { background: #504731 !important; color: #f6dc97 !important; }
+    html[data-theme="dark"] body.business-dashboard-page main .ord-status-progress { background: #29495a !important; color: #c4e3fa !important; }
+    html[data-theme="dark"] body.business-dashboard-page main .ord-status-cancelled { background: #53383e !important; color: #ffd5d5 !important; }
+
+    html[data-theme="dark"] body.business-dashboard-page :is(#prep_reusable_panel,#reusable_marketplace_panel,.order-workspace .od-party-card),
+    html[data-theme="dark"] body.company-directory-profile-page .company-meta-row .verified-pill {
+        background: var(--night-field) !important;
+        color: var(--night-text) !important;
+        border-color: var(--night-line) !important;
+    }
+    html[data-theme="dark"] body :is(.od-party-label,.od-party-detail,.prep-analysis-box li,.prep-analysis-label,.inventory-workspace .page-header p,.card-body .listing-price span),
+    html[data-theme="dark"] body.business-dashboard-page .facility-card .facility-meta > div {
+        color: var(--night-muted) !important;
+    }
 }

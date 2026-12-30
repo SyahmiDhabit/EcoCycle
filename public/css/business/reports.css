@@ -35,8 +35,7 @@ html[data-theme-scope="business-reports"] { --report-chart-text: #4e6254; --repo
     html[data-theme-scope="business-reports"][data-theme="dark"] .reports-workspace :is(.report-period-range, .report-chart-description) { color: var(--text-secondary); }
     html[data-theme-scope="business-reports"][data-theme="dark"] :is(.topbar, .profile-dropdown) { background: var(--surface-white); color: var(--text-primary); border-color: var(--card-border); }
     html[data-theme-scope="business-reports"][data-theme="dark"] .reports-workspace :is(.inventory-table tr, .inventory-table td, .inventory-table th) { background: transparent !important; color: var(--text-primary) !important; border-color: var(--card-border) !important; }
-    html[data-theme-scope="business-reports"][data-theme="dark"] :is(.site-theme-toggle, .site-language summary, .site-language form) { background: var(--surface-white); color: var(--text-primary); border-color: var(--card-border); }
-    html[data-theme-scope="business-reports"][data-theme="dark"] .site-language form button { color: var(--text-primary); }
+    html[data-theme-scope="business-reports"][data-theme="dark"] :is(.site-theme-toggle) { background: var(--surface-white); color: var(--text-primary); border-color: var(--card-border); }
     html[data-theme-scope="business-reports"][data-theme="dark"] .report-filter-error { color: #ffb4ac; }
 }
 /* Match the Admin Reports visual system without loading its shared Admin styles. */
@@ -66,7 +65,7 @@ html[data-theme-scope="business-reports"] { --report-chart-text: #4e6254; --repo
     }
     html[data-theme-scope="business-reports"] .dashboard-brand .brand-mark { width: 36px; height: 36px; flex-basis: 36px; }
     html[data-theme-scope="business-reports"] .dashboard-brand .brand-mark img { width: 22px; height: 22px; }
-    html[data-theme-scope="business-reports"] .topbar :is(.sidebar-toggle-btn, .topbar-icon-btn, .site-theme-toggle, .site-language summary) {
+    html[data-theme-scope="business-reports"] .topbar :is(.sidebar-toggle-btn, .topbar-icon-btn, .site-theme-toggle) {
         width: 38px;
         height: 38px;
         padding: 0;
@@ -75,7 +74,7 @@ html[data-theme-scope="business-reports"] { --report-chart-text: #4e6254; --repo
         background: var(--surface-white);
         color: var(--brand-green);
     }
-    html[data-theme-scope="business-reports"] .topbar :is(.sidebar-toggle-btn, .topbar-icon-btn, .site-theme-toggle, .site-language summary):hover {
+    html[data-theme-scope="business-reports"] .topbar :is(.sidebar-toggle-btn, .topbar-icon-btn, .site-theme-toggle):hover {
         background: var(--surface-subtle);
     }
     html[data-theme-scope="business-reports"] .reports-workspace {
@@ -208,9 +207,6 @@ html[data-theme-scope="business-reports"] { --report-chart-text: #4e6254; --repo
     html[data-theme-scope="business-reports"] .reports-workspace .inventory-table :is(th, td) { border-color: var(--card-border) !important; }
     html[data-theme-scope="business-reports"] .reports-workspace .report-status { border: 1px solid var(--card-border); border-radius: 5px !important; }
     html[data-theme-scope="business-reports"] :is(.notification-dropdown, .dashboard-sidebar) { background: var(--surface-white); color: var(--text-primary); }
-    html[data-theme-scope="business-reports"] .site-language form { border-radius: 7px !important; }
-    html[data-theme-scope="business-reports"] .site-language form button { color: var(--text-primary); }
-    html[data-theme-scope="business-reports"] .site-language form button:is(:hover, [aria-current="true"]) { background: var(--surface-subtle); }
     html[data-theme-scope="business-reports"] :is(button, a, input, select, summary):focus-visible { outline: 2px solid var(--brand-green); outline-offset: 3px; }
 }
 @media screen and (min-width: 1101px) {
@@ -402,7 +398,7 @@ html[data-theme-scope="business-reports"] { --report-chart-text: #4e6254; --repo
         border-color:#247247;
         background:#eff6c9;
     }
-    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .topbar :is(.sidebar-toggle-btn,.topbar-icon-btn,.site-theme-toggle,.site-language summary) {
+    html[data-theme-scope="business-reports"]:not([data-theme="dark"]) .topbar :is(.sidebar-toggle-btn,.topbar-icon-btn,.site-theme-toggle) {
         border-color:#aac05e;
         border-radius:50% !important;
         background:#eff6c9;

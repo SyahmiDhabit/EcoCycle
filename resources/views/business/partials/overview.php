@@ -60,10 +60,17 @@ $statusColours = [
                 <div class="transaction-axis" aria-hidden="true"><span>RM <?= number_format($chartMaximum, 0) ?></span><span>RM <?= number_format($chartMaximum * .75, 0) ?></span><span>RM <?= number_format($chartMaximum * .5, 0) ?></span><span>RM <?= number_format($chartMaximum * .25, 0) ?></span><span>RM 0</span></div>
             <div class="transaction-chart" role="group" aria-label="Monthly completed sales and purchase amounts in Malaysian ringgit">
                 <?php foreach ($overview['monthly_transactions'] as $month) { ?>
-                    <button type="button" class="chart-month" aria-expanded="false" data-month="<?= e($month['label']) ?>" data-sales="<?= number_format($month['sales'], 2) ?>" data-purchases="<?= number_format($month['purchases'], 2) ?>" data-total="<?= number_format($month['sales'] + $month['purchases'], 2) ?>">
-                        <span class="chart-bars"><span class="chart-bar sales-bar" style="--bar-height:<?= round($month['sales'] / $chartMaximum * 100) ?>%"></span><span class="chart-bar purchases-bar" style="--bar-height:<?= round($month['purchases'] / $chartMaximum * 100) ?>%"></span></span>
+                    <div class="chart-month">
+                        <div class="chart-bars">
+                            <?php foreach (['sales' => 'Sales', 'purchases' => 'Purchases'] as $key => $label) { ?>
+                                <button type="button" class="chart-series" aria-pressed="false"
+                                    aria-label="<?= e($month['label']) ?> · <?= $label ?> RM <?= number_format($month[$key], 2) ?>">
+                                    <span class="chart-bar <?= $key ?>-bar" style="--bar-height:<?= round($month[$key] / $chartMaximum * 100) ?>%"></span>
+                                </button>
+                            <?php } ?>
+                        </div>
                         <span class="chart-month-label"><?= e($month['label']) ?></span>
-                    </button>
+                    </div>
                 <?php } ?>
             </div>
             </div>

@@ -5,14 +5,14 @@
     const chart = overview.querySelector('.transaction-chart');
     const detail = overview.querySelector('.chart-detail');
     if (chart && detail) {
-        chart.querySelectorAll('.chart-month').forEach((month) => {
-            month.addEventListener('click', () => {
-                const wasOpen = month.getAttribute('aria-expanded') === 'true';
-                chart.querySelectorAll('.chart-month').forEach((item) => item.setAttribute('aria-expanded', 'false'));
-                detail.hidden = wasOpen;
-                if (wasOpen) return;
-                month.setAttribute('aria-expanded', 'true');
-                detail.textContent = `${month.dataset.month} · Sales RM ${month.dataset.sales} · Purchases RM ${month.dataset.purchases} · Total RM ${month.dataset.total}`;
+        const bars = chart.querySelectorAll('.chart-series');
+        bars.forEach((bar) => {
+            bar.addEventListener('click', () => {
+                const selected = bar.getAttribute('aria-pressed') === 'true';
+                bars.forEach((item) => item.setAttribute('aria-pressed', 'false'));
+                detail.hidden = selected;
+                detail.textContent = selected ? '' : bar.getAttribute('aria-label');
+                if (!selected) bar.setAttribute('aria-pressed', 'true');
             });
         });
     }

@@ -45,7 +45,7 @@ body.business-dashboard-page .dashboard-main.business-directory { background: #e
 .transaction-chart { height:190px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; border-bottom:1px solid #dce9e2; background:repeating-linear-gradient(to top,transparent 0,transparent 47px,#e9f0ec 48px); }
 .chart-month { display:flex; flex-direction:column; align-items:center; min-width:0; }
 .chart-bars { height:160px; width:100%; display:flex; align-items:flex-end; justify-content:center; gap:5px; }
-.chart-bar { display:block; width:min(30%,26px); min-height:2px; height:var(--bar-height); border-radius:7px 7px 0 0; transform-origin:bottom; animation:overview-bar .8s ease-out both; cursor:help; }
+.chart-bar { display:block; width:min(60%,26px); min-height:2px; height:var(--bar-height); border-radius:7px 7px 0 0; transform-origin:bottom; animation:overview-bar .8s ease-out both; cursor:pointer; }
 .sales-bar { background:#075039; }
 .purchases-bar { background:#65bb91; }
 .chart-month-label { padding-top:5px; color:var(--overview-muted); font-size:10px; text-align:center; white-space:nowrap; }
@@ -146,14 +146,43 @@ body.business-dashboard-page .workspace-overview .kpi-sales {
 .workspace-overview .kpi-icon:has(svg) { width:42px; height:42px; }
 .workspace-overview .kpi-icon svg { width:25px; height:25px; }
 .workspace-overview .kpi-icon.recycle-icon { width:42px; height:42px; font:26px/1 'Segoe UI Symbol', 'DejaVu Sans', sans-serif; }
-body.business-dashboard-page .workspace-overview button.chart-month {
-    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
-    min-width:0; width:100%; padding:0; border:0; background:transparent; color:inherit; cursor:pointer;
+.transactions-card { position: relative; }
+.workspace-overview .transaction-chart .chart-bars { gap:0; }
+body.business-dashboard-page .workspace-overview button.chart-series {
+    display:flex;
+    align-items:flex-end;
+    width:50%;
+    min-width:0;
+    height:100%;
+    padding:0 2px;
+    border:0;
+    background:transparent;
+    cursor:pointer;
 }
-body.business-dashboard-page .workspace-overview button.chart-month:focus-visible,
-body.business-dashboard-page .workspace-overview button.chart-month[aria-expanded="true"] { outline:2px solid #65bb91; outline-offset:2px; border-radius:8px; }
-.chart-detail { margin-top:14px; padding:11px 14px; border-radius:12px; background:#e5f0df; color:#183c30; font-size:12px; font-weight:600; }
-html[data-theme="dark"] .chart-detail { background:#39474a; color:#dce9e0; }
+.chart-series:first-child { justify-content:flex-end; }
+.chart-series:last-child { justify-content:flex-start; }
+.chart-series:is(:focus-visible,[aria-pressed="true"]) .chart-bar {
+    outline:2px solid var(--overview-ink);
+    outline-offset:2px;
+}
+.transactions-card .chart-detail {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:1;
+    pointer-events:none;
+    width:max-content;
+    max-width:90%;
+    padding:8px 12px;
+    border-radius:10px;
+    background:#143d2b;
+    color:#fff;
+    box-shadow:0 4px 14px rgb(15 50 35 / 18%);
+    font:700 13px/1.4 'DM Sans',sans-serif;
+    font-variant-numeric:tabular-nums;
+}
+html[data-theme="dark"] .transactions-card .chart-detail { background:#bce6cb; color:#143d2b; }
 body.business-dashboard-page main.business-directory .directory-header { margin:36px 0 20px; }
 body.business-dashboard-page main.business-directory .directory-header h1 {
     margin:0 0 6px; color:var(--overview-ink, #183c30); font:800 clamp(28px,3vw,42px)/1.12 Manrope,sans-serif; letter-spacing:-.045em;

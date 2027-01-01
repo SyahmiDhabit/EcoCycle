@@ -276,7 +276,7 @@ class StripePaymentAndInvoiceTest extends TestCase
         $this->assertSame($pdfBody, $printResponse->getContent());
         $this->assertStringStartsWith('%PDF-1.4', $pdfBody);
         $this->assertStringContainsString('%%EOF', $pdfBody);
-        $this->assertStringContainsString('EcoCycle Receipt', $pdfBody);
+        $this->assertStringContainsString('EcoCycle Malaysia - Electronic Transaction Receipt', $pdfBody);
         $this->assertStringContainsString($receipt->invoice_number, $pdfBody);
         $this->assertStringContainsString('Klang Packaging Bhd', $pdfBody);
         $this->assertStringContainsString('GreenMetal Sdn Bhd', $pdfBody);

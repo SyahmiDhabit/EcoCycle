@@ -11,6 +11,19 @@ class BusinessNotificationTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_showcase_mail_only_allows_the_test_recipient_and_never_redirects_other_mail(): void
+    {
+        config(['mail.default' => 'resend', 'mail.mailers.resend.test_recipient' => 'owner@example.org']);
+        $message = (new \Symfony\Component\Mime\Email)->to('buyer@example.org');
+        $event = new \Illuminate\Mail\Events\MessageSending($message);
+        $this->assertFalse(event($event, [], true));
+        $this->assertSame('buyer@example.org', $message->getTo()[0]->getAddress());
+        $message->to('owner@example.org');
+        $this->assertNull(event($event, [], true));
+        $message->bcc('buyer@example.org');
+        $this->assertFalse(event($event, [], true));
+    }
+
     public function test_opening_one_notification_only_marks_that_notification_as_read(): void
     {
         $business = User::factory()->create(['account_status' => 'approved']);

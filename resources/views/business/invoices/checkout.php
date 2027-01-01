@@ -462,7 +462,7 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
                                 <td>RM <?= number_format((float) $feeQuote['subtotal'], 2) ?></td>
                             </tr>
                             <tr class="checkout-fee-row">
-                                <th>Platform Fee</th>
+                                <th>Platform transaction fee (<?= number_format((float) $feeQuote['rate'], 2) ?>%)</th>
                                 <td>RM <?= number_format((float) $feeQuote['fee'], 2) ?></td>
                             </tr>
                             <tr class="checkout-total-row">
@@ -486,7 +486,7 @@ $totalDisplay = 'RM '.number_format($isFree ? 0.00 : (float) $feeQuote['total'],
                                 <form method="POST" action="<?= route('business.payments.stripe.checkout', $exchange) ?>" style="margin:0;">
                                     <?= csrf_field() ?>
                                     <button type="submit" class="btn-pay-primary">
-                                        Continue
+                                        Proceed to Stripe Checkout
                                     </button>
                                 </form>
                             <?php elseif ($exchange->invoice): ?>

@@ -63,6 +63,7 @@ return [
 
         'resend' => [
             'transport' => 'resend',
+            'test_recipient' => env('RESEND_TEST_RECIPIENT'),
         ],
 
         'sendmail' => [

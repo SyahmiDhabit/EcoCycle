@@ -15,7 +15,7 @@ class AuthenticationTest extends TestCase
     {
         $this->get(route('login'))
             ->assertOk()
-            ->assertSee('Welcome back.')
+            ->assertSee('Welcome Back!')
             ->assertSee('Sign In')
             ->assertSee('Email or Username')
             ->assertSee('name="identifier"', false)
@@ -59,7 +59,7 @@ class AuthenticationTest extends TestCase
         $this->assertAuthenticatedAs($user);
         $this->get(route('business.pending'))
             ->assertOk()
-            ->assertSee('Waiting for Admin Approval');
+            ->assertSee('Application Under Review');
 
         // Blocked from accessing the dashboard directly
         $this->get(route('business.dashboard'))

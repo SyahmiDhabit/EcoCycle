@@ -88,8 +88,8 @@ class BusinessRegistrationTest extends TestCase
 
         $this->get(route('business.pending'))
             ->assertOk()
-            ->assertSee('Waiting for Admin Approval')
-            ->assertSee('Your business application has been submitted and is pending administrator review.');
+            ->assertSee('Application Under Review')
+            ->assertSee('Our team is currently reviewing your application.');
 
         // Unapproved business cannot bypass approval to access dashboard
         $this->get(route('business.dashboard'))

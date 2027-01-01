@@ -89,7 +89,7 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
         <p class="reports-print-filters">Company: <?= e($selectedCompany ? ($selectedCompany->business_name ?: $selectedCompany->name) : 'All companies') ?> | Order status: <?= e(isset($filters['order_status']) ? \App\Models\MaterialExchange::formatDeliveryStatus($filters['order_status']) : 'All statuses') ?> | Payment status: <?= e(isset($filters['payment_status']) ? \App\Services\AdminReportDisplay::paymentFilterLabel($filters['payment_status']) : 'All statuses') ?></p>
     </section>
 
-    <section class="reports-overview" aria-label="Overview">
+    <section class="reports-overview analytics-cards" aria-label="Overview">
         <article class="reports-metric">
             <span class="reports-metric-label">New companies</span><strong><?= number_format($metrics['businesses']) ?></strong>
             <p>Registered in this period</p>
@@ -117,7 +117,7 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
     <p class="reports-help reports-basis">Orders and materials use their creation date; payments use the payment's <code>paid_at</code>; waste uses <code>recorded_at</code>. Company statuses are current. Free, lending, cancelled and refunded orders are excluded from paid trading value. Each order is counted once; invoices are not added to payments.</p>
     <?php if ($metrics['missingPayments'] > 0) { ?><div class="reports-warning" role="status"><?= $metrics['missingPayments'] ?> order(s) marked paid have no usable paid payment record, payment date or currency and are excluded from trading value.</div><?php } ?>
 
-    <section class="reports-charts" aria-label="Activity charts">
+    <section class="reports-charts analytics-cards" aria-label="Activity charts">
         <article class="reports-panel reports-trend">
             <div class="reports-section-heading"><h2>Transaction activity</h2><span class="reports-tag">By <?= e($trendInterval) ?></span></div>
             <p class="reports-help">Orders created and payments recorded in the selected period. A payment may relate to an earlier order.</p>
@@ -167,7 +167,7 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
             <caption class="visually-hidden">Completed exchanges by material listing and unit</caption>
             <thead><tr><th scope="col">Material listing</th><th scope="col">Transactions</th><th scope="col">Quantity</th><th scope="col">Unit</th></tr></thead>
             <tbody><?php foreach ($mostTradedMaterials as $material) { ?>
-                <tr><th scope="row"><?= e($material['material']) ?><?php if ($material['item_id']) { ?><small>Listing #<?= (int) $material['item_id'] ?></small><?php } ?></th>
+                <tr><th scope="row"><?= e($material['material']) ?></th>
                     <td><?= number_format($material['transactions']) ?></td><td><?= $formatQuantity($material['quantity']) ?></td><td><?= e($material['unit']) ?></td></tr>
             <?php } ?>
             <?php if ($mostTradedMaterials === []) { ?><tr><td colspan="4" class="reports-empty" role="status">No completed trades match this period and filters.</td></tr><?php } ?></tbody>
@@ -192,27 +192,8 @@ $selectedCompany = empty($filters['business_id']) ? null : $businessOptions->fir
                     <td><span class="reports-status" data-status="<?= e($order->normalizedPaymentStatus()) ?>"><?= e($order->paymentStatusLabel()) ?></span><small><?= e(\App\Services\MalaysiaTimeFormatter::dateTime($order->payment?->paid_at)) ?></small></td>
                     <td>
                         <?php if ($receipt = $order->invoice) { ?>
-                            <button type="button" class="reports-receipt-link" aria-haspopup="dialog" aria-label="View receipt <?= e($receipt->invoice_number) ?>" onclick="this.nextElementSibling.showModal()"><?= e($receipt->invoice_number) ?></button>
-                            <dialog class="reports-receipt" aria-labelledby="receipt-title-<?= (int) $receipt->id ?>">
-                                <h2 id="receipt-title-<?= (int) $receipt->id ?>">Receipt <?= e($receipt->invoice_number) ?></h2>
-                                <p><?= e($order->resolvedOrderReference()) ?> · <?= e(\App\Services\MalaysiaTimeFormatter::dateTime($receipt->issued_at)) ?></p>
-                                <dl>
-                                    <?php foreach ([
-                                        'Seller' => $receipt->seller_business_name,
-                                        'Buyer' => $receipt->buyer_business_name,
-                                        'Material' => $receipt->item_name,
-                                        'Quantity' => $receipt->formattedQuantity(),
-                                        'Unit price' => $receipt->formattedUnitPrice(),
-                                        'Platform fee' => 'RM '.number_format((float) $receipt->platform_fee_amount, 2),
-                                        'Total' => $receipt->formattedTotal(),
-                                        'Payment status' => $receipt->statusLabel(),
-                                        'Payment reference' => $receipt->payment_reference,
-                                    ] as $label => $value) { ?>
-                                        <dt><?= e($label) ?></dt><dd><?= e($value ?: '—') ?></dd>
-                                    <?php } ?>
-                                </dl>
-                                <form method="dialog"><button type="submit" class="admin-primary">Close</button></form>
-                            </dialog>
+                            <a class="reports-receipt-link" href="<?= e(route('admin.reports.receipt', $receipt)) ?>"
+                               target="_blank" rel="noopener" aria-label="View receipt <?= e($receipt->invoice_number) ?>"><?= e($receipt->invoice_number) ?></a>
                         <?php } else { ?>—<?php } ?>
                     </td>
                 </tr>

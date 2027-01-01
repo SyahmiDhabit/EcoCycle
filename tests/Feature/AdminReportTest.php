@@ -135,6 +135,20 @@ class AdminReportTest extends TestCase
         $this->get(route('admin.reports'))->assertRedirect(route('login'));
     }
 
+    public function test_admin_can_open_the_original_free_order_receipt_without_a_payment(): void
+    {
+        $order = $this->order($this->business('Seller'), $this->business('Buyer'), [
+            'listing_type' => 'free', 'payment_status' => 'free', 'total_price' => '0.00', 'unit_price' => '0.00',
+        ]);
+        $invoice = app(\App\Services\InvoiceService::class)->generateForOrder($order);
+        $url = route('admin.reports.receipt', $invoice);
+        $this->get($url)->assertRedirect(route('login'));
+        $this->signInAdmin();
+        $this->get(route('admin.reports'))->assertOk()->assertSee($url);
+        $this->get($url)->assertOk()->assertHeader('Content-Type', 'application/pdf')
+            ->assertHeader('Content-Disposition', 'inline; filename="'.$invoice->invoice_number.'.pdf"');
+    }
+
     public function test_business_login_does_not_grant_access_to_admin_reports(): void
     {
         $business = $this->business('Business viewer');

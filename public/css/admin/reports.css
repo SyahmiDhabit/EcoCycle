@@ -66,7 +66,10 @@
     html[data-theme-scope="admin"][data-theme="dark"] .reports-metric-financial { border-top-color: #85d7a3; }
     html[data-theme-scope="admin"][data-theme="dark"] .reports-warning { background: var(--amber-bg); border-color: #8a6b2d; color: var(--amber); }
 }
+@page admin-report { size: A4 landscape; margin: 12mm; }
 @media print {
+    body:has(.admin-reports) { page: admin-report; margin:0; }
+    .admin-reports .reports-filter-actions { display:none !important; }
     .admin-workspace-header, .admin-navigation, .reports-filters, .reports-print, .reports-pagination { display: none !important; }
     .admin-reports { padding: 0; color: #111; }
     .reports-panel, .reports-metric { break-inside: avoid; background: #fff; border-color: #ccc; }
@@ -110,18 +113,51 @@
     .admin-reports .reports-section-heading h2 { font-size: 12pt; }
     .admin-reports .reports-orders-table thead th { font-size: 7pt; letter-spacing: 0; }
     .admin-reports .reports-orders-table th:nth-child(1) { width: 16%; }
-    .admin-reports .reports-orders-table th:nth-child(2) { width: 15%; }
-    .admin-reports .reports-orders-table th:nth-child(3) { width: 21%; }
+    .admin-reports .reports-orders-table th:nth-child(2) { width: 13%; }
+    .admin-reports .reports-orders-table th:nth-child(3) { width: 17%; }
     .admin-reports .reports-orders-table th:nth-child(4) { width: 8%; }
-    .admin-reports .reports-orders-table th:nth-child(5) { width: 11%; }
-    .admin-reports .reports-orders-table th:nth-child(6) { width: 13%; }
-    .admin-reports .reports-orders-table th:nth-child(7) { width: 16%; }
+    .admin-reports .reports-orders-table th:nth-child(5) { width: 9%; }
+    .admin-reports .reports-orders-table th:nth-child(6) { width: 11%; }
+    .admin-reports .reports-orders-table th:nth-child(7) { width: 13%; }
+    .admin-reports .reports-orders-table th:nth-child(8) { width: 13%; }
     .admin-reports .reports-status { padding: 2px 4px; font-size: 7pt; }
 }
 
-.reports-receipt-link { padding: 0; background: transparent; border: 0; color: var(--green); font: inherit; text-align: start; text-decoration: underline; cursor: pointer; }
-.reports-receipt { width: min(30rem, 92vw); max-height: 85vh; overflow: auto; padding: 24px; text-align: start; }
-.reports-receipt h2 { margin: 0; }
-.reports-receipt dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 20px; margin: 18px 0; }
-.reports-receipt dt { font-weight: 700; }
-.reports-receipt dd { margin: 0; overflow-wrap: anywhere; }
+@layer report-print {
+    @media print {
+        .admin-reports, .admin-reports * {
+            background: white !important;
+            color: #172f25 !important;
+            box-shadow: none !important;
+            box-sizing: border-box !important;
+        }
+        .admin-reports.admin-workspace { max-width:none !important; width:100% !important; padding:0 !important; }
+        .admin-reports :is(.reports-panel,.reports-table-scroll,.reports-chart-fallback) { overflow:visible !important; max-height:none !important; }
+        .admin-reports .reports-panel { padding:10px !important; border-radius:0 !important; }
+        .admin-reports .reports-table { min-width:0 !important; width:100% !important; }
+        .admin-reports .reports-table :is(th,td) { font-size:8.5pt !important; padding:6px 4px !important; letter-spacing:normal !important; }
+        .admin-reports .reports-table thead th { font-size:7.5pt !important; }
+        .admin-reports .reports-status { display:inline !important; border:0 !important; padding:0 !important; font-size:8pt !important; }
+        .admin-reports .reports-receipt-link { white-space:nowrap; font-size:8pt; text-decoration:none; }
+    }
+}
+.reports-receipt-link { color:var(--green); font-weight:700; text-underline-offset:3px; }
+@media screen {
+    .admin-page .analytics-cards > *:nth-child(3n+1) { --plan-tint:#e5f0df; }
+    .admin-page .analytics-cards > *:nth-child(3n+2) { --plan-tint:#fff5dc; }
+    .admin-page .analytics-cards > *:nth-child(3n) { --plan-tint:#e1effc; }
+    html:not([data-theme="dark"]) .admin-reports .reports-charts > .reports-panel { --plan-tint:#fff; }
+    html:not([data-theme="dark"]) .admin-page .admin-workspace .analytics-cards > * {
+        background: radial-gradient(circle, rgb(32 86 64 / 9%) 1.4px, transparent 1.7px) 0 0 / 23px 23px,
+                    linear-gradient(135deg, rgb(255 255 255 / 55%), transparent 85%) var(--plan-tint) !important;
+        --muted: #486057;
+    }
+    html[data-theme="dark"] .admin-page .analytics-cards > * {
+        background-image: radial-gradient(circle, rgb(255 255 255 / 7%) 1.4px, transparent 1.7px),
+                          linear-gradient(135deg, color-mix(in srgb, var(--plan-tint) 10%, transparent), transparent) !important;
+        background-size: 23px 23px, 100% 100%;
+    }
+    .admin-reports .reports-charts > article { min-width:0; }
+    .admin-reports .reports-table-scroll { border:1px solid var(--line); border-radius:16px; }
+    .admin-reports .reports-overview { gap:16px; }
+}

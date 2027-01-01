@@ -9,6 +9,7 @@ use App\Models\Payment;
 use App\Models\SubscriptionPlan;
 use App\Models\User;
 use App\Services\PlatformTransactionFeeService;
+use App\Services\InvoiceService;
 use App\Services\SubscriptionService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -87,12 +88,47 @@ class PlatformTransactionFeeTest extends TestCase
         ]);
 
         $admin = Administrator::create(['name' => 'Fee admin', 'email' => 'fee-admin@example.test', 'password' => 'password']);
-        $this->actingAs($admin, 'admin')->get(route('admin.subscriptions'))->assertOk()->assertSee('Platform transaction fee revenue')->assertSee('RM 0.00');
+        $this->actingAs($admin, 'admin')->get(route('admin.subscriptions'))->assertOk()->assertSee('Platform transaction fee revenue')->assertSee('RM 0.00')
+            ->assertViewHas('chargedPurchases', fn (array $counts): bool => array_sum($counts) === 0);
 
         $exchange->payment->update(['status' => 'paid', 'paid_at' => now()]);
-        $this->actingAs($admin, 'admin')->get(route('admin.subscriptions'))->assertOk()->assertSee('RM 3.00');
+        $exchange->update(['payment_status' => 'paid']);
+        $invoice = app(InvoiceService::class)->generateForOrder($exchange, $exchange->payment);
+        $url = route('admin.subscriptions.marketplace.receipt', $exchange->payment);
+        $this->actingAs($admin, 'admin')->get(route('admin.subscriptions'))->assertOk()->assertSee('RM 3.00')
+            ->assertSee($url)
+            ->assertViewHas('rateSummary', fn (array $summary): bool => $summary['3.00'] === ['count' => 1, 'fees' => 3.0])
+            ->assertViewHas('feeTrend', fn (array $trend): bool => count($trend) === 6 && end($trend) === 3.0)
+            ->assertViewHas('chargedPurchases', fn (array $counts): bool => count($counts) === 6 && end($counts) === 1);
+
+        $this->get($url)->assertOk()->assertHeader('Content-Type', 'application/pdf')
+            ->assertHeader('Content-Disposition', 'inline; filename="'.$invoice->invoice_number.'.pdf"');
+        $exchange->payment->update(['platform_fee_amount' => 0, 'platform_fee_rate' => 0]);
+        $this->get($url)->assertNotFound();
+        $this->get(route('admin.subscriptions'))->assertOk()
+            ->assertDontSee($url)
+            ->assertViewHas('rateSummary', fn (array $summary): bool => $summary['0.00']['count'] === 1)
+            ->assertViewHas('chargedPurchases', fn (array $counts): bool => array_sum($counts) === 0);
+        $exchange->payment->update(['platform_fee_amount' => 3, 'platform_fee_rate' => 3]);
         $this->actingAs($admin, 'admin')->patch(route('admin.subscriptions.fee.update', 'free'), ['transaction_fee_rate' => '2.50'])->assertRedirect();
         $this->assertEquals(2.5, (float) SubscriptionPlan::findOrFail('free')->transaction_fee_rate);
         $this->assertEquals(3.0, (float) $exchange->payment->fresh()->platform_fee_amount);
+    }
+
+    public function test_admin_must_confirm_valid_rates_before_saving_them_together(): void
+    {
+        $admin = Administrator::create(['name' => 'Fee admin', 'email' => 'fee-admin@example.test', 'password' => 'password']);
+        $url = route('admin.subscriptions.fees.update');
+        $rates = ['free' => '2.50', 'plus' => '1.25'];
+
+        $this->actingAs($admin, 'admin')->patch($url, ['rates' => $rates])->assertSessionHasErrors('confirmed');
+        $this->patch($url, ['confirmed' => 1, 'rates' => ['free' => '2.50', 'plus' => '101']])
+            ->assertSessionHasErrors('rates.plus');
+        $this->assertSame('3.00', SubscriptionPlan::findOrFail('free')->transaction_fee_rate);
+
+        $this->patch($url, ['confirmed' => 1, 'rates' => $rates])->assertSessionHasNoErrors();
+        foreach ($rates as $code => $rate) {
+            $this->assertSame($rate, SubscriptionPlan::findOrFail($code)->transaction_fee_rate);
+        }
     }
 }

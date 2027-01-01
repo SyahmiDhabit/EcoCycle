@@ -22,3 +22,76 @@ html[data-theme-scope="admin"][data-theme="dark"] .subscription-filters label { 
 html[data-theme-scope="admin"][data-theme="dark"] .subscription-filters :is(input, select) { background: var(--surface-subtle); color: var(--ink); border-color: var(--line); }
 @media (max-width: 800px) { .subscription-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .subscription-stat-grid { grid-template-columns: 1fr; } }
+
+.plan-charts {
+    --free: #deb454;
+    --plus: #568db8;
+    --premium: #27805c;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+html[data-theme="dark"] .plan-charts { --premium:#91bda0; --plus:#9fc5df; --free:#d9c58c; }
+.admin-page .plan-charts .reports-panel { margin:0; min-width:0; }
+.plan-charts h2 { font-size:16px; margin:0; }
+.plan-total { display:block; font-size:26px; margin-top:6px; color:var(--ink); }
+.plan-charts .admin-muted { margin:2px 0 18px; font-size:13px; }
+.fee-line { display:block; width:100%; color:var(--premium); }
+.fee-months { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); text-align:center; font-size:11px; line-height:1.35; color:var(--muted); }
+.fee-months b { display:block; margin-top:4px; color:var(--ink); overflow-wrap:anywhere; }
+.plan-free { --series:var(--free); }
+.plan-plus { --series:var(--plus); }
+.plan-premium { --series:var(--premium); }
+.plan-bars { display:grid; gap:20px; padding-top:10px; }
+.plan-bars > div { display:grid; align-items:center; grid-template-columns:5em 1fr auto; gap:10px; font-size:13px; }
+.plan-bars > div > div { background:var(--line); border-radius:10px; }
+.plan-bars i { display:block; height:12px; background:var(--series); border-radius:10px; }
+.plan-share { display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap:14px; }
+.plan-pie { width:clamp(100px,10vw,146px); aspect-ratio:1; border-radius:50% !important; background:conic-gradient(var(--free) 0 var(--free-end),var(--plus) var(--free-end) var(--plus-end),var(--premium) var(--plus-end) 100%); }
+.plan-share > div + div > div { display:flex; align-items:center; gap:6px; font-size:13px; line-height:2.4; }
+.plan-share i { width:10px; height:10px; border-radius:50%; background:var(--series); }
+.plan-share b { margin-left:auto; }
+@media(max-width:1150px) {
+    .plan-charts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .plan-charts section:first-child { grid-column:1/-1; }
+    .fee-line,.fee-months { max-width:600px; margin-inline:auto; }
+}
+@media(max-width:720px) {
+    .plan-charts { grid-template-columns:minmax(0,1fr); }
+}
+
+.charged-purchases { display:grid; gap:16px; margin-top:22px; }
+.purchase-month {
+    display:grid;
+    grid-template-columns: 6em 1fr minmax(8em,auto) minmax(10em,auto);
+    gap:16px;
+    align-items:center;
+    font-size:14px;
+    font-variant-numeric:tabular-nums;
+}
+.purchase-month strong, .purchase-month span:last-child { text-align:right; }
+.purchase-month span:last-child { color:var(--muted); }
+.purchase-track { background:var(--line); }
+.purchase-track, .purchase-track i { display:block; height:12px; border-radius:12px; }
+.purchase-track i { background:var(--green); }
+@media (max-width:720px) {
+    .purchase-month { grid-template-columns:1fr auto; gap:6px 12px; }
+    .purchase-track { grid-column:1/-1; grid-row:2; }
+    .purchase-month span:last-child { grid-column:1/-1; font-size:12px; }
+}
+
+.monthly-fees summary { cursor:pointer; padding-block:10px; font-size:16px; font-weight:700; color:var(--green); }
+.monthly-fees summary:hover { text-decoration:underline; text-underline-offset:4px; }
+.fee-breakdown { margin-bottom:8px; padding-bottom:24px; border-bottom:1px solid var(--line); }
+.fee-breakdown .purchase-month strong:first-child { text-align:left; }
+.fee-breakdown .purchase-month:nth-child(2) i { background:#568db8; }
+.fee-breakdown .purchase-month:nth-child(3) i { background:#deb454; }
+#buyer-fees { scroll-margin-top:110px; }
+.admin-page .buyer-fee-table tr > :is(th,td):nth-child(n+5):nth-child(-n+7) {
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+}
+.admin-page .buyer-fee-table td { overflow-wrap:anywhere; }
+.admin-page .buyer-fee-table .admin-outline { min-height:36px; padding:6px 14px; }

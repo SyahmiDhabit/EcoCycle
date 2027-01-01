@@ -4,11 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\AdminNotification;
+use App\Models\Invoice;
 use App\Models\MaterialExchange;
 use App\Models\Payment;
 use App\Models\User;
 use App\Services\AdminReportPdfGenerator;
 use App\Services\AdminReportService;
+use App\Services\InvoicePdfGenerator;
 use App\Services\MalaysiaTimeFormatter;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -22,6 +24,17 @@ class AdminReportController extends Controller
     public function index(Request $request, AdminReportService $reports): View
     {
         return view('admin.reports.index', $this->reportData($request, $reports));
+    }
+
+    public function receipt(Invoice $invoice, InvoicePdfGenerator $pdf): Response
+    {
+        $filename = preg_replace('/[^A-Za-z0-9_-]/', '', $invoice->invoice_number);
+
+        return response($pdf->generate($invoice), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="'.$filename.'.pdf"',
+            'Cache-Control' => 'private, no-store',
+        ]);
     }
 
     public function pdf(Request $request, AdminReportService $reports, AdminReportPdfGenerator $pdf): Response

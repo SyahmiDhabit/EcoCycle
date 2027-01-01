@@ -68,11 +68,21 @@ $unreadNotificationsCount = $unreadNotificationsCount ?? 0;
 
         <section class="admin-marketplace" aria-labelledby="admin-marketplace-title">
             <h2 id="admin-marketplace-title">Marketplace activity</h2>
-            <p class="admin-muted">All-time totals and monthly activity based on payment date.</p>
+            <?php
+            $months = $marketplaceSummary['months'];
+            $peakAmount = max(1, max(array_column($months, 'amount')));
+            $points = [];
+            foreach (array_values($months) as $index => $monthData) {
+                $points[] = (25 + 50 * $index).','.(110 - 100 * $monthData['amount'] / $peakAmount);
+            }
+            $topBusinesses = $businesses->where('marketplace_listings_count', '>', 0)
+                ->sortByDesc('marketplace_listings_count')->take(4);
+            ?>
+            <p class="admin-muted">All-time totals · Payment trends from <?= e(array_key_first($months)) ?> to <?= e(array_key_last($months)) ?></p>
             <div class="admin-marketplace-charts">
                 <?php foreach ([
-                    'amount' => ['Total paid by buyers', 'Confirmed payments in Malaysian ringgit.'],
-                    'orders' => ['Paid purchase orders', 'Number of orders with a confirmed payment.'],
+                    'amount' => ['Total paid by buyers', 'Monthly payments (RM)'],
+                    'orders' => ['Paid purchase orders', 'Monthly order count'],
                 ] as $metric => [$title, $description]) { ?>
                     <?php
                     $formatValue = $metric === 'amount'
@@ -84,19 +94,54 @@ $unreadNotificationsCount = $unreadNotificationsCount ?? 0;
                         <h3><?= e($title) ?></h3>
                         <strong><?= e($formatValue($marketplaceSummary[$metric])) ?></strong>
                         <p class="admin-muted"><?= e($description) ?></p>
+                        <?php if ($metric === 'amount') { ?>
+                            <svg class="payment-trend" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="payment-fill" x2="0" y2="1">
+                                        <stop stop-color="currentColor" stop-opacity=".26"/>
+                                        <stop offset="1" stop-color="currentColor" stop-opacity=".02"/>
+                                    </linearGradient>
+                                </defs>
+                                <polygon points="25,110 <?= implode(' ', $points) ?> 275,110" fill="url(#payment-fill)"/>
+                                <polyline points="<?= implode(' ', $points) ?>" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                                <?php foreach ($points as $point) {
+                                    [$x, $y] = explode(',', $point); ?>
+                                    <circle cx="<?= $x ?>" cy="<?= $y ?>" r="4" fill="currentColor"/>
+                                <?php } ?>
+                            </svg>
+                        <?php } ?>
                         <ul class="admin-marketplace-bars">
                             <?php foreach ($marketplaceSummary['months'] as $month => $values) { ?>
                                 <li>
+                                    <?php if ($metric === 'orders') { ?>
                                     <div class="admin-marketplace-column">
                                         <span><?= e($formatValue($values[$metric])) ?></span>
                                         <div aria-hidden="true" style="--bar-height: <?= $values[$metric] / $maximum * 100 ?>%"></div>
                                     </div>
-                                    <span><?= e($month) ?></span>
+                                    <?php } else { ?>
+                                        <b><?= number_format($values['amount'] / 100, 2) ?></b>
+                                    <?php } ?>
+                                    <span title="<?= e($month) ?>"><?= e(substr($month, 0, 3)) ?></span>
                                 </li>
                             <?php } ?>
                         </ul>
                     </article>
                 <?php } ?>
+                <article class="admin-marketplace-chart listing-leaders">
+                    <h3>Marketplace listings</h3>
+                    <strong><?= number_format($businesses->sum('marketplace_listings_count')) ?></strong>
+                    <p class="admin-muted">Top 4 businesses by listing count</p>
+                    <?php if ($topBusinesses->isEmpty()) { ?>
+                        <p>No listings yet.</p>
+                    <?php } ?>
+                    <?php foreach ($topBusinesses as $company) { ?>
+                        <div class="listing-rank">
+                            <span><?= e($company->business_name ?: $company->name) ?></span>
+                            <b><?= number_format($company->marketplace_listings_count) ?></b>
+                            <div aria-hidden="true"><div style="width: <?= 100 * $company->marketplace_listings_count / $topBusinesses->first()->marketplace_listings_count ?>%"></div></div>
+                        </div>
+                    <?php } ?>
+                </article>
             </div>
         </section>
 

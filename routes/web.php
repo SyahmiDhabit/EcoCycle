@@ -182,7 +182,9 @@ Route::patch('/admin/settings/profile', [AdminSettingsController::class, 'update
 Route::post('/admin/settings/administrators', [AdminSettingsController::class, 'store'])->middleware(['auth:admin', 'throttle:10,1'])->name('admin.settings.administrators');
 Route::get('/admin/reports', [AdminReportController::class, 'index'])->middleware('auth:admin')->name('admin.reports');
 Route::get('/admin/reports/pdf', [AdminReportController::class, 'pdf'])->middleware('auth:admin')->name('admin.reports.pdf');
+Route::get('/admin/reports/receipts/{invoice}', [AdminReportController::class, 'receipt'])->middleware('auth:admin')->name('admin.reports.receipt');
 Route::get('/admin/subscriptions', [AdminSubscriptionController::class, 'index'])->middleware('auth:admin')->name('admin.subscriptions');
+Route::get('/admin/subscriptions/marketplace/{payment}/receipt', [AdminSubscriptionController::class, 'marketplaceReceipt'])->middleware('auth:admin')->name('admin.subscriptions.marketplace.receipt');
 Route::patch('/admin/subscriptions/plans/{plan}/fee', [AdminSubscriptionController::class, 'updateFee'])->middleware('auth:admin')->name('admin.subscriptions.fee.update');
 Route::get('/admin/subscriptions/payments/{payment}/receipt', [AdminSubscriptionController::class, 'receipt'])->middleware('auth:admin')->name('admin.subscriptions.receipt');
 Route::post('/admin/notifications/{notification}/read', [AdminDashboardController::class, 'markNotificationRead'])->whereNumber('notification')->middleware('auth:admin')->name('admin.notifications.read');

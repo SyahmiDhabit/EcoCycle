@@ -16,27 +16,64 @@
 <?php include resource_path('views/admin/workspace-header.php'); ?>
 <main class="admin-content admin-workspace admin-subscriptions">
     <header class="admin-title admin-page-heading"><div><h1>Subscriptions</h1><p class="admin-muted">Verified subscription revenue, plans and payment history.</p></div></header>
-    <div class="subscription-stat-grid">
-        <section class="reports-panel subscription-stat"><span>Platform transaction fee revenue</span><strong>RM <?= number_format($platformFeeRevenue, 2) ?></strong></section>
-        <section class="reports-panel subscription-stat"><span>Platform fees this month</span><strong>RM <?= number_format($monthlyPlatformFeeRevenue, 2) ?></strong></section>
-        <?php foreach (['Total subscription revenue' => 'RM '.number_format($totalRevenue, 2), 'This month' => 'RM '.number_format($monthlyRevenue, 2), 'Active paid subscriptions' => number_format($activePaid), 'Expired paid periods' => number_format($expiredPaidPeriods), 'Free businesses' => number_format($planCounts['free'] ?? 0), 'Plus businesses' => number_format($planCounts['plus'] ?? 0), 'Premium businesses' => number_format($planCounts['premium'] ?? 0)] as $label => $value): ?>
-            <section class="reports-panel subscription-stat"><span><?= e($label) ?></span><strong><?= e($value) ?></strong></section>
-        <?php endforeach; ?>
+    <?php
+    $businessCount = array_sum($planCounts);
+    $peak = max(1, max($planCounts));
+    $feePeak = max(0.01, max($feeTrend));
+    $points = [];
+    foreach (array_values($feeTrend) as $index => $amount) {
+        $points[] = (30 + $index * 60).','.round(100 - 88 * $amount / $feePeak, 2);
+    }
+    $freeEnd = 100 * $planCounts['free'] / max(1, $businessCount);
+    $plusEnd = $freeEnd + 100 * $planCounts['plus'] / max(1, $businessCount);
+    ?>
+    <div class="plan-charts analytics-cards">
+        <section class="reports-panel">
+            <h2>Platform transaction fee revenue</h2>
+            <strong class="plan-total">RM <?= number_format($platformFeeRevenue, 2) ?></strong>
+            <p class="admin-muted">All time · Monthly fees below (RM)</p>
+            <svg class="fee-line" viewBox="0 0 360 110" aria-hidden="true">
+                <path d="M0 12H360 M0 56H360 M0 100H360" stroke="var(--line)" />
+                <polyline points="<?= implode(' ', $points) ?>" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <?php foreach ($points as $point): ?>
+                    <?php [$x, $y] = explode(',', $point); ?>
+                    <circle cx="<?= $x ?>" cy="<?= $y ?>" r="4" fill="currentColor"/>
+                <?php endforeach; ?>
+            </svg>
+            <div class="fee-months">
+                <?php foreach ($feeTrend as $month => $amount): ?>
+                    <span><?= e($month) ?><b><?= number_format($amount, 2) ?></b></span>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <section class="reports-panel">
+            <h2>Total subscription revenue</h2>
+            <strong class="plan-total">RM <?= number_format($totalRevenue, 2) ?></strong>
+            <p class="admin-muted">Businesses by current plan</p>
+            <div class="plan-bars">
+                <?php foreach ($planCounts as $code => $count): ?>
+                    <div class="plan-<?= e($code) ?>"><span><?= ucfirst($code) ?></span><div><i style="width:<?= 100 * $count / $peak ?>%"></i></div><b><?= $count ?></b></div>
+                <?php endforeach; ?>
+            </div>
+        </section>
+        <section class="reports-panel">
+            <h2>Active paid subscriptions</h2>
+            <strong class="plan-total"><?= number_format($activePaid) ?></strong>
+            <p class="admin-muted">Plan share across all businesses</p>
+            <?php if ($businessCount): ?>
+                <div class="plan-share">
+                    <div class="plan-pie" aria-hidden="true" style="--free-end:<?= $freeEnd ?>%;--plus-end:<?= $plusEnd ?>%"></div>
+                    <div>
+                        <?php foreach ($planCounts as $code => $count): ?>
+                            <div class="plan-<?= e($code) ?>"><i></i><?= ucfirst($code) ?> <b><?= round(100 * $count / $businessCount, 1) ?>%</b></div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php else: ?>
+                <p>No businesses yet.</p>
+            <?php endif; ?>
+        </section>
     </div>
-    <section class="reports-panel subscription-block">
-        <h2>Transaction fee rates</h2>
-        <p class="admin-muted">Rates apply to new checkout sessions. Existing payments retain their recorded rate and amount.</p>
-        <?php if (session('status')): ?><p role="status"><?= e(session('status')) ?></p><?php endif; ?>
-        <div class="subscription-filters">
-            <?php foreach ($feePlans as $plan): ?>
-                <form method="post" action="<?= e(route('admin.subscriptions.fee.update', $plan)) ?>" class="subscription-filters">
-                    <?= csrf_field() ?><?= method_field('PATCH') ?>
-                    <label><?= e($plan->name) ?> fee (%) <input type="number" name="transaction_fee_rate" min="0" max="100" step="0.01" required value="<?= e($plan->transaction_fee_rate) ?>"></label>
-                    <button type="submit">Save</button>
-                </form>
-            <?php endforeach; ?>
-        </div>
-    </section>
     <section class="reports-panel subscription-block">
         <h2>Business subscriptions</h2>
         <div class="subscription-table-wrap"><table class="subscription-table"><thead><tr><th>Business</th><th>Plan</th><th>Status</th><th>Start</th><th>Expiry</th></tr></thead><tbody>
@@ -45,6 +82,68 @@
             <tr><td><?= e($subscription->business?->business_name ?? 'Deleted business') ?></td><td><?= e($subscription->plan?->name ?? ucfirst($subscription->plan_code)) ?></td><td><span class="reports-status" data-status="<?= $expired ? 'expired' : 'active' ?>"><?= $expired ? 'Expired' : 'Active' ?></span></td><td><?= e($formatDate($subscription->started_at)) ?></td><td><?= e($formatDate($subscription->expires_at)) ?></td></tr>
         <?php endforeach; ?>
         </tbody></table></div><?= $subscriptions->links() ?>
+    </section>
+    <section class="reports-panel subscription-block">
+        <h2>Marketplace purchases by fee rate</h2>
+        <p class="admin-muted">All paid purchases grouped by the rate recorded at checkout.</p>
+        <?php $ratePeak = max([1, ...array_column($rateSummary, 'count')]); ?>
+        <div class="charged-purchases fee-breakdown">
+            <?php foreach ($rateSummary as $rate => $summary): ?>
+                <div class="purchase-month">
+                    <strong><?= is_numeric($rate) ? number_format((float) $rate, 2).'%' : 'Unknown' ?></strong>
+                    <div class="purchase-track" aria-hidden="true"><i style="width:<?= 100 * $summary['count'] / $ratePeak ?>%"></i></div>
+                    <strong><?= number_format($summary['count']) ?> <?= $summary['count'] === 1 ? 'purchase' : 'purchases' ?></strong>
+                    <span>RM <?= number_format($summary['fees'], 2) ?> in fees</span>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <details class="monthly-fees">
+            <summary>Monthly purchases with a fee</summary>
+            <p class="admin-muted">Paid purchases with a fee above RM 0.00 over the last six months.</p>
+            <?php $purchasePeak = max(1, max($chargedPurchases)); ?>
+            <div class="charged-purchases">
+                <?php foreach ($chargedPurchases as $month => $count): ?>
+                    <div class="purchase-month">
+                        <span><?= e($month) ?></span>
+                        <div class="purchase-track" aria-hidden="true"><i style="width:<?= 100 * $count / $purchasePeak ?>%"></i></div>
+                        <strong><?= number_format($count) ?> <?= $count === 1 ? 'purchase' : 'purchases' ?></strong>
+                        <span>RM <?= number_format($feeTrend[$month], 2) ?> in fees</span>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </details>
+    </section>
+    <section class="reports-panel subscription-block">
+        <h2 id="buyer-fees">Buyer transaction fees</h2>
+        <p class="admin-muted">All paid marketplace purchases with a transaction fee above RM 0.00.</p>
+        <div class="subscription-table-wrap">
+            <table class="subscription-table buyer-fee-table">
+                <thead><tr><th>Paid at</th><th>Buyer</th><th>Seller</th><th>Item</th><th>Rate</th><th>Fee</th><th>Total paid</th><th>Receipt</th></tr></thead>
+                <tbody>
+                <?php foreach ($buyerPayments as $purchase): ?>
+                    <?php $invoice = $purchase->invoice; ?>
+                    <tr>
+                        <td><?= e($formatDate($purchase->paid_at)) ?></td>
+                        <td><?= e($invoice?->buyer_business_name ?: $purchase->buyer?->business_name ?: '—') ?></td>
+                        <td><?= e($invoice?->seller_business_name ?: $purchase->seller?->business_name ?: '—') ?></td>
+                        <td><?= e($invoice?->item_name ?: '—') ?></td>
+                        <td><?= $purchase->platform_fee_rate === null ? '—' : e($purchase->platform_fee_rate).'%' ?></td>
+                        <td>RM <?= number_format((float) $purchase->platform_fee_amount, 2) ?></td>
+                        <td>RM <?= number_format((float) $purchase->amount, 2) ?></td>
+                        <td>
+                            <?php if ($invoice): ?>
+                                <a class="admin-outline" target="_blank" rel="noopener" href="<?= e(route('admin.subscriptions.marketplace.receipt', $purchase)) ?>" aria-label="View receipt <?= e($invoice->invoice_number) ?>">View</a>
+                            <?php else: ?>
+                                Unavailable
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                <?php if ($buyerPayments->isEmpty()): ?><tr><td colspan="8">No paid purchases with a transaction fee.</td></tr><?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+        <?= $buyerPayments->links() ?>
     </section>
     <section class="reports-panel subscription-block">
         <h2>Subscription payment history</h2>

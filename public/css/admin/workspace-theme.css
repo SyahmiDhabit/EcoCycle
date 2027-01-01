@@ -519,3 +519,54 @@ body.admin-page { background: var(--paper); color: var(--ink); font-family: 'DM 
         }
     }
 }
+
+/* Dashboard marketplace overview */
+.admin-marketplace-charts {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 18px;
+}
+.admin-page .admin-marketplace-chart {
+    background-image: radial-gradient(circle, rgba(92, 152, 125, .1) 1.3px, transparent 1.5px);
+    background-size: 23px 23px;
+    padding: clamp(16px, 2vw, 24px);
+}
+.admin-marketplace-chart .admin-muted { margin: 2px 0 16px; }
+.admin-marketplace-chart .admin-marketplace-bars {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    overflow: visible;
+    gap: 0;
+    margin: 0;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.payment-trend, .admin-marketplace-chart--orders .admin-marketplace-bars {
+    background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 33px);
+}
+.payment-trend {
+    display: block;
+    width: 100%;
+    height: 132px;
+    color: var(--bar-color);
+}
+.admin-marketplace-chart--orders .admin-marketplace-bars { background-position: 0 -1.5em; }
+.admin-marketplace-bars b { display: block; margin-top: 4px; }
+.admin-marketplace-bars li > span { display: block; color: var(--muted); line-height: 1.5; }
+.admin-marketplace-bars .admin-marketplace-column { height: 151px; font-weight: 700; }
+.admin-marketplace-bars .admin-marketplace-column > div {
+    border-radius: 7px 7px 0 0;
+    background: linear-gradient(var(--bar-color), #83bbda);
+}
+.listing-rank {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    font-size: 13px;
+    margin-top: 11px;
+    overflow-wrap: anywhere;
+}
+.listing-rank > div { grid-column: 1 / -1; background: var(--line); border-radius: 8px; }
+.listing-rank > div > div { height: 8px; border-radius: inherit; background: linear-gradient(90deg, #d79931, #f1cc70); }
+@media (min-width: 700px) and (max-width: 1023px) {
+    .admin-marketplace-charts .listing-leaders { grid-column: 1 / -1; }
+}

@@ -36,6 +36,29 @@ class AdminReportTest extends TestCase
         Http::preventStrayRequests();
     }
 
+    public function test_admin_can_open_the_original_free_order_receipt_from_reports(): void
+    {
+        $seller = $this->business('Receipt seller');
+        $buyer = $this->business('Receipt buyer');
+        $order = $this->order($seller, $buyer, [
+            'listing_type' => 'free', 'payment_status' => 'free', 'total_price' => '0.00', 'unit_price' => '0.00',
+        ]);
+        $invoice = app(\App\Services\InvoiceService::class)->generateForOrder($order);
+        $url = route('admin.reports.receipt', $invoice);
+
+        $this->get($url)->assertRedirect(route('login'));
+        $this->actingAs($buyer)->get($url)->assertRedirect(route('login'));
+
+        $this->signInAdmin();
+        $this->get(route('admin.reports'))->assertOk()->assertSee($url);
+        $response = $this->get($url)->assertOk()
+            ->assertHeader('Content-Type', 'application/pdf')
+            ->assertHeader('Content-Disposition', 'inline; filename="'.$invoice->invoice_number.'.pdf"');
+
+        $this->assertStringStartsWith('%PDF-', $response->getContent());
+        $this->assertStringContainsString($invoice->invoice_number, $response->getContent());
+    }
+
     public function test_admin_dashboard_summarizes_confirmed_marketplace_purchases_by_payment_month(): void
     {
         $this->signInAdmin();
